@@ -4,7 +4,7 @@ const cookieName = 'gdc_session';
 const json = (data: unknown, status = 200, headers: HeadersInit = {}) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', ...headers } });
 const cors = (origin: string, env: Env) => ({ 'Access-Control-Allow-Origin': origin === env.CORS_ORIGIN ? origin : env.CORS_ORIGIN, 'Access-Control-Allow-Credentials': 'true', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Vary': 'Origin' });
 const hex = (bytes: ArrayBuffer) => [...new Uint8Array(bytes)].map(v => v.toString(16).padStart(2,'0')).join('');
-async function hash(password: string, salt: string) { const material = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']); return hex(await crypto.subtle.deriveBits({name:'PBKDF2', salt:encoder.encode(salt), iterations: 310000, hash:'SHA-256'}, material, 256)); }
+async function hash(password: string, salt: string) { const material = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']); return hex(await crypto.subtle.deriveBits({name:'PBKDF2', salt:encoder.encode(salt), iterations: 100000, hash:'SHA-256'}, material, 256)); }
 function token() { const bytes = crypto.getRandomValues(new Uint8Array(32)); return [...bytes].map(v=>v.toString(16).padStart(2,'0')).join(''); }
 function sessionCookie(id: string, expires: number) { return `${cookieName}=${id}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${Math.floor((expires-Date.now())/1000)}`; }
 function getCookie(request: Request) { return request.headers.get('Cookie')?.split(';').map(p=>p.trim()).find(p=>p.startsWith(cookieName+'='))?.split('=')[1]; }
