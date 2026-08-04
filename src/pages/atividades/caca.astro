@@ -1,6 +1,7 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro'; import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro'; import PageHero from '../../components/PageHero.astro'; import { getEntry } from 'astro:content';
+const page = await getEntry('paginas', 'caca');
 ---
-<BaseLayout title="Caça"><PageHero eyebrow="ATIVIDADES" title="Tradição, convívio e respeito pela natureza." intro="Informação prática sobre a atividade cinegética associada ao clube." />
-<section class="section two-col"><div><p class="eyebrow">ZONA DE CAÇA</p><h2>Em harmonia com o território.</h2></div><div><p>As jornadas são organizadas de acordo com as normas em vigor, promovendo a segurança, a conservação e o respeito entre participantes. Consulte a direção para confirmar a zona, as regras aplicáveis e a disponibilidade.</p></div></section>
+<BaseLayout title="Caça"><PageHero eyebrow="ATIVIDADES" title={page!.data.hero_title} intro={page!.data.hero_intro} />
+<section class="section two-col"><div><p class="eyebrow">ZONA DE CAÇA</p><h2>{page!.data.section_title}</h2></div><div><p>{page!.data.section_text}</p></div></section>
 <section class="section soft"><p class="eyebrow">PRÓXIMAS DATAS</p><div class="agenda"><p><b>Calendário venatório</b><span>Datas a divulgar</span></p><p><b>Jornada de convívio</b><span>Brevemente</span></p></div><p class="notice">Para participar, é indispensável apresentar licença de caça válida, seguro e documentação legal aplicável.</p></section></BaseLayout>

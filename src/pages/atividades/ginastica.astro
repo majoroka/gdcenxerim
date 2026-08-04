@@ -1,7 +1,8 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro'; import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro'; import PageHero from '../../components/PageHero.astro'; import { getEntry } from 'astro:content';
+const page = await getEntry('paginas', 'ginastica');
 ---
-<BaseLayout title="Ginástica"><PageHero eyebrow="ATIVIDADES" title="Ginástica para crescer, aprender e ganhar confiança." intro="Do primeiro salto ao treino de adultos: descubra o grupo que é certo para si." />
+<BaseLayout title="Ginástica"><PageHero eyebrow="ATIVIDADES" title={page!.data.hero_title} intro={page!.data.hero_intro} />
 <section class="section"><div class="three-cards"><article class="card"><span>01</span><h3>Infantil</h3><p>Movimento, coordenação e alegria para os mais pequenos.</p></article><article class="card"><span>02</span><h3>Juvenil</h3><p>Técnica, disciplina e espírito de equipa.</p></article><article class="card"><span>03</span><h3>Adultos</h3><p>Bem-estar e treino adaptado ao seu ritmo.</p></article></div></section>
-<section class="section schedule"><div><p class="eyebrow">HORÁRIOS</p><h2>Treinar faz bem.</h2><p>Horários indicativos, sujeitos a confirmação no início da época.</p></div><div class="schedule-list"><p><b>Infantil</b><span>Ter e Qui · 17:30</span></p><p><b>Juvenil</b><span>Ter e Qui · 18:30</span></p><p><b>Adultos</b><span>Seg e Qua · 19:30</span></p></div></section>
+<section class="section schedule"><div><p class="eyebrow">HORÁRIOS</p><h2>{page!.data.section_title}</h2><p>{page!.data.section_text}</p></div><div class="schedule-list"><p><b>Infantil</b><span>Ter e Qui · 17:30</span></p><p><b>Juvenil</b><span>Ter e Qui · 18:30</span></p><p><b>Adultos</b><span>Seg e Qua · 19:30</span></p></div></section>
 <section class="section form-section"><div><p class="eyebrow">PRÉ-INSCRIÇÃO</p><h2>Vamos conversar?</h2><p>Deixe-nos o seu contacto e a equipa da ginástica responde-lhe.</p></div><form name="pre-inscricao" method="POST" data-netlify="true"><label>Nome<input required name="nome" /></label><label>Email<input required type="email" name="email" /></label><label>Escalão<select name="escalao"><option>Infantil</option><option>Juvenil</option><option>Adultos</option></select></label><button class="button gold">Enviar pedido</button></form></section></BaseLayout>

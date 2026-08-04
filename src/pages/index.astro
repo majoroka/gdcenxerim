@@ -1,18 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const news = [
-  ['Inscrições abertas', 'A nova época de ginástica começa em setembro. Conheça os horários e faça a pré-inscrição.'],
-  ['White Party 2026', 'Uma noite branca, música e boa energia. Reserve a sua data: 22 de agosto.'],
-  ['O clube é de todos', 'Estamos a preparar uma nova época cheia de movimento, encontros e tradição.']
-];
+import { getCollection, getEntry } from 'astro:content';
+const home = await getEntry('paginas', 'inicio');
+const news = (await getCollection('noticias')).sort((a: any, b: any) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
 ---
 <BaseLayout title="Grupo Desportivo e Cultural do Enxerim">
   <section class="home-hero">
-    <div class="hero-copy"><p class="eyebrow">DESDE A NOSSA TERRA, PARA TODOS</p><h1>Onde a comunidade<br/><em>entra em jogo.</em></h1><p>O ponto de encontro do Enxerim para mexer, celebrar e criar memórias.</p><div class="actions"><a class="button gold" href="/eventos">Ver próximos eventos</a><a class="button light" href="/area-de-socios">Fazer-me sócio</a></div></div>
+    <div class="hero-copy"><p class="eyebrow">DESDE A NOSSA TERRA, PARA TODOS</p><h1>{home?.data.hero_title}</h1><p>{home?.data.hero_intro}</p><div class="actions"><a class="button gold" href="/eventos">Ver próximos eventos</a><a class="button light" href="/area-de-socios">Fazer-me sócio</a></div></div>
     <p class="hero-event"><span>PRÓXIMO EVENTO</span><strong>White Party</strong><b>22 AGO · ENXERIM</b></p>
   </section>
-  <section class="section split-title"><p class="eyebrow">O CLUBE EM MOVIMENTO</p><h2>Há sempre uma boa razão<br/>para passar por cá.</h2><a href="/eventos" class="text-link">Agenda completa →</a></section>
-  <section class="cards news-cards">{news.map(([title, text], i) => <article class={`card news news-${i}`}><p class="eyebrow">{i === 1 ? 'EVENTOS' : 'NOTÍCIAS'}</p><h3>{title}</h3><p>{text}</p><a href={i === 0 ? '/atividades/ginastica' : '/eventos'}>Saber mais <span>→</span></a></article>)}</section>
+  <section class="section split-title"><p class="eyebrow">O CLUBE EM MOVIMENTO</p><h2>{home?.data.section_title}</h2><a href="/eventos" class="text-link">Agenda completa →</a></section>
+  <section class="cards news-cards">{news.map((item: any, i: number) => <article class={`card news news-${i}`}><p class="eyebrow">NOTÍCIAS</p><h3>{item.data.title}</h3><p>{item.data.summary}</p><a href="/eventos">Saber mais <span>→</span></a></article>)}</section>
   <section class="section activity-band"><div><p class="eyebrow">ATIVIDADES REGULARES</p><h2>Escolha o seu ritmo.</h2></div><div class="activity-links"><a href="/atividades/ginastica"><span>01</span> Ginástica <b>↗</b></a><a href="/atividades/caca"><span>02</span> Caça <b>↗</b></a></div></section>
   <section class="join-banner"><div><p class="eyebrow">FAÇA PARTE</p><h2>Um clube mais forte<br/>começa consigo.</h2></div><a class="button gold" href="/area-de-socios">Conhecer vantagens</a></section>
 </BaseLayout>

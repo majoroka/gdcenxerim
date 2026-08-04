@@ -47,3 +47,38 @@ collections:
       - {label: Nome, name: title, widget: string}
       - {label: Logótipo, name: logo, widget: image}
       - {label: Website, name: url, widget: string, required: false}
+  - name: eventos
+    label: Eventos e Agenda
+    folder: src/content/eventos
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: Nome do evento, name: title, widget: string}
+      - {label: Data, name: date, widget: datetime}
+      - {label: Categoria, name: category, widget: string, default: Agenda}
+      - {label: Resumo, name: summary, widget: text}
+      - {label: Descrição, name: body, widget: markdown, required: false}
+  - name: paginas
+    label: Páginas do site
+    folder: src/content/paginas
+    create: false
+    fields:
+      - {label: Nome interno, name: title, widget: string}
+      - {label: Título de destaque, name: hero_title, widget: string}
+      - {label: Texto de destaque, name: hero_intro, widget: text}
+      - {label: Título da secção, name: section_title, widget: string}
+      - {label: Texto da secção, name: section_text, widget: text}
+      - {label: Conteúdo adicional, name: body, widget: markdown, required: false}
+  - name: configuracoes
+    label: Contactos e definições
+    folder: src/content/configuracoes
+    create: false
+    fields:
+      - {label: Nome interno, name: title, widget: string}
+      - {label: Morada, name: address, widget: string}
+      - {label: Email, name: email, widget: string}
+      - {label: Telefone, name: phone, widget: string}
+      - {label: Instagram, name: instagram, widget: string, required: false}
+      - {label: Facebook, name: facebook, widget: string, required: false}
+      - {label: IBAN, name: iban, widget: string, required: false}
+      - {label: MB Way, name: mbway, widget: string, required: false}
