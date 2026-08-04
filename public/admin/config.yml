@@ -3,7 +3,7 @@ backend:
   repo: majoroka/gdcenxerim
   branch: main
   # Substituir pelo URL público do Worker, por exemplo https://gdc-enxerim-api.<conta>.workers.dev
-  base_url: https://REPLACE_WITH_WORKER_URL
+  base_url: https://gdc-enxerim-api.mcabano.workers.dev
   auth_endpoint: auth
 media_folder: public/uploads
 public_folder: /uploads
