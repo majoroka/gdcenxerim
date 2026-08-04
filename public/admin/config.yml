@@ -1,0 +1,49 @@
+backend:
+  name: github
+  repo: majoroka/gdcenxerim
+  branch: main
+  # Substituir pelo URL público do Worker, por exemplo https://gdc-enxerim-api.<conta>.workers.dev
+  base_url: https://REPLACE_WITH_WORKER_URL
+  auth_endpoint: auth
+media_folder: public/uploads
+public_folder: /uploads
+locale: pt
+collections:
+  - name: noticias
+    label: Notícias
+    folder: src/content/noticias
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: Título, name: title, widget: string}
+      - {label: Data, name: date, widget: datetime}
+      - {label: Imagem, name: image, widget: image, required: false}
+      - {label: Resumo, name: summary, widget: text}
+      - {label: Corpo, name: body, widget: markdown}
+  - name: jogos
+    label: Jogos e Resultados
+    folder: src/content/jogos
+    create: true
+    fields:
+      - {label: Competição, name: competition, widget: string}
+      - {label: Data, name: date, widget: datetime}
+      - {label: Adversário, name: opponent, widget: string}
+      - {label: Resultado, name: result, widget: string, required: false}
+      - {label: Notas, name: body, widget: markdown, required: false}
+  - name: plantel
+    label: Plantel
+    folder: src/content/plantel
+    create: true
+    fields:
+      - {label: Nome, name: title, widget: string}
+      - {label: Função, name: role, widget: string}
+      - {label: Fotografia, name: image, widget: image, required: false}
+      - {label: Biografia, name: body, widget: markdown, required: false}
+  - name: patrocinadores
+    label: Patrocinadores
+    folder: src/content/patrocinadores
+    create: true
+    fields:
+      - {label: Nome, name: title, widget: string}
+      - {label: Logótipo, name: logo, widget: image}
+      - {label: Website, name: url, widget: string, required: false}

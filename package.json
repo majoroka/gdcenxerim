@@ -1,0 +1,23 @@
+{
+  "name": "gdc-enxerim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "worker:dev": "wrangler dev --config backend/wrangler.jsonc",
+    "worker:deploy": "wrangler deploy --config backend/wrangler.jsonc",
+    "worker:check": "wrangler types backend/worker-configuration.d.ts --config backend/wrangler.jsonc && tsc -p backend/tsconfig.json"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.6.0",
+    "astro": "^5.13.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.29.1"
+  }
+}

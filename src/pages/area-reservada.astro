@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Área reservada"><section class="auth-page"><div><p class="eyebrow">ÁREA RESERVADA</p><h1>Olá, membro.</h1><p class="lead" id="auth-status">Entre na sua conta para aceder às futuras funcionalidades para sócios e adeptos.</p></div><div class="auth-card"><div class="auth-tabs"><button data-tab="login" class="selected">Entrar</button><button data-tab="register">Criar conta</button></div><form id="login-form"><label>Email<input name="email" type="email" required /></label><label>Password<input name="password" type="password" minlength="8" required /></label><button class="button gold">Entrar</button></form><form id="register-form" hidden><label>Nome<input name="name" required /></label><label>Email<input name="email" type="email" required /></label><label>Password<input name="password" type="password" minlength="8" required /></label><button class="button gold">Criar conta</button></form><button id="logout" class="text-link" hidden>Terminar sessão</button><p id="auth-message" role="status"></p></div></section></BaseLayout>
+<script>
+  const api = import.meta.env.PUBLIC_API_URL || 'http://localhost:8787';
+  const message = document.querySelector('#auth-message')!;
+  const status = document.querySelector('#auth-status')!;
+  const login = document.querySelector<HTMLFormElement>('#login-form')!;
+  const register = document.querySelector<HTMLFormElement>('#register-form')!;
+  const logout = document.querySelector<HTMLButtonElement>('#logout')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach(button => button.onclick = () => { const isLogin = button.dataset.tab === 'login'; login.hidden = !isLogin; register.hidden = isLogin; document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('selected', b === button)); });
+  async function request(path: string, body?: Record<string,string>) { const r = await fetch(api + path, {method: body ? 'POST':'GET', credentials:'include', headers: body ? {'Content-Type':'application/json'} : {}, body: body ? JSON.stringify(body):undefined}); const data = await r.json(); if (!r.ok) throw new Error(data.error || 'Não foi possível concluir o pedido.'); return data; }
+  async function check() { try { const { user } = await request('/api/me'); status.textContent = `Sessão iniciada como ${user.name}.`; login.hidden = register.hidden = true; logout.hidden = false; } catch {} }
+  login.onsubmit = async e => { e.preventDefault(); try { await request('/api/login', Object.fromEntries(new FormData(login)) as Record<string,string>); message.textContent='Sessão iniciada.'; check(); } catch(e) { message.textContent=(e as Error).message; } };
+  register.onsubmit = async e => { e.preventDefault(); try { await request('/api/register', Object.fromEntries(new FormData(register)) as Record<string,string>); message.textContent='Conta criada. Sessão iniciada.'; check(); } catch(e) { message.textContent=(e as Error).message; } };
+  logout.onclick = async () => { await request('/api/logout', {}); location.reload(); }; check();
+</script>

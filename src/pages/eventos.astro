@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'; import PageHero from '../components/PageHero.astro';
+const events = [['22 AGO','White Party','Uma noite de verão vestida de branco, com música e a energia do Enxerim.'],['06 SET','Goodbye Summer','Despedimo-nos do verão à nossa maneira: boa mesa, música e amigos.'],['18 OUT','Baile Temático','Uma nova noite de dança e convívio na sede do clube.']];
+---
+<BaseLayout title="Eventos e Cultura"><PageHero eyebrow="EVENTOS & CULTURA" title="O calendário onde o Enxerim se encontra." intro="Festas, bailes, convívios e momentos que ficam na memória." />
+<section class="section event-list">{events.map(([date,title,text]) => <article><time>{date}</time><div><p class="eyebrow">AGENDA 2026</p><h2>{title}</h2><p>{text}</p></div><a href="/contactos" aria-label={`Pedir informações sobre ${title}`}>↗</a></article>)}</section>
+<section class="section gallery-call"><p class="eyebrow">MULTIMÉDIA</p><h2>Momentos que merecem<br/>ser revistos.</h2><p>Brevemente: álbuns de festas, provas de ginástica e convívios do clube.</p></section></BaseLayout>

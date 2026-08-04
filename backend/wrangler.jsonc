@@ -1,0 +1,8 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "gdc-enxerim-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-04",
+  "d1_databases": [{ "binding": "DB", "database_name": "gdc-enxerim", "database_id": "REPLACE_WITH_D1_DATABASE_ID" }],
+  "vars": { "CORS_ORIGIN": "http://localhost:4321" }
+}

@@ -1,0 +1,23 @@
+---
+const pathname = Astro.url.pathname;
+const nav = [
+  ['Início', '/'], ['O Clube', '/o-clube'], ['Ginástica', '/atividades/ginastica'],
+  ['Caça', '/atividades/caca'], ['Eventos', '/eventos'], ['Sócios', '/area-de-socios'], ['Contactos', '/contactos']
+];
+---
+<header class="site-header">
+  <a class="brand" href="/" aria-label="GDC Enxerim — início"><span class="brand-mark">GDC</span><span>Enxerim<small>DESPORTO · CULTURA · COMUNIDADE</small></span></a>
+  <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  <nav aria-label="Navegação principal">
+    {nav.map(([label, href]) => <a class={pathname === href ? 'active' : ''} href={href}>{label}</a>)}
+    <a class="account-link" href="/area-reservada">Área reservada</a>
+  </nav>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const nav = document.querySelector<HTMLElement>('.site-header nav');
+  button?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(open));
+  });
+</script>
