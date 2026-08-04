@@ -4,5 +4,5 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-08-04",
   "d1_databases": [{ "binding": "DB", "database_name": "gdc-enxerim", "database_id": "6890d746-0c56-4c3e-9484-55d3f163be2f" }],
-  "vars": { "CORS_ORIGIN": "http://localhost:4321" }
+  "vars": { "CORS_ORIGIN": "https://gdcenxerim.pages.dev" }
 }
