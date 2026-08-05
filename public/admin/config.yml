@@ -9,6 +9,18 @@ media_folder: public/uploads
 public_folder: /uploads
 locale: pt
 collections:
+  - name: destaques-home
+    label: Destaques da Home
+    folder: src/content/destaques-home
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: Título, name: title, widget: string}
+      - {label: Texto, name: summary, widget: text}
+      - {label: Imagem de fundo, name: image, widget: image}
+      - {label: Texto do botão, name: button_label, widget: string}
+      - {label: Ligação do botão, name: link, widget: string, hint: "Ex.: /eventos ou /atividades/ginastica"}
+      - {label: Ordem, name: order, widget: number, value_type: int, default: 1, min: 1}
   - name: noticias
     label: Notícias
     folder: src/content/noticias
