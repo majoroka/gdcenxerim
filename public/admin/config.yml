@@ -20,16 +20,6 @@ collections:
       - {label: Imagem, name: image, widget: image, required: false}
       - {label: Resumo, name: summary, widget: text}
       - {label: Corpo, name: body, widget: markdown}
-  - name: jogos
-    label: Jogos e Resultados
-    folder: src/content/jogos
-    create: true
-    fields:
-      - {label: Competição, name: competition, widget: string}
-      - {label: Data, name: date, widget: datetime}
-      - {label: Adversário, name: opponent, widget: string}
-      - {label: Resultado, name: result, widget: string, required: false}
-      - {label: Notas, name: body, widget: markdown, required: false}
   - name: plantel
     label: Plantel
     folder: src/content/plantel

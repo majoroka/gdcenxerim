@@ -18,7 +18,7 @@ Site estático em Astro para o Grupo Desportivo e Cultural do Enxerim, com conte
 
 ## Conteúdos e backoffice
 
-O administrador acede a `/admin/`. O Decap CMS grava diretamente no repositório GitHub, nas coleções Notícias, Jogos/Resultados, Plantel e Patrocinadores.
+O administrador acede a `/admin/`. O Decap CMS grava diretamente no repositório GitHub as notícias, eventos, páginas do site, patrocinadores e restantes conteúdos configurados.
 
 O Worker inclui o OAuth proxy compatível com Decap (`/auth` e `/callback`). Para o ativar, crie uma OAuth App no GitHub com a callback URL `https://<worker>.workers.dev/callback`, defina os segredos `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET` no Worker e atualize `base_url` em `public/admin/config.yml` com esse URL. Esta intervenção é necessária porque o GitHub OAuth não permite que um site estático guarde com segurança o segredo do cliente.
 
