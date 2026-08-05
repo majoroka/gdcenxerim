@@ -20,15 +20,6 @@ collections:
       - {label: Imagem, name: image, widget: image, required: false}
       - {label: Resumo, name: summary, widget: text}
       - {label: Corpo, name: body, widget: markdown}
-  - name: plantel
-    label: Plantel
-    folder: src/content/plantel
-    create: true
-    fields:
-      - {label: Nome, name: title, widget: string}
-      - {label: Função, name: role, widget: string}
-      - {label: Fotografia, name: image, widget: image, required: false}
-      - {label: Biografia, name: body, widget: markdown, required: false}
   - name: patrocinadores
     label: Patrocinadores
     folder: src/content/patrocinadores
