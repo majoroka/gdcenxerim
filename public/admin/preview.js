@@ -21,3 +21,60 @@ const DestaqueHomePreview = createClass({
 
 CMS.registerPreviewStyle('/admin/preview.css');
 CMS.registerPreviewTemplate('destaques-home', DestaqueHomePreview);
+
+const HeaderFrame = createClass({
+  componentDidMount() {
+    this.observer = new ResizeObserver(() => this.fit());
+    this.observer.observe(this.container);
+  },
+  componentWillUnmount() {
+    this.observer.disconnect();
+  },
+  componentDidUpdate() {
+    this.updateHeader();
+  },
+  fit() {
+    const scale = Math.min(1, this.container.clientWidth / this.props.width);
+    this.frame.style.transform = 'scale(' + scale + ')';
+    this.container.style.height = this.props.height * scale + 'px';
+  },
+  updateHeader() {
+    const header = this.frame?.contentDocument?.querySelector('.site-header');
+    if (!header) return;
+    const { data, logo } = this.props;
+    const image = header.querySelector('.club-logo');
+    image.hidden = !logo;
+    if (logo && image.getAttribute('src') !== logo) image.src = logo;
+    header.querySelector('.brand-mark').hidden = Boolean(logo);
+    header.querySelector('.club-name').textContent = data.get('title') || '';
+    header.querySelector('.brand-text').classList.toggle('regular', data.get('weight') === 'Normal');
+    const tagline = header.querySelector('small');
+    tagline.textContent = data.get('tagline') || '';
+    tagline.hidden = !tagline.textContent;
+    tagline.classList.toggle('uppercase', Boolean(data.get('uppercase')));
+    this.fit();
+  },
+  render() {
+    const { label, width, height } = this.props;
+    return h('section', null,
+      h('h3', null, label),
+      h('div', { ref: el => { this.container = el; }, style: { overflow: 'hidden' } },
+        h('iframe', {
+          ref: el => { this.frame = el; }, title: label, tabIndex: -1,
+          src: '/admin/preview-cabecalho/', onLoad: this.updateHeader,
+          style: { width, height, maxWidth: 'none', border: 0, transformOrigin: 'top left', pointerEvents: 'none' }
+        })
+      )
+    );
+  }
+});
+
+CMS.registerPreviewTemplate('cabecalho', ({ entry, getAsset }) => {
+  const data = entry.get('data');
+  const path = data.get('logo');
+  const logo = path ? String(getAsset(path) || path) : '';
+  return h('div', { style: { padding: '0 12px', fontFamily: 'sans-serif' } },
+    h(HeaderFrame, { label: 'Computador', width: 1280, height: 82, data, logo }),
+    h(HeaderFrame, { label: 'Telemóvel', width: 375, height: 70, data, logo })
+  );
+});
