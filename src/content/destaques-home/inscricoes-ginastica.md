@@ -5,4 +5,5 @@ image: /images/hero-enxerim.png
 button_label: Ver horários
 link: /atividades/ginastica
 order: 2
+active: true
 ---

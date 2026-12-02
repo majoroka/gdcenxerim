@@ -5,4 +5,5 @@ image: /images/hero-enxerim.png
 button_label: Ver evento
 link: /eventos
 order: 1
+active: true
 ---

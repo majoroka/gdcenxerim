@@ -12,6 +12,7 @@ collections:
   - name: destaques-home
     label: Destaques da Home
     folder: src/content/destaques-home
+    summary: "{{title}} — {{active | ternary('Ativo','Oculto')}}"
     create: true
     slug: "{{slug}}"
     fields:
@@ -21,6 +22,7 @@ collections:
       - {label: Texto do botão, name: button_label, widget: string}
       - {label: Ligação do botão, name: link, widget: string, hint: "Ex.: /eventos ou /atividades/ginastica"}
       - {label: Ordem, name: order, widget: number, value_type: int, default: 1, min: 1}
+      - {label: Ativo, name: active, widget: boolean, default: true, required: false, hint: "Desative para ocultar este destaque da página inicial."}
   - name: noticias
     label: Notícias
     folder: src/content/noticias

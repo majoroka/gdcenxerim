@@ -5,4 +5,5 @@ image: /images/hero-enxerim.png
 button_label: Conhecer vantagens
 link: /area-de-socios
 order: 3
+active: true
 ---
