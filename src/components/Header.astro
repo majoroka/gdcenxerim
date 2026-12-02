@@ -1,4 +1,5 @@
 ---
+import identity from '../data/cabecalho.json';
 const pathname = Astro.url.pathname;
 const nav = [
   ['Início', '/'], ['O Clube', '/o-clube'], ['Ginástica', '/atividades/ginastica'],
@@ -6,13 +7,28 @@ const nav = [
 ];
 ---
 <header class="site-header">
-  <a class="brand" href="/" aria-label="GDC Enxerim — início"><span class="brand-mark">GDC</span><span>Enxerim<small>DESPORTO · CULTURA · COMUNIDADE</small></span></a>
+  <a class="brand" href="/" aria-label={`${identity.title} — início`}>
+    {identity.logo
+      ? <img class="club-logo" src={identity.logo} alt="" width="40" height="40" />
+      : <span class="brand-mark">GDC</span>}
+    <span class:list={['brand-text', { regular: identity.weight === 'Normal' }]}>
+      {identity.title}
+      {identity.tagline && <small class:list={{ uppercase: identity.uppercase }}>{identity.tagline}</small>}
+    </span>
+  </a>
   <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
   <nav aria-label="Navegação principal">
     {nav.map(([label, href]) => <a class={pathname === href ? 'active' : ''} href={href}>{label}</a>)}
     <a class="account-link" href="/area-reservada">Área reservada</a>
   </nav>
 </header>
+<style>
+  .brand { min-width: 0; }
+  .brand-text { overflow-wrap: anywhere; }
+  .brand-text.regular { font-weight: 400; }
+  .uppercase { text-transform: uppercase; }
+  .club-logo { flex: none; object-fit: contain; }
+</style>
 <script>
   const button = document.querySelector<HTMLButtonElement>('.nav-toggle');
   const nav = document.querySelector<HTMLElement>('.site-header nav');

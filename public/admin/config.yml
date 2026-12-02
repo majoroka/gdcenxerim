@@ -12,7 +12,9 @@ collections:
   - name: destaques-home
     label: Destaques da Home
     folder: src/content/destaques-home
-    summary: "{{title}} — {{active | ternary('Ativo','Oculto')}}"
+    summary: "{{order}} · {{title}} — {{active | ternary('Ativo','Oculto')}}"
+    sortable_fields:
+      - {field: order, label: Ordem, default_sort: asc}
     create: true
     slug: "{{slug}}"
     fields:
@@ -21,8 +23,20 @@ collections:
       - {label: Imagem de fundo, name: image, widget: image}
       - {label: Texto do botão, name: button_label, widget: string}
       - {label: Ligação do botão, name: link, widget: string, hint: "Ex.: /eventos ou /atividades/ginastica"}
-      - {label: Ordem, name: order, widget: number, value_type: int, default: 1, min: 1}
+      - {label: Ordem, name: order, widget: number, value_type: int, min: 1, hint: "Escolha um número diferente para cada destaque. O menor aparece primeiro."}
       - {label: Ativo, name: active, widget: boolean, default: true, required: false, hint: "Desative para ocultar este destaque da página inicial."}
+  - name: identidade
+    label: Identidade do clube
+    files:
+      - name: cabecalho
+        label: Cabeçalho
+        file: src/data/cabecalho.json
+        fields:
+          - {label: Logótipo, name: logo, widget: image, required: false, hint: "Se deixar vazio, aparecem as iniciais GDC."}
+          - {label: Nome apresentado, name: title, widget: string}
+          - {label: Lema, name: tagline, widget: string, required: false}
+          - {label: Peso do nome, name: weight, widget: select, options: [Normal, Negrito]}
+          - {label: Lema em maiúsculas, name: uppercase, widget: boolean, required: false, default: true}
   - name: noticias
     label: Notícias
     folder: src/content/noticias
