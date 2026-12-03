@@ -31,7 +31,7 @@ Use o painel de pré-visualização da ficha **Menu principal** para comparar as
 
 ## Notícias
 
-Preencha o título, a data, um resumo breve e o texto completo em **Corpo**. A página inicial mostra os cartões das três notícias mais recentes pela data indicada. O botão **Saber mais** abre a notícia completa, com a data, o resumo e o texto da ficha. A ligação **Todas as notícias** aparece por baixo dos cartões e também em cada notícia. Abre o arquivo completo, da notícia mais recente à mais antiga. Se carregar uma imagem, esta aparece no cartão e na página da notícia. Se deixar o campo vazio, ambos apresentam só texto.
+Preencha o título, a data, um resumo breve e o texto completo em **Corpo**. A página inicial mostra até quatro notícias, com a mais recente em destaque. O botão **Ler mais** abre a notícia completa, com a data, o resumo e o texto da ficha. A ligação **Ver todas as notícias** abre o arquivo completo, da notícia mais recente à mais antiga. Se carregar uma imagem, esta aparece no cartão e na página da notícia. Se deixar o campo vazio, ambos apresentam só texto.
 
 - **Imagem opcional:** 1200 × 675 px (16:9), em WebP ou JPEG, idealmente até 250 KB.
 
