@@ -23,6 +23,10 @@ Em **Cabeçalho**, edite o logótipo, o nome e o lema. Pode ajustar o peso do no
 - **Logótipo:** use PNG ou WebP com fundo transparente. Cerca de 512 px no lado maior é suficiente. Mantenha as proporções originais e corte as margens transparentes excessivas. Aponte para menos de 150 KB.
 - **Tamanho no site:** ajuste o espaço do logótipo de 24 a 120 px no computador e de 24 a 56 px no telemóvel. Cada campo usa 40 px quando fica vazio. O cabeçalho de computador cresce para acomodar a imagem.
 
+Em **Menu principal**, edite o texto e a ligação de cada item. Pode acrescentar, remover ou arrastar itens para mudar a ordem. Use caminhos como `/eventos` para páginas do site e endereços completos com `https://` para ligações externas. A opção **Destacar com contorno** dá ao item o estilo usado na Área reservada.
+
+Escolha um tamanho de 14 a 22 px e o estilo **Como está escrito**, **Maiúsculas** ou **Minúsculas**. As duas opções aplicam-se ao menu no computador e no telemóvel.
+
 ## Notícias
 
 Preencha o título, a data, um resumo breve e o texto completo em **Corpo**. A página inicial mostra os cartões das três notícias mais recentes pela data indicada. O botão **Saber mais** abre a notícia completa, com a data, o resumo e o texto da ficha. Se carregar uma imagem, esta aparece no cartão e na página da notícia. Se deixar o campo vazio, ambos apresentam só texto.

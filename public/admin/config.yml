@@ -61,6 +61,38 @@ collections:
           - {label: Lema, name: tagline, widget: string, required: false}
           - {label: Peso do nome, name: weight, widget: select, options: [Normal, Negrito]}
           - {label: Lema em maiúsculas, name: uppercase, widget: boolean, required: false, default: true}
+      - name: menu-principal
+        label: Menu principal
+        file: src/data/menu.json
+        fields:
+          - label: Tamanho da letra (px)
+            name: font_size
+            widget: number
+            value_type: int
+            min: 14
+            max: 22
+            hint: "Aplica-se aos itens do menu em computador e telemóvel."
+          - label: Maiúsculas e minúsculas
+            name: letter_case
+            widget: select
+            options:
+              - {label: Como está escrito, value: original}
+              - {label: Maiúsculas, value: uppercase}
+              - {label: Minúsculas, value: lowercase}
+          - label: Itens do menu
+            name: items
+            widget: list
+            required: false
+            summary: "{{fields.label}}"
+            hint: "Arraste os itens para mudar a ordem. A lista segue de cima para baixo."
+            fields:
+              - {label: Texto, name: label, widget: string}
+              - label: Ligação
+                name: href
+                widget: string
+                hint: "Use um caminho do site, como /eventos, ou uma ligação que comece por https://."
+                pattern: ['^(?:/(?![/\\])\S*|https://[^/\s]\S*)$', "Introduza um caminho do site ou uma ligação HTTPS, sem espaços."]
+              - {label: Destacar com contorno, name: highlight, widget: boolean, required: false, default: false}
   - name: noticias
     label: Notícias
     folder: src/content/noticias

@@ -1,16 +1,16 @@
 ---
 import headerData from '../data/cabecalho.json';
+import menu from '../data/menu.json';
 const identity: typeof headerData & { logo_size?: number; logo_size_mobile?: number } = headerData;
 const logoSizes = {
   '--club-logo-size': Number.isFinite(identity.logo_size) ? `${identity.logo_size}px` : undefined,
   '--club-logo-size-mobile': Number.isFinite(identity.logo_size_mobile) ? `${identity.logo_size_mobile}px` : undefined,
 };
 const { preview = false } = Astro.props;
-const pathname = preview ? '/' : Astro.url.pathname;
-const nav = [
-  ['Início', '/'], ['O Clube', '/o-clube'], ['Ginástica', '/atividades/ginastica'],
-  ['Caça', '/atividades/caca'], ['Eventos', '/eventos'], ['Sócios', '/area-de-socios'], ['Contactos', '/contactos']
-];
+const pathname = preview ? '' : Astro.url.pathname.replace(/\/+$/, '');
+const links = (menu.items ?? [])
+  .map(item => ({ ...item, label: item.label.trim(), href: item.href.trim() }))
+  .filter(({ label, href }) => label && /^(?:\/(?![/\\])\S*|https:\/\/[^/\s]\S*)$/.test(href));
 ---
 <header class="site-header">
   <a class="brand" href="/" aria-label={`${identity.title} — início`}>
@@ -31,11 +31,26 @@ const nav = [
       {(preview || identity.tagline) && <small hidden={!identity.tagline} class:list={{ uppercase: identity.uppercase }}>{identity.tagline}</small>}
     </span>
   </a>
-  <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
-  <nav aria-label="Navegação principal">
-    {nav.map(([label, href]) => <a class={pathname === href ? 'active' : ''} href={href}>{label}</a>)}
-    <a class="account-link" href="/area-reservada">Área reservada</a>
-  </nav>
+  {links.length > 0 && (
+    <>
+      <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">☰</button>
+      <nav
+        id="menu-principal"
+        class:list={['main-nav', { 'menu-uppercase': menu.letter_case === 'uppercase', 'menu-lowercase': menu.letter_case === 'lowercase' }]}
+        style={Number.isFinite(menu.font_size) ? { '--menu-font-size': menu.font_size + 'px' } : undefined}
+        aria-label="Navegação principal"
+      >
+        {links.map(({ label, href, highlight }) => {
+          const current = href.replace(/\/+$/, '') === pathname;
+          return (
+            <a class:list={{ active: current, 'account-link': highlight }} href={href} aria-current={current ? 'page' : undefined}>
+              {label}
+            </a>
+          );
+        })}
+      </nav>
+    </>
+  )}
 </header>
 <style>
   .brand { min-width: 0; }
@@ -43,6 +58,13 @@ const nav = [
   .brand-text { overflow-wrap: anywhere; }
   .brand-text.regular { font-weight: 400; }
   .uppercase { text-transform: uppercase; }
+  .main-nav {
+    font-size: clamp(14px, var(--menu-font-size, 17px), 22px);
+    overflow-wrap: anywhere;
+  }
+  .main-nav a { line-height: 1.2; }
+  .menu-uppercase { text-transform: uppercase; }
+  .menu-lowercase { text-transform: lowercase; }
   .club-logo {
     --club-logo-dimension: clamp(24px, var(--club-logo-size, 40px), 120px);
     flex: none;
@@ -57,8 +79,19 @@ const nav = [
       padding-block: 8px;
       gap: 16px;
     }
+    .main-nav {
+      min-width: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px clamp(10px, 1.4vw, 22px);
+    }
   }
   @media (max-width: 760px) {
+    .main-nav {
+      top: 100%;
+      max-height: calc(100dvh - 70px);
+      overflow-y: auto;
+    }
     .club-logo {
       --club-logo-dimension: clamp(24px, var(--club-logo-size-mobile, 40px), 56px);
     }
@@ -70,5 +103,6 @@ const nav = [
   button?.addEventListener('click', () => {
     const open = nav?.classList.toggle('open');
     button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   });
 </script>

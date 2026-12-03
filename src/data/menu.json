@@ -1,0 +1,14 @@
+{
+  "font_size": 17,
+  "letter_case": "original",
+  "items": [
+    { "label": "Início", "href": "/" },
+    { "label": "O Clube", "href": "/o-clube" },
+    { "label": "Ginástica", "href": "/atividades/ginastica" },
+    { "label": "Caça", "href": "/atividades/caca" },
+    { "label": "Eventos", "href": "/eventos" },
+    { "label": "Sócios", "href": "/area-de-socios" },
+    { "label": "Contactos", "href": "/contactos" },
+    { "label": "Área reservada", "href": "/area-reservada", "highlight": true }
+  ]
+}
