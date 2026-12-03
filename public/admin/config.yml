@@ -106,7 +106,7 @@ collections:
         name: image
         widget: image
         required: false
-        hint: "1200 × 675 px (16:9). Use WebP ou JPEG, idealmente até 250 KB."
+        hint: "1200 × 675 px (16:9), em WebP ou JPEG, idealmente até 250 KB. A imagem aparece inteira em Todas as notícias e na notícia completa. Na página inicial pode ser recortada: deixe margem à volta do assunto principal."
       - {label: Resumo, name: summary, widget: text}
       - {label: Corpo, name: body, widget: markdown}
   - name: patrocinadores

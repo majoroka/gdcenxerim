@@ -12,15 +12,19 @@ const formatDate = new Intl.DateTimeFormat('pt-PT', { dateStyle: 'long', timeZon
   <div class="section news-archive">
     {news.length > 0 ? (
       <ul class="news-list">
-        {news.map(({ id, data }) => (
-          <li>
-            <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate.format(data.date)}</time>
-            <div>
-              <h2><a href={`/noticias/${id}/`}>{data.title}</a></h2>
-              <p>{data.summary}</p>
-            </div>
-          </li>
-        ))}
+        {news.map(({ id, data }) => {
+          const image = data.image?.trim();
+          return (
+            <li class:list={{ 'with-image': !!image }}>
+              {image && <img class="archive-image" src={image} alt="" loading="lazy" decoding="async" />}
+              <div class="archive-copy">
+                <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate.format(data.date)}</time>
+                <h2><a href={`/noticias/${id}/`}>{data.title}</a></h2>
+                <p>{data.summary}</p>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     ) : <p>Ainda não há notícias publicadas.</p>}
   </div>
@@ -31,16 +35,30 @@ const formatDate = new Intl.DateTimeFormat('pt-PT', { dateStyle: 'long', timeZon
   .news-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .news-list li {
     display: grid;
-    grid-template-columns: 150px minmax(0, 1fr);
-    gap: 20px;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
     padding-block: 24px;
     border-bottom: 1px solid var(--line);
   }
-  .news-list time { color: #325574; font-weight: 600; }
+  .news-list .with-image { grid-template-columns: clamp(140px, 24%, 220px) minmax(0, 1fr); }
+  .archive-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #e8eef2;
+  }
+  .archive-copy { overflow-wrap: anywhere; }
+  .news-list time { display: block; color: #325574; font-weight: 600; margin-bottom: 4px; }
   .news-list h2 { font-size: clamp(24px, 3vw, 36px); letter-spacing: normal; margin-bottom: 6px; }
   .news-list h2 a:hover, .news-list h2 a:focus-visible { text-decoration: underline; }
   .news-list p { margin: 0; }
   @media (max-width: 760px) {
-    .news-list li { grid-template-columns: 1fr; gap: 6px; }
+    .news-list .with-image {
+      grid-template-columns: clamp(80px, 28%, 140px) minmax(0, 1fr);
+      gap: 14px;
+    }
   }
 </style>

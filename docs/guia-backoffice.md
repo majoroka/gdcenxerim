@@ -31,9 +31,9 @@ Use o painel de pré-visualização da ficha **Menu principal** para comparar as
 
 ## Notícias
 
-Preencha o título, a data, um resumo breve e o texto completo em **Corpo**. A página inicial mostra até quatro notícias, com a mais recente em destaque. O botão **Ler mais** abre a notícia completa, com a data, o resumo e o texto da ficha. A ligação **Ver todas as notícias** abre o arquivo completo, da notícia mais recente à mais antiga. Se carregar uma imagem, esta aparece no cartão e na página da notícia. Se deixar o campo vazio, ambos apresentam só texto.
+Preencha o título, a data, um resumo breve e o texto completo em **Corpo**. A página inicial mostra até quatro notícias, com a mais recente em destaque. O botão **Ler mais** abre a notícia completa, com a data, o resumo e o texto da ficha. A ligação **Ver todas as notícias** abre o arquivo completo, da notícia mais recente à mais antiga, com a miniatura à esquerda de cada notícia que tem imagem. As notícias sem imagem aparecem só com texto.
 
-- **Imagem opcional:** 1200 × 675 px (16:9), em WebP ou JPEG, idealmente até 250 KB.
+- **Imagem opcional:** 1200 × 675 px (16:9), em WebP ou JPEG, idealmente até 250 KB. A miniatura no arquivo e a imagem na notícia completa preservam toda a fotografia, incluindo ficheiros de outras proporções. Na página inicial, os cartões podem recortar a imagem para preencher o espaço. Deixe margem à volta do assunto e mantenha rostos e texto importante junto ao centro, sobretudo se a notícia ficar no cartão maior.
 
 ## Patrocinadores
 
