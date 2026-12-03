@@ -1,0 +1,56 @@
+---
+title: Guia de edição do backoffice
+---
+
+## Publicar uma alteração
+
+1. Abra a secção do conteúdo que quer alterar e edite a ficha.
+2. Confira o texto, as ligações e, quando disponível, a pré-visualização no editor.
+3. Clique em **Publicar**. O backoffice guarda a alteração no GitHub e o Cloudflare Pages atualiza o site a partir daí. Se ainda estiver a ver a versão anterior, aguarde a conclusão da publicação e recarregue a página.
+
+## Destaques da Home
+
+Cada ficha corresponde a um slide. Preencha o título, um texto curto, a imagem de fundo, o texto do botão e a respetiva ligação. Use, por exemplo, `/eventos` para ligar à agenda.
+
+- **Ordem:** use números diferentes para os slides. O menor aparece primeiro.
+- **Ativo:** desligue para ocultar o slide e guardar o conteúdo para mais tarde. A lista indica o estado junto ao título.
+- **Imagem de fundo:** 2400 × 1350 px (16:9). Prefira WebP, com cerca de 400 KB se mantiver boa qualidade. Use 700 KB como referência máxima. Deixe margem à volta do assunto principal, pois o enquadramento muda no telemóvel. Escreva títulos e datas nos campos do slide para continuarem legíveis mesmo quando a imagem é cortada.
+
+## Identidade do clube
+
+Em **Cabeçalho**, edite o logótipo, o nome e o lema. Pode ajustar o peso do nome e as maiúsculas do lema. Compare as vistas **Computador** e **Telemóvel** enquanto edita.
+
+- **Logótipo:** use PNG ou WebP com fundo transparente. Cerca de 512 px no lado maior é suficiente. Mantenha as proporções originais e corte as margens transparentes excessivas. Aponte para menos de 150 KB.
+- **Tamanho no site:** os dois campos ajustam o espaço de 24 a 56 px no cabeçalho, independentemente do tamanho do ficheiro. O computador usa 40 px por defeito. Se deixar o campo do telemóvel vazio, este usa o tamanho do computador.
+
+## Notícias
+
+Preencha o título, a data e um resumo breve. Os cartões da página inicial mostram o título e o resumo das três notícias mais recentes pela data indicada. Pode guardar o texto completo e uma imagem na ficha. O cartão atual apresenta apenas texto.
+
+- **Imagem opcional:** 1200 × 675 px (16:9), em WebP ou JPEG, idealmente até 250 KB.
+
+## Patrocinadores
+
+Preencha o nome oficial, carregue o logótipo e, se existir, indique o endereço completo do site do patrocinador. A coleção serve para guardar estes dados. A lista atual de apoios no rodapé é definida no código.
+
+- **Logótipo:** cerca de 512 px no lado maior, em PNG ou WebP transparente, idealmente até 150 KB. Mantenha as proporções da marca.
+
+## Eventos e Agenda
+
+Preencha o nome, a data, a categoria e um resumo com o local, a hora e a informação necessária para participar. A lista pública ordena os eventos por data e mostra a categoria, o nome e o resumo. A descrição complementar fica na ficha. Esta secção não tem campo de imagem. Para divulgar um evento com cartaz na página inicial, crie também um slide em **Destaques da Home**.
+
+## Páginas do site
+
+Abra a ficha da página que quer atualizar. O nome interno identifica a ficha no editor. Os campos de destaque e de secção alimentam os blocos correspondentes conforme a página. Na ficha **Página inicial**, o título da secção aparece acima das notícias. O conteúdo do slider é gerido em **Destaques da Home**. Elementos como os horários da ginástica e a composição dos órgãos sociais continuam definidos no código. As fichas não têm campos de imagem próprios.
+
+## Contactos e definições
+
+Atualize a morada, o e-mail, o telefone e os endereços das redes sociais. A morada, o e-mail e o telefone aparecem nos contactos e no rodapé. As ligações sociais aparecem no rodapé. A página de sócios ainda encaminha as informações sobre pagamentos para a secretaria.
+
+## Biblioteca de imagens
+
+Use nomes de ficheiro descritivos, com hífen entre palavras, como `convivio-verao.webp`. As dimensões e pesos deste guia são recomendações de preparação. Antes de remover um ficheiro da biblioteca, confirme se ainda é usado num destaque, no logótipo ou noutra ficha.
+
+## Manter este guia atualizado
+
+Quando mudar um campo ou a forma como um conteúdo aparece no site, atualize aqui as instruções da secção correspondente. Se alterar um formato de imagem ou acrescentar uma nova secção, registe também as dimensões recomendadas, o peso e onde esse conteúdo aparece.

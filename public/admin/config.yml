@@ -108,3 +108,14 @@ collections:
       - {label: Facebook, name: facebook, widget: string, required: false}
       - {label: IBAN, name: iban, widget: string, required: false}
       - {label: MB Way, name: mbway, widget: string, required: false}
+  - name: documentacao
+    label: Documentação
+    format: frontmatter
+    delete: false
+    files:
+      - name: guia-edicao
+        label: Guia de edição
+        file: docs/guia-backoffice.md
+        fields:
+          - {label: Título, name: title, widget: string}
+          - {label: Instruções, name: body, widget: markdown}
