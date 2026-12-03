@@ -44,15 +44,23 @@ const nav = [
   .brand-text.regular { font-weight: 400; }
   .uppercase { text-transform: uppercase; }
   .club-logo {
-    --club-logo-dimension: clamp(24px, var(--club-logo-size, 40px), 56px);
+    --club-logo-dimension: clamp(24px, var(--club-logo-size, 40px), 120px);
     flex: none;
     width: var(--club-logo-dimension);
     height: var(--club-logo-dimension);
     object-fit: contain;
   }
+  @media (min-width: 761px) {
+    .site-header {
+      height: auto;
+      min-height: 82px;
+      padding-block: 8px;
+      gap: 16px;
+    }
+  }
   @media (max-width: 760px) {
     .club-logo {
-      --club-logo-dimension: clamp(24px, var(--club-logo-size-mobile, var(--club-logo-size, 40px)), 56px);
+      --club-logo-dimension: clamp(24px, var(--club-logo-size-mobile, 40px), 56px);
     }
   }
 </style>

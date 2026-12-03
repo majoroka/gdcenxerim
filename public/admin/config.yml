@@ -46,9 +46,9 @@ collections:
             value_type: int
             default: 40
             min: 24
-            max: 56
+            max: 120
             required: false
-            hint: "De 24 a 56 px. Se deixar vazio, usa 40 px."
+            hint: "De 24 a 120 px. Se deixar vazio, usa 40 px."
           - label: Tamanho do logótipo no telemóvel (px)
             name: logo_size_mobile
             widget: number
@@ -56,7 +56,7 @@ collections:
             min: 24
             max: 56
             required: false
-            hint: "De 24 a 56 px. Se deixar vazio, usa o tamanho do computador."
+            hint: "De 24 a 56 px. Se deixar vazio, usa 40 px."
           - {label: Nome apresentado, name: title, widget: string}
           - {label: Lema, name: tagline, widget: string, required: false}
           - {label: Peso do nome, name: weight, widget: select, options: [Normal, Negrito]}

@@ -1,0 +1,44 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+
+export const getStaticPaths = (async () => {
+  const entries: CollectionEntry<'noticias'>[] = await getCollection('noticias');
+  return entries.map(entry => ({ params: { id: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { title, date, summary, image } = entry.data;
+const { Content } = await render(entry);
+const dateLabel = date.toLocaleDateString('pt-PT', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<BaseLayout title={title} description={summary}>
+  <article>
+    <PageHero eyebrow="NOTÍCIAS" title={title} intro={summary} />
+    <div class="section news-article">
+      <time datetime={date.toISOString().slice(0, 10)}>{dateLabel}</time>
+      {image?.trim() && <img class="article-image" src={image.trim()} alt="" decoding="async" />}
+      <div class="article-body">
+        <Content />
+      </div>
+      <a class="text-link" href="/">← Voltar à página inicial</a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .news-article {
+    max-width: 784px;
+    margin-inline: auto;
+    padding: clamp(32px, 6vw, 72px) 24px;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+  time { display: block; margin-bottom: 24px; }
+  .article-image { display: block; width: 100%; height: auto; margin-bottom: 24px; }
+  .article-body :global(img) { max-width: 100%; height: auto; }
+  .article-body :global(a) { text-decoration: underline; }
+  .news-article .text-link { font-size: 16px; }
+</style>

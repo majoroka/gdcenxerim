@@ -35,8 +35,11 @@ const HeaderFrame = createClass({
   },
   fit() {
     const scale = Math.min(1, this.container.clientWidth / this.props.width);
+    const header = this.frame.contentDocument?.querySelector('.site-header');
+    const height = header?.offsetHeight || this.props.height;
+    this.frame.style.height = height + 'px';
     this.frame.style.transform = 'scale(' + scale + ')';
-    this.container.style.height = this.props.height * scale + 'px';
+    this.container.style.height = height * scale + 'px';
   },
   updateHeader() {
     const header = this.frame?.contentDocument?.querySelector('.site-header');
@@ -74,7 +77,7 @@ const HeaderFrame = createClass({
         h('iframe', {
           ref: el => { this.frame = el; }, title: label, tabIndex: -1,
           src: '/admin/preview-cabecalho/', onLoad: this.updateHeader,
-          style: { width, height, maxWidth: 'none', border: 0, transformOrigin: 'top left', pointerEvents: 'none' }
+          style: { display: 'block', width, height, maxWidth: 'none', border: 0, transformOrigin: 'top left', pointerEvents: 'none' }
         })
       )
     );

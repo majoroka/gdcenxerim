@@ -21,11 +21,11 @@ Cada ficha corresponde a um slide. Preencha o título, um texto curto, a imagem 
 Em **Cabeçalho**, edite o logótipo, o nome e o lema. Pode ajustar o peso do nome e as maiúsculas do lema. Compare as vistas **Computador** e **Telemóvel** enquanto edita.
 
 - **Logótipo:** use PNG ou WebP com fundo transparente. Cerca de 512 px no lado maior é suficiente. Mantenha as proporções originais e corte as margens transparentes excessivas. Aponte para menos de 150 KB.
-- **Tamanho no site:** os dois campos ajustam o espaço de 24 a 56 px no cabeçalho, independentemente do tamanho do ficheiro. O computador usa 40 px por defeito. Se deixar o campo do telemóvel vazio, este usa o tamanho do computador.
+- **Tamanho no site:** ajuste o espaço do logótipo de 24 a 120 px no computador e de 24 a 56 px no telemóvel. Cada campo usa 40 px quando fica vazio. O cabeçalho de computador cresce para acomodar a imagem.
 
 ## Notícias
 
-Preencha o título, a data e um resumo breve. A página inicial mostra os cartões das três notícias mais recentes pela data indicada. Cada cartão mostra o título e o resumo. Ao carregar uma imagem na ficha, esta aparece acima do texto. Se deixar o campo vazio, o cartão apresenta só texto. Pode guardar o texto completo na ficha.
+Preencha o título, a data, um resumo breve e o texto completo em **Corpo**. A página inicial mostra os cartões das três notícias mais recentes pela data indicada. O botão **Saber mais** abre a notícia completa, com a data, o resumo e o texto da ficha. Se carregar uma imagem, esta aparece no cartão e na página da notícia. Se deixar o campo vazio, ambos apresentam só texto.
 
 - **Imagem opcional:** 1200 × 675 px (16:9), em WebP ou JPEG, idealmente até 250 KB.
 
