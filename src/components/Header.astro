@@ -1,7 +1,10 @@
 ---
 import headerData from '../data/cabecalho.json';
-const identity: typeof headerData & { logo_size?: number } = headerData;
-const logoSize = Number.isFinite(identity.logo_size) ? `${identity.logo_size}px` : undefined;
+const identity: typeof headerData & { logo_size?: number; logo_size_mobile?: number } = headerData;
+const logoSizes = {
+  '--club-logo-size': Number.isFinite(identity.logo_size) ? `${identity.logo_size}px` : undefined,
+  '--club-logo-size-mobile': Number.isFinite(identity.logo_size_mobile) ? `${identity.logo_size_mobile}px` : undefined,
+};
 const { preview = false } = Astro.props;
 const pathname = preview ? '/' : Astro.url.pathname;
 const nav = [
@@ -19,7 +22,7 @@ const nav = [
         alt=""
         width="40"
         height="40"
-        style={logoSize ? { '--club-logo-size': logoSize } : undefined}
+        style={logoSizes}
       />
     )}
     {(preview || !identity.logo) && <span class="brand-mark" hidden={!!identity.logo}>GDC</span>}
@@ -41,10 +44,16 @@ const nav = [
   .brand-text.regular { font-weight: 400; }
   .uppercase { text-transform: uppercase; }
   .club-logo {
+    --club-logo-dimension: clamp(24px, var(--club-logo-size, 40px), 56px);
     flex: none;
-    width: clamp(24px, var(--club-logo-size, 40px), 56px);
-    height: clamp(24px, var(--club-logo-size, 40px), 56px);
+    width: var(--club-logo-dimension);
+    height: var(--club-logo-dimension);
     object-fit: contain;
+  }
+  @media (max-width: 760px) {
+    .club-logo {
+      --club-logo-dimension: clamp(24px, var(--club-logo-size-mobile, var(--club-logo-size, 40px)), 56px);
+    }
   }
 </style>
 <script>
