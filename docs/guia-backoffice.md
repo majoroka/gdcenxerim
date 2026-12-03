@@ -25,7 +25,7 @@ Em **Cabeçalho**, edite o logótipo, o nome e o lema. Pode ajustar o peso do no
 
 ## Notícias
 
-Preencha o título, a data e um resumo breve. Os cartões da página inicial mostram o título e o resumo das três notícias mais recentes pela data indicada. Pode guardar o texto completo e uma imagem na ficha. O cartão atual apresenta apenas texto.
+Preencha o título, a data e um resumo breve. A página inicial mostra os cartões das três notícias mais recentes pela data indicada. Cada cartão mostra o título e o resumo. Ao carregar uma imagem na ficha, esta aparece acima do texto. Se deixar o campo vazio, o cartão apresenta só texto. Pode guardar o texto completo na ficha.
 
 - **Imagem opcional:** 1200 × 675 px (16:9), em WebP ou JPEG, idealmente até 250 KB.
 

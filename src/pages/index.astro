@@ -16,10 +16,31 @@ const slides = (await getCollection('destaquesHome', ({ data }: SlideSettings) =
     {slides.length > 1 && <div class="hero-controls"><button class="hero-arrow" data-previous aria-label="Destaque anterior">←</button><div class="hero-dots" role="tablist" aria-label="Escolher destaque">{slides.map((_: any, index: number) => <button class={index === 0 ? 'is-active' : ''} data-slide-to={index} role="tab" aria-label={`Mostrar destaque ${index + 1}`} aria-selected={index === 0 ? 'true' : 'false'}></button>)}</div><button class="hero-arrow" data-next aria-label="Destaque seguinte">→</button></div>}
   </section>}
   <section class="section split-title"><p class="eyebrow">O CLUBE EM MOVIMENTO</p><h2>{home?.data.section_title}</h2><a href="/eventos" class="text-link">Agenda completa →</a></section>
-  <section class="cards news-cards">{news.map((item: any, i: number) => <article class={`card news news-${i}`}><p class="eyebrow">NOTÍCIAS</p><h3>{item.data.title}</h3><p>{item.data.summary}</p><a href="/eventos">Saber mais <span>→</span></a></article>)}</section>
+  <section class="cards news-cards">
+    {news.map((item: any, i: number) => (
+      <article class={`card news news-${i}`}>
+        {item.data.image?.trim() && (
+          <img class="news-image" src={item.data.image.trim()} alt="" loading="lazy" decoding="async" />
+        )}
+        <p class="eyebrow">NOTÍCIAS</p>
+        <h3>{item.data.title}</h3>
+        <p>{item.data.summary}</p>
+        <a href="/eventos">Saber mais <span>→</span></a>
+      </article>
+    ))}
+  </section>
   <section class="section activity-band"><div><p class="eyebrow">ATIVIDADES REGULARES</p><h2>Escolha o seu ritmo.</h2></div><div class="activity-links"><a href="/atividades/ginastica"><span>01</span> Ginástica <b>↗</b></a><a href="/atividades/caca"><span>02</span> Caça <b>↗</b></a></div></section>
   <section class="join-banner"><div><p class="eyebrow">FAÇA PARTE</p><h2>Um clube mais forte<br/>começa consigo.</h2></div><a class="button gold" href="/area-de-socios">Conhecer vantagens</a></section>
 </BaseLayout>
+<style>
+  .news-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin-bottom: 20px;
+  }
+</style>
 <script>
   const slides = Array.from(document.querySelectorAll<HTMLElement>('.hero-slide'));
   const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-slide-to]'));
