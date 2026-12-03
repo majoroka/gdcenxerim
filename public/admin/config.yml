@@ -12,6 +12,8 @@ collections:
   - name: destaques-home
     label: Destaques da Home
     folder: src/content/destaques-home
+    media_folder: /public/uploads/destaques
+    public_folder: /uploads/destaques
     summary: "{{order}} · {{title}} — {{active | ternary('Ativo','Oculto')}}"
     sortable_fields:
       - {field: order, label: Ordem, default_sort: asc}
@@ -34,6 +36,8 @@ collections:
       - name: cabecalho
         label: Cabeçalho
         file: src/data/cabecalho.json
+        media_folder: /public/uploads/identidade
+        public_folder: /uploads/identidade
         fields:
           - label: Logótipo
             name: logo
@@ -97,6 +101,8 @@ collections:
   - name: noticias
     label: Notícias
     folder: src/content/noticias
+    media_folder: /public/uploads/noticias
+    public_folder: /uploads/noticias
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
@@ -112,6 +118,8 @@ collections:
   - name: patrocinadores
     label: Patrocinadores
     folder: src/content/patrocinadores
+    media_folder: /public/uploads/patrocinadores
+    public_folder: /uploads/patrocinadores
     create: true
     fields:
       - {label: Nome, name: title, widget: string}

@@ -55,7 +55,11 @@ Atualize a morada, o e-mail, o telefone e os endereços das redes sociais. A mor
 
 ## Biblioteca de imagens
 
-Use nomes de ficheiro descritivos, com hífen entre palavras, como `convivio-verao.webp`. As dimensões e pesos deste guia são recomendações de preparação. Antes de remover um ficheiro da biblioteca, confirme se ainda é usado num destaque, no logótipo ou noutra ficha.
+Para guardar uma imagem na pasta certa, abra a ficha que a vai usar e clique em **Enviar novo** no seletor de imagens. Os novos ficheiros são guardados por secção em **Notícias**, **Destaques**, **Identidade** ou **Patrocinadores**. A biblioteca geral **Mídia** dá acesso aos ficheiros antigos na pasta comum. Para voltar a usar uma dessas imagens a partir de outra pasta, copie o seu endereço público e use **Substituir com uma URL**. Use nomes descritivos, com hífen entre palavras, como `convivio-verao.webp`.
+
+Para apagar um ficheiro, abra a biblioteca a partir da ficha da secção correspondente ou use **Mídia** para as imagens da pasta comum. Selecione o ficheiro e clique em **Excluir selecionado**. Confirme primeiro se nenhuma notícia, destaque, página ou logótipo ainda o usa. Se estiver em uso, substitua ou retire primeiro a imagem em todas as fichas que a referenciam e publique essas alterações. **Remover imagem**, no campo de uma ficha, retira apenas a ligação nessa ficha.
+
+Após a publicação, um ficheiro eliminado deixa de fazer parte da versão atual do site. Um ficheiro que já não seja carregado pelas páginas não acrescenta peso a essas visitas. Para reduzir o peso de uma imagem que continua em uso, comprima-a e substitua-a nas fichas relevantes.
 
 ## Manter este guia atualizado
 
