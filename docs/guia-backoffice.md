@@ -53,4 +53,4 @@ Use nomes de ficheiro descritivos, com hífen entre palavras, como `convivio-ver
 
 ## Manter este guia atualizado
 
-Quando mudar um campo ou a forma como um conteúdo aparece no site, atualize aqui as instruções da secção correspondente. Se alterar um formato de imagem ou acrescentar uma nova secção, registe também as dimensões recomendadas, o peso e onde esse conteúdo aparece.
+Quando mudar um campo ou a forma como um conteúdo aparece no site, atualize aqui as instruções da secção correspondente. Se alterar uma recomendação de imagem, atualize também a nota junto ao campo de carregamento em `public/admin/config.yml`.
