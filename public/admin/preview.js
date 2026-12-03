@@ -70,8 +70,10 @@ function updateMenu(header, data, openMenu) {
   nav.hidden = button.hidden = links.length === 0;
   const expanded = openMenu && links.length > 0;
   nav.classList.toggle('open', expanded);
-  nav.classList.toggle('menu-uppercase', data.get('letter_case') === 'uppercase');
-  nav.classList.toggle('menu-lowercase', data.get('letter_case') === 'lowercase');
+  const letterCase = data.get('letter_case');
+  nav.classList.toggle('menu-uppercase', letterCase === 'uppercase');
+  nav.classList.toggle('menu-lowercase', letterCase === 'lowercase');
+  nav.classList.toggle('menu-sentence-case', letterCase === 'sentence');
   button.setAttribute('aria-expanded', String(expanded));
   button.setAttribute('aria-label', expanded ? 'Fechar menu' : 'Abrir menu');
   updateSize(nav, '--menu-font-size', data.get('font_size'));

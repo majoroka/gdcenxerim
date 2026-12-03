@@ -36,7 +36,11 @@ const links = (menu.items ?? [])
       <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal" hidden={!links.length}>☰</button>
       <nav
         id="menu-principal"
-        class:list={['main-nav', { 'menu-uppercase': menu.letter_case === 'uppercase', 'menu-lowercase': menu.letter_case === 'lowercase' }]}
+        class:list={['main-nav', {
+          'menu-uppercase': menu.letter_case === 'uppercase',
+          'menu-lowercase': menu.letter_case === 'lowercase',
+          'menu-sentence-case': menu.letter_case === 'sentence',
+        }]}
         style={Number.isFinite(menu.font_size) ? { '--menu-font-size': menu.font_size + 'px' } : undefined}
         aria-label="Navegação principal"
         hidden={!links.length}
@@ -68,6 +72,11 @@ const links = (menu.items ?? [])
   .site-header .nav-toggle[hidden] { display: none; }
   .menu-uppercase { text-transform: uppercase; }
   .menu-lowercase { text-transform: lowercase; }
+  .menu-sentence-case :global(a) {
+    display: block;
+    text-transform: lowercase;
+  }
+  .menu-sentence-case :global(a)::first-letter { text-transform: uppercase; }
   .club-logo {
     --club-logo-dimension: clamp(24px, var(--club-logo-size, 40px), 120px);
     flex: none;

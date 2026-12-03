@@ -79,6 +79,7 @@ collections:
               - {label: Como está escrito, value: original}
               - {label: Maiúsculas, value: uppercase}
               - {label: Minúsculas, value: lowercase}
+              - {label: Primeira letra maiúscula, value: sentence}
           - label: Itens do menu
             name: items
             widget: list
