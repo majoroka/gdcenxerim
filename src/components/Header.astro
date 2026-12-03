@@ -1,5 +1,7 @@
 ---
-import identity from '../data/cabecalho.json';
+import headerData from '../data/cabecalho.json';
+const identity: typeof headerData & { logo_size?: number } = headerData;
+const logoSize = Number.isFinite(identity.logo_size) ? `${identity.logo_size}px` : undefined;
 const { preview = false } = Astro.props;
 const pathname = preview ? '/' : Astro.url.pathname;
 const nav = [
@@ -9,7 +11,17 @@ const nav = [
 ---
 <header class="site-header">
   <a class="brand" href="/" aria-label={`${identity.title} — início`}>
-    {(preview || identity.logo) && <img class="club-logo" src={identity.logo || undefined} hidden={!identity.logo} alt="" width="40" height="40" />}
+    {(preview || identity.logo) && (
+      <img
+        class="club-logo"
+        src={identity.logo || undefined}
+        hidden={!identity.logo}
+        alt=""
+        width="40"
+        height="40"
+        style={logoSize ? { '--club-logo-size': logoSize } : undefined}
+      />
+    )}
     {(preview || !identity.logo) && <span class="brand-mark" hidden={!!identity.logo}>GDC</span>}
     <span class:list={['brand-text', { regular: identity.weight === 'Normal' }]}>
       <span class="club-name">{identity.title}</span>
@@ -28,7 +40,12 @@ const nav = [
   .brand-text { overflow-wrap: anywhere; }
   .brand-text.regular { font-weight: 400; }
   .uppercase { text-transform: uppercase; }
-  .club-logo { flex: none; object-fit: contain; }
+  .club-logo {
+    flex: none;
+    width: clamp(24px, var(--club-logo-size, 40px), 56px);
+    height: clamp(24px, var(--club-logo-size, 40px), 56px);
+    object-fit: contain;
+  }
 </style>
 <script>
   const button = document.querySelector<HTMLButtonElement>('.nav-toggle');

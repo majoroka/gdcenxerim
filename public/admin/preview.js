@@ -45,6 +45,12 @@ const HeaderFrame = createClass({
     const image = header.querySelector('.club-logo');
     image.hidden = !logo;
     if (logo && image.getAttribute('src') !== logo) image.src = logo;
+    const logoSize = data.get('logo_size');
+    if (Number.isFinite(logoSize)) {
+      image.style.setProperty('--club-logo-size', `${logoSize}px`);
+    } else {
+      image.style.removeProperty('--club-logo-size');
+    }
     header.querySelector('.brand-mark').hidden = Boolean(logo);
     header.querySelector('.club-name').textContent = data.get('title') || '';
     header.querySelector('.brand-text').classList.toggle('regular', data.get('weight') === 'Normal');

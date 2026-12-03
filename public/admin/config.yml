@@ -33,6 +33,15 @@ collections:
         file: src/data/cabecalho.json
         fields:
           - {label: Logótipo, name: logo, widget: image, required: false, hint: "Se deixar vazio, aparecem as iniciais GDC."}
+          - label: Tamanho do logótipo (px)
+            name: logo_size
+            widget: number
+            value_type: int
+            default: 40
+            min: 24
+            max: 56
+            required: false
+            hint: "Define o espaço máximo para a imagem, de 24 a 56 px. Se deixar vazio, usa 40 px. A imagem mantém as suas proporções."
           - {label: Nome apresentado, name: title, widget: string}
           - {label: Lema, name: tagline, widget: string, required: false}
           - {label: Peso do nome, name: weight, widget: select, options: [Normal, Negrito]}
