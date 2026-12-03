@@ -23,6 +23,10 @@
       "href": "/eventos"
     },
     {
+      "label": "Notícias",
+      "href": "/noticias/"
+    },
+    {
       "label": "Sócios",
       "href": "/area-de-socios"
     },

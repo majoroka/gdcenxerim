@@ -27,9 +27,11 @@ Em **Menu principal**, edite o texto e a ligação de cada item. Pode acrescenta
 
 Escolha um tamanho de 14 a 22 px e o estilo **Como está escrito**, **Maiúsculas** ou **Minúsculas**. As duas opções aplicam-se ao menu no computador e no telemóvel.
 
+Use o painel de pré-visualização da ficha **Menu principal** para comparar as duas vistas antes de publicar. A vista de telemóvel mostra o menu aberto para poder ver todos os itens.
+
 ## Notícias
 
-Preencha o título, a data, um resumo breve e o texto completo em **Corpo**. A página inicial mostra os cartões das três notícias mais recentes pela data indicada. O botão **Saber mais** abre a notícia completa, com a data, o resumo e o texto da ficha. Se carregar uma imagem, esta aparece no cartão e na página da notícia. Se deixar o campo vazio, ambos apresentam só texto.
+Preencha o título, a data, um resumo breve e o texto completo em **Corpo**. A página inicial mostra os cartões das três notícias mais recentes pela data indicada. O botão **Saber mais** abre a notícia completa, com a data, o resumo e o texto da ficha. A ligação **Todas as notícias** aparece por baixo dos cartões e também em cada notícia. Abre o arquivo completo, da notícia mais recente à mais antiga. Se carregar uma imagem, esta aparece no cartão e na página da notícia. Se deixar o campo vazio, ambos apresentam só texto.
 
 - **Imagem opcional:** 1200 × 675 px (16:9), em WebP ou JPEG, idealmente até 250 KB.
 

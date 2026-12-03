@@ -22,6 +22,61 @@ const DestaqueHomePreview = createClass({
 CMS.registerPreviewStyle('/admin/preview.css');
 CMS.registerPreviewTemplate('destaques-home', DestaqueHomePreview);
 
+function updateSize(element, property, size) {
+  if (Number.isFinite(size)) {
+    element.style.setProperty(property, `${size}px`);
+  } else {
+    element.style.removeProperty(property);
+  }
+}
+
+function updateIdentity(header, data, logo) {
+  const image = header.querySelector('.club-logo');
+  image.hidden = !logo;
+  if (logo && image.getAttribute('src') !== logo) image.src = logo;
+  updateSize(image, '--club-logo-size', data.get('logo_size'));
+  updateSize(image, '--club-logo-size-mobile', data.get('logo_size_mobile'));
+  header.querySelector('.brand-mark').hidden = Boolean(logo);
+  header.querySelector('.club-name').textContent = data.get('title') || '';
+  header.querySelector('.brand-text').classList.toggle('regular', data.get('weight') === 'Normal');
+  const tagline = header.querySelector('small');
+  tagline.textContent = data.get('tagline') || '';
+  tagline.hidden = !tagline.textContent;
+  tagline.classList.toggle('uppercase', Boolean(data.get('uppercase')));
+}
+
+function updateMenu(header, data, openMenu) {
+  const nav = header.querySelector('.main-nav');
+  const button = header.querySelector('.nav-toggle');
+  const links = [];
+
+  for (const item of data.get('items') ?? []) {
+    const text = item.get('label')?.trim();
+    const href = item.get('href')?.trim();
+    if (!text || !href || !/^(?:\/(?![/\\])\S*|https:\/\/[^/\s]\S*)$/.test(href)) continue;
+
+    const link = header.ownerDocument.createElement('a');
+    link.textContent = text;
+    link.setAttribute('href', href);
+    link.classList.toggle('account-link', Boolean(item.get('highlight')));
+    if (href === '/') {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    }
+    links.push(link);
+  }
+
+  nav.replaceChildren(...links);
+  nav.hidden = button.hidden = links.length === 0;
+  const expanded = openMenu && links.length > 0;
+  nav.classList.toggle('open', expanded);
+  nav.classList.toggle('menu-uppercase', data.get('letter_case') === 'uppercase');
+  nav.classList.toggle('menu-lowercase', data.get('letter_case') === 'lowercase');
+  button.setAttribute('aria-expanded', String(expanded));
+  button.setAttribute('aria-label', expanded ? 'Fechar menu' : 'Abrir menu');
+  updateSize(nav, '--menu-font-size', data.get('font_size'));
+}
+
 const HeaderFrame = createClass({
   componentDidMount() {
     this.observer = new ResizeObserver(() => this.fit());
@@ -34,39 +89,31 @@ const HeaderFrame = createClass({
     this.updateHeader();
   },
   fit() {
+    if (!this.container || !this.frame) return;
     const scale = Math.min(1, this.container.clientWidth / this.props.width);
     const header = this.frame.contentDocument?.querySelector('.site-header');
-    const height = header?.offsetHeight || this.props.height;
+    const openNav = this.props.openMenu && header?.querySelector('.main-nav.open');
+    const menuBottom = openNav ? openNav.offsetTop + openNav.offsetHeight : 0;
+    const height = Math.max(header?.offsetHeight || this.props.height, menuBottom);
     this.frame.style.height = height + 'px';
     this.frame.style.transform = 'scale(' + scale + ')';
     this.container.style.height = height * scale + 'px';
   },
+  loadHeader() {
+    const header = this.frame?.contentDocument?.querySelector('.site-header');
+    this.observer?.disconnect();
+    this.observer?.observe(this.container);
+    if (header) {
+      this.observer?.observe(header);
+      const nav = header.querySelector('.main-nav');
+      if (this.props.openMenu && nav) this.observer?.observe(nav);
+    }
+    this.updateHeader();
+  },
   updateHeader() {
     const header = this.frame?.contentDocument?.querySelector('.site-header');
     if (!header) return;
-    const { data, logo } = this.props;
-    const image = header.querySelector('.club-logo');
-    image.hidden = !logo;
-    if (logo && image.getAttribute('src') !== logo) image.src = logo;
-    const sizeFields = [
-      ['logo_size', '--club-logo-size'],
-      ['logo_size_mobile', '--club-logo-size-mobile'],
-    ];
-    for (const [field, property] of sizeFields) {
-      const size = data.get(field);
-      if (Number.isFinite(size)) {
-        image.style.setProperty(property, `${size}px`);
-      } else {
-        image.style.removeProperty(property);
-      }
-    }
-    header.querySelector('.brand-mark').hidden = Boolean(logo);
-    header.querySelector('.club-name').textContent = data.get('title') || '';
-    header.querySelector('.brand-text').classList.toggle('regular', data.get('weight') === 'Normal');
-    const tagline = header.querySelector('small');
-    tagline.textContent = data.get('tagline') || '';
-    tagline.hidden = !tagline.textContent;
-    tagline.classList.toggle('uppercase', Boolean(data.get('uppercase')));
+    this.props.update(header, this.props.openMenu);
     this.fit();
   },
   render() {
@@ -76,7 +123,7 @@ const HeaderFrame = createClass({
       h('div', { ref: el => { this.container = el; }, style: { overflow: 'hidden' } },
         h('iframe', {
           ref: el => { this.frame = el; }, title: label, tabIndex: -1,
-          src: '/admin/preview-cabecalho/', onLoad: this.updateHeader,
+          src: '/admin/preview-cabecalho/', onLoad: this.loadHeader,
           style: { display: 'block', width, height, maxWidth: 'none', border: 0, transformOrigin: 'top left', pointerEvents: 'none' }
         })
       )
@@ -84,12 +131,20 @@ const HeaderFrame = createClass({
   }
 });
 
+function previewHeader(update, showMobileMenu = false) {
+  return h('div', { style: { padding: '0 12px', fontFamily: 'sans-serif' } },
+    h(HeaderFrame, { label: 'Computador', width: 1280, height: 82, update, openMenu: false }),
+    h(HeaderFrame, { label: 'Telemóvel', width: 375, height: 70, update, openMenu: showMobileMenu })
+  );
+}
+
 CMS.registerPreviewTemplate('cabecalho', ({ entry, getAsset }) => {
   const data = entry.get('data');
   const path = data.get('logo');
   const logo = path ? String(getAsset(path) || path) : '';
-  return h('div', { style: { padding: '0 12px', fontFamily: 'sans-serif' } },
-    h(HeaderFrame, { label: 'Computador', width: 1280, height: 82, data, logo }),
-    h(HeaderFrame, { label: 'Telemóvel', width: 375, height: 70, data, logo })
-  );
+  return previewHeader(header => updateIdentity(header, data, logo));
 });
+
+CMS.registerPreviewTemplate('menu-principal', ({ entry }) =>
+  previewHeader((header, openMenu) => updateMenu(header, entry.get('data'), openMenu), true)
+);

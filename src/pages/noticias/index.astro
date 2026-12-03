@@ -1,0 +1,46 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+
+const entries: CollectionEntry<'noticias'>[] = await getCollection('noticias');
+const news = entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const formatDate = new Intl.DateTimeFormat('pt-PT', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<BaseLayout title="Todas as notícias">
+  <PageHero eyebrow="GDC ENXERIM" title="Todas as notícias" intro="As novidades do clube, das mais recentes às mais antigas." />
+  <div class="section news-archive">
+    {news.length > 0 ? (
+      <ul class="news-list">
+        {news.map(({ id, data }) => (
+          <li>
+            <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate.format(data.date)}</time>
+            <div>
+              <h2><a href={`/noticias/${id}/`}>{data.title}</a></h2>
+              <p>{data.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ) : <p>Ainda não há notícias publicadas.</p>}
+  </div>
+</BaseLayout>
+
+<style>
+  .news-archive { max-width: 1200px; margin-inline: auto; }
+  .news-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .news-list li {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .news-list time { color: #325574; font-weight: 600; }
+  .news-list h2 { font-size: clamp(24px, 3vw, 36px); letter-spacing: normal; margin-bottom: 6px; }
+  .news-list h2 a:hover, .news-list h2 a:focus-visible { text-decoration: underline; }
+  .news-list p { margin: 0; }
+  @media (max-width: 760px) {
+    .news-list li { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>

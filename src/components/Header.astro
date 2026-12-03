@@ -31,14 +31,15 @@ const links = (menu.items ?? [])
       {(preview || identity.tagline) && <small hidden={!identity.tagline} class:list={{ uppercase: identity.uppercase }}>{identity.tagline}</small>}
     </span>
   </a>
-  {links.length > 0 && (
+  {(preview || links.length > 0) && (
     <>
-      <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">☰</button>
+      <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal" hidden={!links.length}>☰</button>
       <nav
         id="menu-principal"
         class:list={['main-nav', { 'menu-uppercase': menu.letter_case === 'uppercase', 'menu-lowercase': menu.letter_case === 'lowercase' }]}
         style={Number.isFinite(menu.font_size) ? { '--menu-font-size': menu.font_size + 'px' } : undefined}
         aria-label="Navegação principal"
+        hidden={!links.length}
       >
         {links.map(({ label, href, highlight }) => {
           const current = href.replace(/\/+$/, '') === pathname;
@@ -62,7 +63,9 @@ const links = (menu.items ?? [])
     font-size: clamp(14px, var(--menu-font-size, 17px), 22px);
     overflow-wrap: anywhere;
   }
-  .main-nav a { line-height: 1.2; }
+  .main-nav :global(a) { line-height: 1.2; }
+  .site-header .main-nav[hidden],
+  .site-header .nav-toggle[hidden] { display: none; }
   .menu-uppercase { text-transform: uppercase; }
   .menu-lowercase { text-transform: lowercase; }
   .club-logo {
