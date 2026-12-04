@@ -23,8 +23,8 @@ const logoSizes = {
   '--club-logo-size': Number.isFinite(identity.logo_size) ? `${identity.logo_size}px` : undefined,
   '--club-logo-size-mobile': Number.isFinite(identity.logo_size_mobile) ? `${identity.logo_size_mobile}px` : undefined,
 };
-const { preview = false } = Astro.props;
-const pathname = preview ? '' : Astro.url.pathname.replace(/\/+$/, '');
+const { preview = false, previewPath = '/' } = Astro.props;
+const pathname = (preview ? previewPath : Astro.url.pathname).replace(/\/+$/, '');
 const links = (menu.items ?? [])
   .map(item => ({ ...item, label: item.label.trim(), href: item.href.trim() }))
   .filter(({ label, href }) => label && /^(?:\/(?![/\\])\S*|https:\/\/[^/\s]\S*)$/.test(href));

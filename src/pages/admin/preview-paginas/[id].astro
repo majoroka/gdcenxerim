@@ -1,0 +1,11 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { editorialPages } from '../../../lib/editorial-pages';
+
+export const getStaticPaths = (() =>
+  editorialPages.map(({ id, Page }) => ({ params: { id }, props: { Page } }))
+) satisfies GetStaticPaths;
+
+const { Page } = Astro.props;
+---
+<Page preview />

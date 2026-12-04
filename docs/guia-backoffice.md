@@ -51,6 +51,8 @@ Preencha o nome, a data, a categoria e um resumo com o local, a hora e a informa
 
 Abra a ficha da página que quer atualizar. O nome interno identifica a ficha no editor. Os campos de destaque e de secção alimentam os blocos correspondentes conforme a página. Elementos como os horários da ginástica e a composição dos órgãos sociais continuam definidos no código. As fichas não têm campos de imagem próprios.
 
+Em **O Clube**, **Ginástica**, **Caça**, **Sócios** e **Contactos**, alterne entre **Computador** e **Telemóvel** para ver no layout da página os textos atualizados antes de guardar. Os blocos fixos mostram a versão publicada e os formulários não enviam dados na pré-visualização. **Nome interno** e **Conteúdo adicional** não aparecem nessas páginas. Em **Contactos**, o **Texto da secção** também não aparece; a morada, o e-mail e o telefone são editados em **Contactos e definições**.
+
 Na ficha **Página inicial**, edite o **Subtítulo de «Últimas notícias»** e alterne entre **Computador** e **Telemóvel** para ver como fica na página. Só o subtítulo muda enquanto escreve. O cabeçalho, o primeiro slide ativo e as notícias vêm da versão publicada; para pré-visualizar uma alteração a um slide antes de guardar, use **Destaques da Home**.
 
 Os campos antigos da ficha inicial estão marcados com **não aparece no site**. Os seus valores continuam guardados, mas alterá-los não muda a página pública.
@@ -72,3 +74,5 @@ Após a publicação, um ficheiro eliminado deixa de fazer parte da versão atua
 ## Manter este guia atualizado
 
 Quando mudar um campo ou a forma como um conteúdo aparece no site, atualize aqui as instruções da secção correspondente. Se alterar uma recomendação de imagem, atualize também a nota junto ao campo de carregamento em `public/admin/config.yml`.
+
+Para acrescentar uma página editorial ao site, coloque o componente partilhado em `src/components/pages/<nome>.astro` e use o mesmo `name` na ficha do CMS. A rota pública importa o componente; a compilação gera a rota e o registo de pré-visualização. O componente recebe a opção `preview`, usa o layout `EditorialPage.astro` e assinala os textos editáveis com `data-preview-field` apenas nesse modo. Não é preciso criar um modelo novo em JavaScript.

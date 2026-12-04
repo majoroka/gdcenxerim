@@ -1,8 +1,4 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'; import PageHero from '../components/PageHero.astro'; import { getEntry } from 'astro:content';
-const page = await getEntry('paginas', 'clube');
+import Clube from '../components/pages/clube.astro';
 ---
-<BaseLayout title="O Clube"><PageHero eyebrow="A NOSSA CASA" title={page!.data.hero_title} intro={page!.data.hero_intro} />
-<section class="section two-col"><div><p class="eyebrow">HISTÓRIA & MISSÃO</p><h2>{page!.data.section_title}</h2></div><div><p>{page!.data.section_text}</p><p>Em ligação com o Enxerim e Silves, acreditamos num clube próximo, inclusivo e com portas abertas.</p></div></section>
-<section class="section soft"><p class="eyebrow">ÓRGÃOS SOCIAIS</p><div class="people"><article><b>Direção</b><h3>Presidência</h3><p>Equipa a anunciar</p></article><article><b>Assembleia Geral</b><h3>Mesa</h3><p>Equipa a anunciar</p></article><article><b>Conselho Fiscal</b><h3>Fiscalização</h3><p>Equipa a anunciar</p></article></div></section>
-<section class="section two-col"><div><p class="eyebrow">INSTALAÇÕES</p><h2>Uma casa para a atividade.</h2></div><div><p>A sede do GDC Enxerim acolhe os nossos convívios, secretaria e iniciativas culturais. A sala de ginástica recebe treinos de todas as idades, num ambiente seguro e acompanhado.</p><a class="text-link" href="/contactos">Como chegar →</a></div></section></BaseLayout>
+<Clube />

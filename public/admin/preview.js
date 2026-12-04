@@ -171,23 +171,22 @@ CMS.registerPreviewTemplate('menu-principal', ({ entry }) =>
   previewHeader((header, openMenu) => updateMenu(header, entry.get('data'), openMenu), true)
 );
 
-const HOME_PREVIEW_SIZES = [
+const PAGE_PREVIEW_SIZES = [
   { label: 'Computador', width: 1280, height: 768 },
   { label: 'Telemóvel', width: 375, height: 667 },
 ];
 
-const HomePreview = createClass({
+const PagePreview = createClass({
   getInitialState() {
     return { selected: 0 };
   },
   render() {
     const { selected } = this.state;
-    const text = this.props.entry.getIn(['data', 'section_title']) || '';
+    const { note, src, update } = this.props;
     return h('div', { style: { padding: '0 12px', fontFamily: 'sans-serif' } },
-      h('p', null,
-        'O subtítulo de «Últimas notícias» muda à medida que escreve. O cabeçalho, os destaques e as notícias mostram o conteúdo da última publicação.'),
+      h('p', null, note),
       h('div', { role: 'group', 'aria-label': 'Tamanho da pré-visualização', style: { display: 'flex', flexWrap: 'wrap', gap: 8 } },
-        HOME_PREVIEW_SIZES.map(({ label, width }, index) => h('button', {
+        PAGE_PREVIEW_SIZES.map(({ label, width }, index) => h('button', {
           key: label, type: 'button', 'aria-pressed': index === selected,
           onClick: () => this.setState({ selected: index }),
           style: {
@@ -198,17 +197,35 @@ const HomePreview = createClass({
         }, `${label} · ${width} px`))
       ),
       h(PreviewFrame, {
-        ...HOME_PREVIEW_SIZES[selected],
-        src: '/admin/preview-inicio/', selector: 'body', sandbox: 'allow-same-origin',
-        update(body) {
-          const subtitle = body.querySelector('[data-preview-home-subtitle]');
-          if (!subtitle) return;
-          subtitle.textContent = text;
-          subtitle.hidden = !text;
-        },
+        ...PAGE_PREVIEW_SIZES[selected],
+        src, selector: 'body', sandbox: 'allow-same-origin', update,
       })
     );
   }
 });
 
-CMS.registerPreviewTemplate('inicio', HomePreview);
+CMS.registerPreviewTemplate('inicio', ({ entry }) => h(PagePreview, {
+  src: '/admin/preview-inicio/',
+  note: 'O subtítulo de «Últimas notícias» muda à medida que escreve. O cabeçalho, os destaques e as notícias mostram o conteúdo da última publicação.',
+  update(body) {
+    const subtitle = body.querySelector('[data-preview-home-subtitle]');
+    if (!subtitle) return;
+    const text = entry.getIn(['data', 'section_title']) || '';
+    subtitle.textContent = text;
+    subtitle.hidden = !text;
+  },
+}));
+
+// Chamado pelo ficheiro gerado pelo Astro com os nomes das páginas editoriais.
+function registerEditorialPagePreview(id) {
+  CMS.registerPreviewTemplate(id, ({ entry }) => h(PagePreview, {
+    src: `/admin/preview-paginas/${encodeURIComponent(id)}/`,
+    note: 'Os campos visíveis mudam à medida que escreve. O cabeçalho e as secções fixas mostram a versão publicada; os formulários não enviam dados na pré-visualização.',
+    update(body) {
+      for (const element of body.querySelectorAll('[data-preview-field]')) {
+        const text = entry.getIn(['data', element.dataset.previewField]);
+        element.textContent = typeof text === 'string' ? text : '';
+      }
+    },
+  }));
+}

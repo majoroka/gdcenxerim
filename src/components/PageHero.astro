@@ -1,5 +1,11 @@
 ---
-interface Props { eyebrow: string; title: string; intro: string }
-const { eyebrow, title, intro } = Astro.props;
+interface Props { eyebrow: string; title: string; intro: string; preview?: boolean }
+const { eyebrow, title, intro, preview = false } = Astro.props;
 ---
-<section class="page-hero"><div><p class="eyebrow">{eyebrow}</p><h1>{title}</h1><p class="lead">{intro}</p></div></section>
+<section class="page-hero">
+  <div>
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 data-preview-field={preview ? 'hero_title' : undefined}>{title}</h1>
+    <p class="lead" data-preview-field={preview ? 'hero_intro' : undefined}>{intro}</p>
+  </div>
+</section>

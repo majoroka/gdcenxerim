@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+
+interface Props {
+  title: string;
+  path: string;
+  eyebrow: string;
+  data: { hero_title: string; hero_intro: string };
+  preview?: boolean;
+}
+
+const { title, path, eyebrow, data, preview = false } = Astro.props;
+---
+<BaseLayout title={title} preview={preview} previewPath={path}>
+  <PageHero eyebrow={eyebrow} title={data.hero_title} intro={data.hero_intro} preview={preview} />
+  <slot />
+</BaseLayout>
