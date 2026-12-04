@@ -1,0 +1,28 @@
+---
+import '../../styles/global.css';
+---
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Pré-visualização do destaque</title>
+  </head>
+  <body>
+    <section class="home-hero hero-slider" aria-label="Pré-visualização do destaque">
+      <article class="hero-slide is-active">
+        <div class="hero-copy">
+          <p class="eyebrow">DESTAQUE</p>
+          <h1>Título do destaque</h1>
+          <p class="slide-summary" hidden></p>
+          <div class="actions" hidden><span class="button gold"></span></div>
+        </div>
+      </article>
+    </section>
+  </body>
+</html>
+<style is:global>
+  html { overflow: hidden; }
+  .hero-slide { --slide-image: linear-gradient(#173650, #173650); }
+  .home-hero [hidden] { display: none; }
+</style>

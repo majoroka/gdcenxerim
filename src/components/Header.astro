@@ -1,7 +1,24 @@
 ---
 import headerData from '../data/cabecalho.json';
-import menu from '../data/menu.json';
-const identity: typeof headerData & { logo_size?: number; logo_size_mobile?: number } = headerData;
+import menuData from '../data/menu.json';
+
+// O CMS pode omitir os campos opcionais quando são deixados vazios.
+type HeaderIdentity = {
+  title: string;
+  weight: string;
+  logo?: string;
+  logo_size?: number;
+  logo_size_mobile?: number;
+  tagline?: string;
+  uppercase?: boolean;
+};
+type HeaderMenu = {
+  font_size: number;
+  letter_case: string;
+  items?: { label: string; href: string; highlight?: boolean }[];
+};
+const identity: HeaderIdentity = headerData;
+const menu: HeaderMenu = menuData;
 const logoSizes = {
   '--club-logo-size': Number.isFinite(identity.logo_size) ? `${identity.logo_size}px` : undefined,
   '--club-logo-size-mobile': Number.isFinite(identity.logo_size_mobile) ? `${identity.logo_size_mobile}px` : undefined,

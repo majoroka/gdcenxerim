@@ -4,13 +4,15 @@ title: Guia de edição do backoffice
 
 ## Publicar uma alteração
 
-1. Abra a secção do conteúdo que quer alterar e edite a ficha.
+1. Abra `/admin/` no Mac ou no Windows, clique em **Iniciar sessão com GitHub** se for pedido e edite a ficha em **Conteúdos**. Se a interface estiver noutra língua, escolha **Português (Portugal)** nas definições do Sveltia.
 2. Confira o texto, as ligações e, quando disponível, a pré-visualização no editor.
-3. Clique em **Publicar**. O backoffice guarda a alteração no GitHub e o Cloudflare Pages atualiza o site a partir daí. Se ainda estiver a ver a versão anterior, aguarde a conclusão da publicação e recarregue a página.
+3. Clique em **Guardar**. O backoffice grava a alteração no GitHub e o Cloudflare Pages atualiza o site a partir daí. Se ainda estiver a ver a versão anterior, aguarde a conclusão da publicação e recarregue a página.
 
 ## Destaques da Home
 
 Cada ficha corresponde a um slide. Preencha o título, um texto curto, a imagem de fundo, o texto do botão e a respetiva ligação. Use, por exemplo, `/eventos` para ligar à agenda.
+
+Compare o recorte da imagem e a leitura do texto nas vistas **Computador** e **Telemóvel** enquanto edita, sem precisar de usar outro dispositivo.
 
 - **Ordem:** use números diferentes para os slides. O menor aparece primeiro.
 - **Ativo:** desligue para ocultar o slide e guardar o conteúdo para mais tarde. A lista indica o estado junto ao título.
@@ -55,9 +57,11 @@ Atualize a morada, o e-mail, o telefone e os endereços das redes sociais. A mor
 
 ## Biblioteca de imagens
 
-Para guardar uma imagem na pasta certa, abra a ficha que a vai usar e clique em **Enviar novo** no seletor de imagens. Os novos ficheiros são guardados por secção em **Notícias**, **Destaques**, **Identidade** ou **Patrocinadores**. A biblioteca geral **Mídia** dá acesso aos ficheiros antigos na pasta comum. Para voltar a usar uma dessas imagens a partir de outra pasta, copie o seu endereço público e use **Substituir com uma URL**. Use nomes descritivos, com hífen entre palavras, como `convivio-verao.webp`.
+Abra **Recursos** para pesquisar ficheiros pelo nome e navegar pelas pastas e subpastas. Ao editar uma ficha, abra o seletor de imagens, escolha **Recursos da coleção** ou **Recursos globais**, navegue até à imagem e clique em **Inserir**. Reutilizar uma imagem não cria uma cópia.
 
-Para apagar um ficheiro, abra a biblioteca a partir da ficha da secção correspondente ou use **Mídia** para as imagens da pasta comum. Selecione o ficheiro e clique em **Excluir selecionado**. Confirme primeiro se nenhuma notícia, destaque, página ou logótipo ainda o usa. Se estiver em uso, substitua ou retire primeiro a imagem em todas as fichas que a referenciam e publique essas alterações. **Remover imagem**, no campo de uma ficha, retira apenas a ligação nessa ficha.
+Para adicionar ficheiros, clique em **Carregar** na pasta pretendida em **Recursos**, ou carregue a imagem a partir da ficha para a guardar na pasta da coleção. Use nomes descritivos, com hífen entre palavras, como `convivio-verao.webp`.
+
+Antes de eliminar um ficheiro, abra a ficha da imagem em **Recursos** e consulte **Utilizado em**. O filtro **Não utilizado nas entradas** ajuda a procurar candidatos, mas não deteta todas as referências, por exemplo as que estão no código ou em ligações diretas. Verifique-as antes de apagar. No editor, **Remover** no campo da imagem só retira a referência daquela ficha; **Eliminar** em Recursos remove o ficheiro do repositório.
 
 Após a publicação, um ficheiro eliminado deixa de fazer parte da versão atual do site. Um ficheiro que já não seja carregado pelas páginas não acrescenta peso a essas visitas. Para reduzir o peso de uma imagem que continua em uso, comprima-a e substitua-a nas fichas relevantes.
 

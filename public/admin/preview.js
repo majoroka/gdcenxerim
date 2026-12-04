@@ -1,26 +1,30 @@
 /* global CMS, createClass, h */
-const DestaqueHomePreview = createClass({
-  render() {
-    const entry = this.props.entry;
-    const image = entry.getIn(['data', 'image']) || '/images/hero-enxerim.png';
-    const title = entry.getIn(['data', 'title']) || 'Título do destaque';
-    const summary = entry.getIn(['data', 'summary']) || 'O texto de apresentação do slide aparece aqui.';
-    const buttonLabel = entry.getIn(['data', 'button_label']) || 'Saber mais';
+function previewImage(path, getAsset) {
+  if (!path) return '';
 
-    return h('section', { className: 'gdc-slide-preview', style: { backgroundImage: `linear-gradient(90deg, rgba(3,15,32,.94) 0%, rgba(3,15,32,.73) 48%, rgba(3,15,32,.12) 100%), url("${image}")` } },
-      h('div', { className: 'gdc-slide-content' },
-        h('p', { className: 'gdc-slide-eyebrow' }, 'DESTAQUE'),
-        h('h1', null, title),
-        h('p', { className: 'gdc-slide-summary' }, summary),
-        h('span', { className: 'gdc-slide-button' }, buttonLabel)
-      ),
-      h('span', { className: 'gdc-slide-count' }, '01 / 03')
-    );
+  try {
+    const url = new URL(getAsset(path)?.url || path, window.location.origin);
+    if (url.protocol === 'https:' || url.protocol === 'http:' ||
+      (url.protocol === 'blob:' && url.origin === window.location.origin)) return url.href;
+  } catch {
+    // An incomplete image URL can be present while editing.
   }
-});
+  return '';
+}
 
-CMS.registerPreviewStyle('/admin/preview.css');
-CMS.registerPreviewTemplate('destaques-home', DestaqueHomePreview);
+function updateSlide(slide, data, image) {
+  const picture = image ? `url(${JSON.stringify(image)})` : 'linear-gradient(#173650, #173650)';
+  slide.style.setProperty('--slide-image', picture);
+  slide.querySelector('h1').textContent = data.get('title') || 'Título do destaque';
+
+  const summary = slide.querySelector('.slide-summary');
+  summary.textContent = data.get('summary') || '';
+  summary.hidden = !summary.textContent;
+
+  const button = slide.querySelector('.button');
+  button.textContent = data.get('button_label') || '';
+  button.parentElement.hidden = !button.textContent;
+}
 
 function updateSize(element, property, size) {
   if (Number.isFinite(size)) {
@@ -79,53 +83,56 @@ function updateMenu(header, data, openMenu) {
   updateSize(nav, '--menu-font-size', data.get('font_size'));
 }
 
-const HeaderFrame = createClass({
+const PreviewFrame = createClass({
   componentDidMount() {
-    this.observer = new ResizeObserver(() => this.fit());
+    this.observer = new ResizeObserver(this.fit);
     this.observer.observe(this.container);
   },
   componentWillUnmount() {
-    this.observer.disconnect();
+    this.observer?.disconnect();
   },
   componentDidUpdate() {
-    this.updateHeader();
+    this.updatePreview();
+  },
+  previewElement() {
+    return this.frame?.contentDocument?.querySelector(this.props.selector);
   },
   fit() {
     if (!this.container || !this.frame) return;
     const scale = Math.min(1, this.container.clientWidth / this.props.width);
-    const header = this.frame.contentDocument?.querySelector('.site-header');
-    const openNav = this.props.openMenu && header?.querySelector('.main-nav.open');
+    const element = this.previewElement();
+    const openNav = this.props.openMenu && element?.querySelector('.main-nav.open');
     const menuBottom = openNav ? openNav.offsetTop + openNav.offsetHeight : 0;
-    const height = Math.max(header?.offsetHeight || this.props.height, menuBottom);
+    const height = Math.max(element?.offsetHeight || this.props.height, menuBottom);
     this.frame.style.height = height + 'px';
     this.frame.style.transform = 'scale(' + scale + ')';
-    this.container.style.height = height * scale + 'px';
+    this.container.style.height = Math.ceil(height * scale) + 'px';
   },
-  loadHeader() {
-    const header = this.frame?.contentDocument?.querySelector('.site-header');
+  loadPreview() {
+    const element = this.previewElement();
     this.observer?.disconnect();
-    this.observer?.observe(this.container);
-    if (header) {
-      this.observer?.observe(header);
-      const nav = header.querySelector('.main-nav');
+    if (this.container) this.observer?.observe(this.container);
+    if (element) {
+      this.observer?.observe(element);
+      const nav = element.querySelector('.main-nav');
       if (this.props.openMenu && nav) this.observer?.observe(nav);
     }
-    this.updateHeader();
+    this.updatePreview();
   },
-  updateHeader() {
-    const header = this.frame?.contentDocument?.querySelector('.site-header');
-    if (!header) return;
-    this.props.update(header, this.props.openMenu);
+  updatePreview() {
+    const element = this.previewElement();
+    if (!element) return;
+    this.props.update(element, this.props.openMenu);
     this.fit();
   },
   render() {
-    const { label, width, height } = this.props;
+    const { label, width, height, src } = this.props;
     return h('section', null,
-      h('h3', null, label),
+      h('h3', null, `${label} · ${width} px`),
       h('div', { ref: el => { this.container = el; }, style: { overflow: 'hidden' } },
         h('iframe', {
           ref: el => { this.frame = el; }, title: label, tabIndex: -1,
-          src: '/admin/preview-cabecalho/', onLoad: this.loadHeader,
+          src, onLoad: this.loadPreview,
           style: { display: 'block', width, height, maxWidth: 'none', border: 0, transformOrigin: 'top left', pointerEvents: 'none' }
         })
       )
@@ -133,17 +140,30 @@ const HeaderFrame = createClass({
   }
 });
 
-function previewHeader(update, showMobileMenu = false) {
+function previewDevices({ src, selector, update, desktopHeight, mobileHeight, showMobileMenu = false, note }) {
   return h('div', { style: { padding: '0 12px', fontFamily: 'sans-serif' } },
-    h(HeaderFrame, { label: 'Computador', width: 1280, height: 82, update, openMenu: false }),
-    h(HeaderFrame, { label: 'Telemóvel', width: 375, height: 70, update, openMenu: showMobileMenu })
+    note ? h('p', { role: 'status' }, note) : null,
+    h(PreviewFrame, { label: 'Computador', width: 1280, height: desktopHeight, src, selector, update }),
+    h(PreviewFrame, { label: 'Telemóvel', width: 375, height: mobileHeight, src, selector, update, openMenu: showMobileMenu })
   );
 }
 
+function previewHeader(update, showMobileMenu = false) {
+  return previewDevices({ src: '/admin/preview-cabecalho/', selector: '.site-header', update,
+    desktopHeight: 82, mobileHeight: 70, showMobileMenu });
+}
+
+CMS.registerPreviewTemplate('destaques-home', ({ entry, getAsset }) => {
+  const data = entry.get('data');
+  const image = previewImage(data.get('image'), getAsset);
+  return previewDevices({ src: '/admin/preview-destaque/', selector: '.home-hero',
+    desktopHeight: 680, mobileHeight: 620, update: hero => updateSlide(hero.querySelector('.hero-slide'), data, image),
+    note: data.get('active') === false ? 'Oculto — este destaque não aparece no site.' : undefined });
+});
+
 CMS.registerPreviewTemplate('cabecalho', ({ entry, getAsset }) => {
   const data = entry.get('data');
-  const path = data.get('logo');
-  const logo = path ? String(getAsset(path) || path) : '';
+  const logo = previewImage(data.get('logo'), getAsset);
   return previewHeader(header => updateIdentity(header, data, logo));
 });
 

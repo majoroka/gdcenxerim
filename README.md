@@ -1,12 +1,12 @@
 # GDC Enxerim
 
-Site estático em Astro para o Grupo Desportivo e Cultural do Enxerim, com conteúdos editáveis no Decap CMS e uma API independente em Cloudflare Workers + D1 para contas de sócios/adeptos.
+Site estático em Astro para o Grupo Desportivo e Cultural do Enxerim, com conteúdos editáveis no Sveltia CMS e uma API independente em Cloudflare Workers + D1 para contas de sócios/adeptos.
 
 ## Estrutura
 
 - `src/` — site Astro e páginas públicas.
 - `src/content/` — conteúdo Markdown editável pelo CMS.
-- `public/admin/` — configuração e interface do Decap CMS.
+- `public/admin/` — configuração e interface do Sveltia CMS.
 - `backend/` — Worker, migrações D1 e configuração de deploy.
 
 ## Desenvolvimento local
@@ -18,11 +18,22 @@ Site estático em Astro para o Grupo Desportivo e Cultural do Enxerim, com conte
 
 ## Conteúdos e backoffice
 
-O administrador acede a `/admin/`. O Decap CMS grava diretamente no repositório GitHub as notícias, eventos, páginas do site, patrocinadores e restantes conteúdos configurados.
+O administrador acede a `/admin/` num navegador no Mac ou no Windows e inicia sessão com GitHub. O Sveltia CMS grava diretamente no ramo `main` as notícias, eventos, páginas do site, patrocinadores e restantes conteúdos configurados. As vistas de computador e telemóvel no editor mostram o aspeto do site e não exigem usar o backoffice num telemóvel.
 
 As instruções de edição e as recomendações de imagens estão em **Documentação → Guia de edição** e no [ficheiro do guia](docs/guia-backoffice.md). Atualize a secção correspondente do guia quando alterar um campo, uma pré-visualização ou a forma como um conteúdo é publicado.
 
-O Worker inclui o OAuth proxy compatível com Decap (`/auth` e `/callback`). Para o ativar, crie uma OAuth App no GitHub com a callback URL `https://<worker>.workers.dev/callback`, defina os segredos `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET` no Worker e atualize `base_url` em `public/admin/config.yml` com esse URL. Esta intervenção é necessária porque o GitHub OAuth não permite que um site estático guarde com segurança o segredo do cliente.
+O Sveltia usa o mesmo OAuth proxy do Worker (`/auth` e `/callback`) que o Decap usava. Não é necessário voltar a configurar o GitHub ou o Worker para migrar. Para configurar um novo ambiente, crie uma OAuth App no GitHub com a callback URL `https://<worker>.workers.dev/callback`, defina os segredos `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET` no Worker e atualize `base_url` em `public/admin/config.yml`.
+
+A migração não altera os caminhos dos conteúdos ou das imagens. Depois da publicação, valide primeiro o login, a abertura de uma coleção, a biblioteca de recursos e as pré-visualizações sem guardar alterações. Se for preciso voltar ao Decap, reverta o commit da migração e publique novamente.
+
+## Roadmap — biblioteca de imagens e galerias
+
+**Por implementar.** A migração para o Sveltia disponibiliza navegação por pastas e reutilização de imagens. A criação e a ordenação de álbuns no site continuam no roadmap.
+
+- **Começar pelos saraus de ginástica:** organizar por ano e por evento, com um álbum por sarau. Para álbuns grandes, avaliar grupos opcionais por sessão ou atuação.
+- **Ordenar a galeria pública:** mostrar primeiro os álbuns mais recentes. Em cada álbum, permitir escolher a capa e reordenar as fotografias no backoffice, sem renomear nem mover ficheiros. Usar a data da fotografia quando disponível e o nome do ficheiro como alternativa para a ordem inicial.
+- **Gerir imagens no backoffice:** pesquisar e navegar por pastas, reutilizar sem duplicar e verificar as referências, incluindo as que estão fora do CMS, antes de eliminar um ficheiro.
+- **Experimentar com um álbum de teste:** usar apenas imagens de exemplo para validar capa, ordem e apresentação da galeria. Nenhuma imagem existente será movida ou eliminada nesta fase.
 
 ## Deploy do frontend — Cloudflare Pages
 
