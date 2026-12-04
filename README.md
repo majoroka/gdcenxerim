@@ -16,6 +16,12 @@ Site estático em Astro para o Grupo Desportivo e Cultural do Enxerim, com conte
 3. Inicie o site: `npm run dev`.
 4. Noutra consola, execute `npm run worker:dev` para a API local. A base D1 local é criada automaticamente pelo Wrangler.
 
+### Mapa da ZCM Enxerim
+
+Na página `/atividades/caca/#zcm-heading`, o mapa abre em **Satélite**, com uma linha indicativa sobre as imagens [OrtoSat2023 da DGT](https://smos.dgterritorio.gov.pt/cartografia-de-base), servidas por WMS. **Planta do ICNF** mostra um recorte do [despacho ICNF n.º 21769/2025](https://www.icnf.pt/api/file/doc/7c07d1ad00a2ce34#page=2), com 9 148 ha, e permanece disponível se o serviço de satélite falhar. Nas duas vistas pode ampliar, mover e repor o enquadramento.
+
+A vista de satélite usa apenas o processo 3437 da [camada «Zonas de caça» do ICNF](https://sigservices.icnf.pt/server/rest/services/BDG/zonas_caca/MapServer/0), consultada em 4 de dezembro de 2026. O ficheiro local guarda os anéis desse polígono em WGS84. No piloto, o equivalente em EPSG:3763 media 9 810,55 ha (mais 662,55 ha do que no despacho). Por essa divergência, o traçado é apresentado como indicativo; para a delimitação oficial, consultar a planta. O mapa não substitui a sinalização no terreno.
+
 ## Conteúdos e backoffice
 
 O administrador acede a `/admin/` num navegador no Mac ou no Windows e inicia sessão com GitHub. O Sveltia CMS grava diretamente no ramo `main` as notícias, eventos, páginas do site, patrocinadores e restantes conteúdos configurados. As vistas de computador e telemóvel no editor mostram o aspeto do site e não exigem usar o backoffice num telemóvel.

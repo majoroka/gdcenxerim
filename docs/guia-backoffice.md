@@ -53,6 +53,8 @@ Abra a ficha da página que quer atualizar. O nome interno identifica a ficha no
 
 Em **O Clube**, **Ginástica**, **Caça**, **Sócios** e **Contactos**, alterne entre **Computador** e **Telemóvel** para ver no layout da página os textos atualizados antes de guardar. Os blocos fixos mostram a versão publicada e os formulários não enviam dados na pré-visualização. **Nome interno** e **Conteúdo adicional** não aparecem nessas páginas. Em **Contactos**, o **Texto da secção** também não aparece; a morada, o e-mail e o telefone são editados em **Contactos e definições**.
 
+Em **Caça**, o mapa é um bloco fixo imediatamente abaixo do texto da zona de caça. A pré-visualização do editor mostra a planta estática; a página pública abre em satélite, com um contorno indicativo e a opção **Planta do ICNF**.
+
 Na ficha **Página inicial**, edite o **Subtítulo de «Últimas notícias»** e alterne entre **Computador** e **Telemóvel** para ver como fica na página. Só o subtítulo muda enquanto escreve. O cabeçalho, o primeiro slide ativo e as notícias vêm da versão publicada; para pré-visualizar uma alteração a um slide antes de guardar, use **Destaques da Home**.
 
 Os campos antigos da ficha inicial estão marcados com **não aparece no site**. Os seus valores continuam guardados, mas alterá-los não muda a página pública.

@@ -1,10 +1,17 @@
 ---
 import { getEntry } from 'astro:content';
 import EditorialPage from '../EditorialPage.astro';
+import EnxerimMap from '../EnxerimMap.astro';
 const { preview = false } = Astro.props;
 const page = await getEntry('paginas', 'caca');
 ---
 <EditorialPage title="Caça" path="/atividades/caca" eyebrow="ATIVIDADES" data={page!.data} preview={preview}>
-<section class="section two-col"><div><p class="eyebrow">ZONA DE CAÇA</p><h2 data-preview-field={preview ? 'section_title' : undefined}>{page!.data.section_title}</h2></div><div><p data-preview-field={preview ? 'section_text' : undefined}>{page!.data.section_text}</p></div></section>
+<section class="section" aria-labelledby="zona-caca">
+  <div class="two-col">
+    <div><p class="eyebrow">ZONA DE CAÇA</p><h2 id="zona-caca" data-preview-field={preview ? 'section_title' : undefined}>{page!.data.section_title}</h2></div>
+    <div><p data-preview-field={preview ? 'section_text' : undefined}>{page!.data.section_text}</p></div>
+  </div>
+  <EnxerimMap preview={preview} />
+</section>
 <section class="section soft"><p class="eyebrow">PRÓXIMAS DATAS</p><div class="agenda"><p><b>Calendário venatório</b><span>Datas a divulgar</span></p><p><b>Jornada de convívio</b><span>Brevemente</span></p></div><p class="notice">Para participar, é indispensável apresentar licença de caça válida, seguro e documentação legal aplicável.</p></section>
 </EditorialPage>

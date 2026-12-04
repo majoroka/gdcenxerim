@@ -1,0 +1,182 @@
+---
+import plant from '../assets/maps/zcm-enxerim-icnf-2025.png';
+
+interface Props { preview?: boolean }
+const { preview = false } = Astro.props;
+const officialPlan = 'https://www.icnf.pt/api/file/doc/7c07d1ad00a2ce34#page=2';
+const officialDataset = 'https://sigservices.icnf.pt/server/rest/services/BDG/zonas_caca/MapServer/0';
+const satelliteSource = 'https://smos.dgterritorio.gov.pt/cartografia-de-base';
+---
+<div class="zcm-section">
+  <div class="zcm-copy">
+    <h3 id="zcm-heading">Mapa da ZCM Enxerim</h3>
+    <p>Silves e Lagoa <span aria-hidden="true">·</span> Processo n.º 3437-ICNF <span aria-hidden="true">·</span> 9 148 ha na planta oficial</p>
+  </div>
+  {preview && <p class="zcm-preview-note">Pré-visualização estática. Na página pública, o mapa abre em satélite.</p>}
+  <div class="zcm-card" data-enxerim-map={preview ? undefined : ''}>
+    <div class="zcm-toolbar" data-controls hidden role="group" aria-label="Controlos do mapa">
+      <div class="zcm-zoom" role="group" aria-label="Vista do mapa">
+        <button type="button" data-mode="satellite" aria-controls="zcm-satellite-canvas" aria-pressed="false">Satélite</button>
+        <button type="button" data-mode="plant" aria-controls="zcm-map-canvas" aria-pressed="true">Planta do ICNF</button>
+      </div>
+      <div class="zcm-zoom" role="group" aria-label="Controlos de zoom">
+        <button type="button" class="zcm-icon" data-zoom="in" aria-label="Aproximar">+</button>
+        <button type="button" class="zcm-icon" data-zoom="out" aria-label="Afastar">−</button>
+        <button type="button" data-reset>Repor vista</button>
+      </div>
+    </div>
+    <div id="zcm-satellite-canvas" class="zcm-canvas zcm-satellite" role="region" aria-label="Vista de satélite da Zona de Caça Municipal do Enxerim" data-satellite hidden>
+      <p class="zcm-satellite-status" role="status" data-satellite-status>A carregar a vista de satélite…</p>
+    </div>
+    <div id="zcm-map-canvas" class="zcm-canvas" role="region" aria-label="Planta da Zona de Caça Municipal do Enxerim" data-canvas>
+      <img src={plant.src} width={plant.width} height={plant.height} decoding="async" alt="Recorte da planta oficial com os limites da Zona de Caça Municipal do Enxerim e as áreas excluídas." />
+    </div>
+    <div class="zcm-description">
+      <div data-mode-note="satellite" hidden>
+        <p class="zcm-legend"><span class="zcm-symbol indicative" aria-hidden="true"></span> Linha amarela: contorno indicativo da ZCM Enxerim</p>
+        <p>Imagem de satélite: <a href={satelliteSource}>DGT · OrtoSat2023</a>. Para consultar a delimitação oficial, escolha «Planta do ICNF».</p>
+      </div>
+      <div data-mode-note="plant">
+        <p class="zcm-legend"><span class="zcm-symbol" aria-hidden="true"></span> Limite na planta <span class="zcm-symbol excluded" aria-hidden="true"></span> Área excluída na planta</p>
+      </div>
+      <p>Mapa de consulta. Não substitui a sinalização no terreno.</p>
+      <p class="zcm-source">Fonte: ICNF, <a href={officialPlan}>planta do despacho n.º 21769/2025, de 20 de outubro de 2025</a>. <a href={officialDataset}>Camada digital «Zonas de caça»</a> consultada em 4 de dezembro de 2026.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { CRS, imageOverlay, latLngBounds, map, polygon, tileLayer, type LatLngBounds, type LatLngTuple, type Map as LeafletMap } from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+  import satelliteRings from '../assets/maps/zcm-enxerim-satelite.json';
+
+  const host = document.querySelector<HTMLElement>('[data-enxerim-map]');
+  const canvas = host?.querySelector<HTMLElement>('[data-canvas]');
+  const satellite = host?.querySelector<HTMLElement>('[data-satellite]');
+  const satelliteStatus = host?.querySelector<HTMLElement>('[data-satellite-status]');
+  const plant = canvas?.querySelector('img');
+  const controls = host?.querySelector<HTMLElement>('[data-controls]');
+  const zoomIn = host?.querySelector<HTMLButtonElement>('[data-zoom="in"]');
+  const zoomOut = host?.querySelector<HTMLButtonElement>('[data-zoom="out"]');
+
+  type ViewMode = 'plant' | 'satellite';
+  type View = { viewer: LeafletMap; bounds: LatLngBounds; atOverview: boolean };
+
+  if (host && canvas && satellite && satelliteStatus && plant && controls && zoomIn && zoomOut) {
+    const options = { scrollWheelZoom: false, zoomControl: false };
+    const modes = host.querySelectorAll<HTMLButtonElement>('[data-mode]');
+    const notes = host.querySelectorAll<HTMLElement>('[data-mode-note]');
+    const views: Partial<Record<ViewMode, View>> = {};
+    let active: View | undefined;
+
+    const syncZoom = () => {
+      if (!active) return;
+      const { viewer } = active;
+      zoomIn.disabled = viewer.getZoom() >= viewer.getMaxZoom();
+      zoomOut.disabled = viewer.getZoom() <= viewer.getMinZoom();
+    };
+    const reset = (state: View) => {
+      state.viewer.fitBounds(state.bounds, { padding: [14, 14], animate: false });
+      state.atOverview = true;
+    };
+    const observe = (viewer: LeafletMap, bounds: LatLngBounds, panel: HTMLElement): View => {
+      const state = { viewer, bounds, atOverview: true };
+      viewer.on('movestart', () => { state.atOverview = false; });
+      viewer.on('zoomend', syncZoom);
+      reset(state);
+      new ResizeObserver(() => {
+        if (panel.hidden) return;
+        const wasOverview = state.atOverview;
+        viewer.invalidateSize({ pan: false });
+        if (wasOverview) reset(state);
+      }).observe(panel);
+      return state;
+    };
+
+    const createPlant = () => {
+      const bounds = latLngBounds([-Number(plant.getAttribute('height')), 0], [0, Number(plant.getAttribute('width'))]);
+      const viewer = map(canvas, { ...options, crs: CRS.Simple, minZoom: -3, maxZoom: 2, zoomSnap: 0.1, attributionControl: false });
+      imageOverlay(plant.src, bounds, { alt: plant.alt })
+        .once('load', () => { plant.hidden = true; })
+        .addTo(viewer);
+      return observe(viewer, bounds, canvas);
+    };
+    const createSatellite = () => {
+      const viewer = map(satellite, { ...options, minZoom: 9, maxZoom: 18, zoomSnap: 0.25 });
+      viewer.attributionControl.setPrefix(false);
+      const rings = satelliteRings.map(ring => ring.map(([lat, lng]): LatLngTuple => [lat, lng]));
+      // The casing keeps the gold edge legible on both bright and dark imagery.
+      polygon(rings, { color: '#202827', weight: 6, opacity: .8, fill: false, interactive: false }).addTo(viewer);
+      const zone = polygon(rings, { color: '#ffda70', weight: 3, fillOpacity: .12, interactive: false }).addTo(viewer);
+      const bounds = zone.getBounds();
+      const area = bounds.pad(1.25);
+      viewer.setMaxBounds(area);
+      const imagery = tileLayer.wms('https://ortos.dgterritorio.gov.pt/wms/ortosat2023', {
+        version: '1.3.0',
+        layers: 'ortoSat2023-CorVerdadeira',
+        format: 'image/jpeg',
+        attribution: '© DGT · OrtoSat2023',
+        bounds: area,
+        noWrap: true,
+        updateWhenIdle: true,
+      });
+      imagery.on('load', () => {
+        const hasImagery = Boolean(imagery.getContainer()?.querySelector('.leaflet-tile-loaded'));
+        satelliteStatus.hidden = hasImagery;
+        if (!hasImagery) satelliteStatus.textContent = 'Imagem de satélite indisponível. Pode abrir a planta do ICNF.';
+      }).addTo(viewer);
+      return observe(viewer, bounds, satellite);
+    };
+
+    const selectMode = (mode: ViewMode) => {
+      canvas.hidden = mode !== 'plant';
+      satellite.hidden = mode !== 'satellite';
+      for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+      for (const note of notes) note.hidden = note.dataset.modeNote !== mode;
+      const state = views[mode] ?? (views[mode] = mode === 'plant' ? createPlant() : createSatellite());
+      active = state;
+      const wasOverview = state.atOverview;
+      state.viewer.invalidateSize({ pan: false });
+      if (wasOverview) reset(state);
+      syncZoom();
+    };
+    for (const button of modes) button.addEventListener('click', () => selectMode(button.dataset.mode === 'plant' ? 'plant' : 'satellite'));
+    zoomIn.addEventListener('click', () => active?.viewer.zoomIn());
+    zoomOut.addEventListener('click', () => active?.viewer.zoomOut());
+    host.querySelector('[data-reset]')?.addEventListener('click', () => { if (active) reset(active); });
+    controls.hidden = false;
+    selectMode('satellite');
+  }
+</script>
+
+<style>
+  .zcm-section { margin-top: clamp(1.75rem, 3vw, 3.25rem); }
+  .zcm-copy h3 { margin-bottom: .35rem; font-size: clamp(1.45rem, 2.4vw, 2rem); }
+  .zcm-copy > p:last-child { color: #435b69; font-size: 1.14rem; font-weight: 600; }
+  .zcm-preview-note { color: #435b69; }
+  .zcm-card { overflow: hidden; border: 1px solid #d6ddd9; border-radius: 16px; background: #fff; }
+  .zcm-toolbar { display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap; padding: .8rem 1rem; border-bottom: 1px solid #d6ddd9; }
+  .zcm-card [hidden] { display: none; }
+  .zcm-zoom { display: flex; gap: .35rem; }
+  .zcm-toolbar button { min-height: 44px; padding: .25rem .75rem; border: 1px solid #b7c5c6; border-radius: 6px; background: #fff; color: var(--ink); font-size: 1rem; font-weight: 700; cursor: pointer; }
+  .zcm-toolbar .zcm-icon { min-width: 44px; padding: 0; font-size: 1.35rem; }
+  .zcm-toolbar button[aria-pressed="true"], .zcm-toolbar button:hover:not(:disabled) { background: var(--navy); color: #fff; }
+  .zcm-toolbar button:disabled { opacity: .5; cursor: default; }
+  .zcm-toolbar button:focus-visible, .zcm-canvas:focus-visible, .zcm-description a:focus-visible { outline: 2px solid #a55003; outline-offset: -2px; }
+  .zcm-canvas { isolation: isolate; height: clamp(24rem, 55vw, 36rem); background: #e8ebe6; }
+  .zcm-canvas.zcm-satellite { background: #242d2c; }
+  .zcm-satellite-status { position: absolute; z-index: 500; top: .7rem; left: .7rem; max-width: calc(100% - 1.4rem); padding: .3rem .6rem; border-radius: 5px; background: var(--navy); color: #fff; font: 600 .95rem/1.4 var(--font-site); pointer-events: none; }
+  .zcm-canvas > img { display: block; width: 100%; height: 100%; padding: 12px; object-fit: contain; }
+  .zcm-description { padding: .9rem 1rem 1.1rem; color: #435b69; }
+  .zcm-description p { margin: 0; }
+  .zcm-description .zcm-source { margin-top: .35rem; font-size: .94rem; }
+  .zcm-description a { color: var(--ink); text-decoration: underline; text-underline-offset: .15em; }
+  .zcm-legend { font-weight: 700; color: var(--ink); }
+  .zcm-symbol { display: inline-block; vertical-align: middle; width: 17px; height: 12px; margin-right: .25rem; border: 2px solid currentColor; }
+  .zcm-symbol.excluded { margin-left: .55rem; background: currentColor; }
+  .zcm-symbol.indicative { background: #3b4738; border-color: #ffda70; outline: 1px solid #3b4738; }
+  @media (max-width: 560px) {
+    .zcm-canvas { height: min(390px, max(280px, 85vw)); }
+    .zcm-toolbar, .zcm-description { padding-left: .65rem; padding-right: .65rem; }
+  }
+</style>
