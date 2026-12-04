@@ -132,7 +132,7 @@ const PreviewFrame = createClass({
       h('div', { ref: el => { this.container = el; }, style: { overflow: 'hidden' } },
         h('iframe', {
           ref: el => { this.frame = el; }, title: label, tabIndex: -1,
-          src, onLoad: this.loadPreview,
+          src, onLoad: this.loadPreview, sandbox: this.props.sandbox,
           style: { display: 'block', width, height, maxWidth: 'none', border: 0, transformOrigin: 'top left', pointerEvents: 'none' }
         })
       )
@@ -170,3 +170,45 @@ CMS.registerPreviewTemplate('cabecalho', ({ entry, getAsset }) => {
 CMS.registerPreviewTemplate('menu-principal', ({ entry }) =>
   previewHeader((header, openMenu) => updateMenu(header, entry.get('data'), openMenu), true)
 );
+
+const HOME_PREVIEW_SIZES = [
+  { label: 'Computador', width: 1280, height: 768 },
+  { label: 'Telemóvel', width: 375, height: 667 },
+];
+
+const HomePreview = createClass({
+  getInitialState() {
+    return { selected: 0 };
+  },
+  render() {
+    const { selected } = this.state;
+    const text = this.props.entry.getIn(['data', 'section_title']) || '';
+    return h('div', { style: { padding: '0 12px', fontFamily: 'sans-serif' } },
+      h('p', null,
+        'O subtítulo de «Últimas notícias» muda à medida que escreve. O cabeçalho, os destaques e as notícias mostram o conteúdo da última publicação.'),
+      h('div', { role: 'group', 'aria-label': 'Tamanho da pré-visualização', style: { display: 'flex', flexWrap: 'wrap', gap: 8 } },
+        HOME_PREVIEW_SIZES.map(({ label, width }, index) => h('button', {
+          key: label, type: 'button', 'aria-pressed': index === selected,
+          onClick: () => this.setState({ selected: index }),
+          style: {
+            background: index === selected ? '#155ba5' : 'transparent',
+            color: index === selected ? '#fff' : 'inherit',
+            border: '1px solid #6c7b8c', borderRadius: 4, padding: '6px 12px', font: 'inherit',
+          },
+        }, `${label} · ${width} px`))
+      ),
+      h(PreviewFrame, {
+        ...HOME_PREVIEW_SIZES[selected],
+        src: '/admin/preview-inicio/', selector: 'body', sandbox: 'allow-same-origin',
+        update(body) {
+          const subtitle = body.querySelector('[data-preview-home-subtitle]');
+          if (!subtitle) return;
+          subtitle.textContent = text;
+          subtitle.hidden = !text;
+        },
+      })
+    );
+  }
+});
+
+CMS.registerPreviewTemplate('inicio', HomePreview);

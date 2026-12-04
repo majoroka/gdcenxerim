@@ -142,15 +142,43 @@ collections:
       - {label: Descrição, name: body, widget: markdown, required: false}
   - name: paginas
     label: Páginas do site
-    folder: src/content/paginas
-    create: false
-    fields:
-      - {label: Nome interno, name: title, widget: string}
-      - {label: Título de destaque, name: hero_title, widget: string}
-      - {label: Texto de destaque, name: hero_intro, widget: text}
-      - {label: Título da secção, name: section_title, widget: string}
-      - {label: Texto da secção, name: section_text, widget: text}
-      - {label: Conteúdo adicional, name: body, widget: markdown, required: false}
+    files:
+      - name: inicio
+        label: Página inicial
+        file: src/content/paginas/inicio.md
+        fields:
+          - {label: Nome interno, name: title, widget: string, hint: "Identifica esta ficha no backoffice. Não aparece no site."}
+          - {label: Subtítulo de «Últimas notícias», name: section_title, widget: string, hint: "Aparece por baixo de Últimas notícias na página inicial."}
+          - {label: "Título de destaque — não aparece no site", name: hero_title, widget: string, hint: "Campo antigo. Para alterar o título de um slide, abra Destaques da Home."}
+          - {label: "Texto de destaque — não aparece no site", name: hero_intro, widget: text, hint: "Campo antigo. Para alterar o texto de um slide, abra Destaques da Home."}
+          - {label: "Texto da secção — não aparece no site", name: section_text, widget: text, hint: "Campo antigo, mantido para conservar o conteúdo."}
+          - {label: "Conteúdo adicional — não aparece no site", name: body, widget: markdown, required: false, hint: "Campo antigo, mantido para conservar o conteúdo."}
+      - name: clube
+        label: O Clube
+        file: src/content/paginas/clube.md
+        fields: &campos_pagina
+          - {label: Nome interno, name: title, widget: string}
+          - {label: Título de destaque, name: hero_title, widget: string}
+          - {label: Texto de destaque, name: hero_intro, widget: text}
+          - {label: Título da secção, name: section_title, widget: string}
+          - {label: Texto da secção, name: section_text, widget: text}
+          - {label: Conteúdo adicional, name: body, widget: markdown, required: false}
+      - name: ginastica
+        label: Ginástica
+        file: src/content/paginas/ginastica.md
+        fields: *campos_pagina
+      - name: caca
+        label: Caça
+        file: src/content/paginas/caca.md
+        fields: *campos_pagina
+      - name: socios
+        label: Sócios
+        file: src/content/paginas/socios.md
+        fields: *campos_pagina
+      - name: contactos
+        label: Contactos
+        file: src/content/paginas/contactos.md
+        fields: *campos_pagina
   - name: configuracoes
     label: Contactos e definições
     folder: src/content/configuracoes
