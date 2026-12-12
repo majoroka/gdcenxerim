@@ -22,6 +22,7 @@ Compare o recorte da imagem e a leitura do texto nas vistas **Computador** e **T
 
 Em **Cabeçalho**, edite o logótipo, o nome e o lema. Pode ajustar o peso do nome e as maiúsculas do lema. Compare as vistas **Computador** e **Telemóvel** enquanto edita.
 
+- **Tema do cabeçalho:** escolha **Escuro** (predefinido) ou **Claro**. No tema claro, o cabeçalho e o menu de telemóvel ficam brancos, com texto e logótipo a preto. A mudança aparece de imediato nas duas pré-visualizações; depois de publicada, aplica-se ao cabeçalho de todas as páginas. Não precisa de carregar outro logótipo: o ficheiro original e os tamanhos mantêm-se.
 - **Logótipo:** use PNG ou WebP com fundo transparente. Cerca de 512 px no lado maior é suficiente. Mantenha as proporções originais e corte as margens transparentes excessivas. Aponte para menos de 150 KB.
 - **Tamanho no site:** ajuste o espaço do logótipo de 24 a 120 px no computador e de 24 a 56 px no telemóvel. Cada campo usa 40 px quando fica vazio. O cabeçalho de computador cresce para acomodar a imagem.
 

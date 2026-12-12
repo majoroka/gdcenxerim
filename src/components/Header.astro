@@ -4,6 +4,7 @@ import menuData from '../data/menu.json';
 
 // O CMS pode omitir os campos opcionais quando são deixados vazios.
 type HeaderIdentity = {
+  theme?: string;
   title: string;
   weight: string;
   logo?: string;
@@ -29,7 +30,7 @@ const links = (menu.items ?? [])
   .map(item => ({ ...item, label: item.label.trim(), href: item.href.trim() }))
   .filter(({ label, href }) => label && /^(?:\/(?![/\\])\S*|https:\/\/[^/\s]\S*)$/.test(href));
 ---
-<header class="site-header">
+<header class="site-header" data-theme={identity.theme === 'light' ? 'light' : 'dark'}>
   <a class="brand" href="/" aria-label={`${identity.title} — início`}>
     {(preview || identity.logo) && (
       <img
@@ -75,6 +76,23 @@ const links = (menu.items ?? [])
   )}
 </header>
 <style>
+  .site-header[data-theme="light"] {
+    background: #fff;
+    color: #000;
+  }
+  [data-theme="light"] .club-logo { filter: brightness(0); }
+  [data-theme="light"] .brand small,
+  [data-theme="light"] .nav-toggle { color: inherit; }
+  [data-theme="light"] .brand-mark,
+  [data-theme="light"] .main-nav :global(.account-link) {
+    color: inherit;
+    border-color: currentColor;
+  }
+  [data-theme="light"] .main-nav :global(a) { color: inherit; opacity: 1; }
+  [data-theme="light"] .main-nav :global(a:is(:hover, :focus-visible, .active)) {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
   .brand { min-width: 0; }
   .brand [hidden] { display: none; }
   .brand-text { overflow-wrap: anywhere; }
@@ -116,6 +134,7 @@ const links = (menu.items ?? [])
     }
   }
   @media (max-width: 760px) {
+    [data-theme="light"] .main-nav { background: #fff; }
     .main-nav {
       top: 100%;
       max-height: calc(100dvh - 70px);

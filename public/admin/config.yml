@@ -40,6 +40,14 @@ collections:
         media_folder: /public/uploads/identidade
         public_folder: /uploads/identidade
         fields:
+          - label: Tema do cabeçalho
+            name: theme
+            widget: select
+            default: dark
+            options:
+              - {label: Escuro, value: dark}
+              - {label: Claro, value: light}
+            hint: "Aplica-se ao cabeçalho de todas as páginas. O tema claro apresenta o logótipo a preto sobre fundo branco."
           - label: Logótipo
             name: logo
             widget: image

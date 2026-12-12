@@ -35,6 +35,7 @@ function updateSize(element, property, size) {
 }
 
 function updateIdentity(header, data, logo) {
+  header.dataset.theme = data.get('theme') === 'light' ? 'light' : 'dark';
   const image = header.querySelector('.club-logo');
   image.hidden = !logo;
   if (logo && image.getAttribute('src') !== logo) image.src = logo;
