@@ -32,6 +32,14 @@ Escolha um tamanho de 14 a 22 px e o estilo **Como está escrito**, **Maiúscula
 
 Use o painel de pré-visualização da ficha **Menu principal** para comparar as duas vistas antes de publicar. A vista de telemóvel mostra o menu aberto para poder ver todos os itens.
 
+## Rodapé
+
+Em **Rodapé → Rodapé do site**, edite o título, a frase de apresentação e os contactos. A morada, o e-mail e o telefone alimentam também a página **Contactos**: basta alterá-los uma vez.
+
+Em **Facebook** e **Instagram**, cole o endereço completo do perfil do clube, começado por `https://`. Deixe um campo vazio para ocultar essa rede. Se ambos estiverem vazios, a secção **Siga o clube** desaparece. A ligação **Backoffice** mantém-se junto ao copyright.
+
+Confira as vistas **Computador** e **Telemóvel** antes de guardar. Os textos, contactos e redes sociais refletem o que está a editar; a faixa **Apoios & Parceiros** mostra os dados publicados da coleção **Patrocinadores**.
+
 ## Notícias
 
 Preencha o título, a data, um resumo breve e o texto completo em **Corpo**. A página inicial mostra até quatro notícias, com a mais recente em destaque. O botão **Ler mais** abre a notícia completa, com a data, o resumo e o texto da ficha. A ligação **Ver todas as notícias** abre o arquivo completo, da notícia mais recente à mais antiga, com a miniatura à esquerda de cada notícia que tem imagem. As notícias sem imagem aparecem só com texto.
@@ -40,7 +48,7 @@ Preencha o título, a data, um resumo breve e o texto completo em **Corpo**. A p
 
 ## Patrocinadores
 
-Preencha o nome oficial, carregue o logótipo e, se existir, indique o endereço completo do site do patrocinador. A coleção serve para guardar estes dados. A lista atual de apoios no rodapé é definida no código.
+Cada ficha com **Mostrar no rodapé** ativo aparece em **Apoios & Parceiros**. O nome é obrigatório; o logótipo e o endereço do site são opcionais. Use **Ordem no rodapé** para ordenar as entidades: os números menores aparecem primeiro, as fichas sem número ficam no fim e os empates são ordenados por nome. Para retirar uma entidade do rodapé sem apagar a ficha, desative **Mostrar no rodapé**.
 
 - **Logótipo:** cerca de 512 px no lado maior, em PNG ou WebP transparente, idealmente até 150 KB. Mantenha as proporções da marca.
 
@@ -52,17 +60,15 @@ Preencha o nome, a data, a categoria e um resumo com o local, a hora e a informa
 
 Abra a ficha da página que quer atualizar. O nome interno identifica a ficha no editor. Os campos de destaque e de secção alimentam os blocos correspondentes conforme a página. Elementos como os horários da ginástica e a composição dos órgãos sociais continuam definidos no código. As fichas não têm campos de imagem próprios.
 
-Em **O Clube**, **Ginástica**, **Caça**, **Sócios** e **Contactos**, alterne entre **Computador** e **Telemóvel** para ver no layout da página os textos atualizados antes de guardar. Os blocos fixos mostram a versão publicada e os formulários não enviam dados na pré-visualização. **Nome interno** e **Conteúdo adicional** não aparecem nessas páginas. Em **Contactos**, o **Texto da secção** também não aparece; a morada, o e-mail e o telefone são editados em **Contactos e definições**.
+Em **O Clube**, **Ginástica**, **Caça**, **Sócios** e **Contactos**, alterne entre **Computador** e **Telemóvel** para ver no layout da página os textos atualizados antes de guardar. Os blocos fixos mostram a versão publicada e os formulários não enviam dados na pré-visualização. **Nome interno** e **Conteúdo adicional** não aparecem nessas páginas. Em **Contactos**, o **Texto da secção** também não aparece; a morada, o e-mail e o telefone são editados em **Rodapé → Rodapé do site**.
+
+Na ficha **Sócios**, os campos opcionais **IBAN** e **MB Way** não são apresentados na página nem no rodapé. A página continua a encaminhar os pedidos sobre quotas para a secretaria.
 
 Em **Caça**, o mapa é um bloco fixo imediatamente abaixo do texto da zona de caça. A pré-visualização do editor mostra a planta estática; a página pública abre em satélite, com um contorno indicativo e a opção **Planta do ICNF**.
 
 Na ficha **Página inicial**, edite o **Subtítulo de «Últimas notícias»** e alterne entre **Computador** e **Telemóvel** para ver como fica na página. Só o subtítulo muda enquanto escreve. O cabeçalho, o primeiro slide ativo e as notícias vêm da versão publicada; para pré-visualizar uma alteração a um slide antes de guardar, use **Destaques da Home**.
 
 Os campos antigos da ficha inicial estão marcados com **não aparece no site**. Os seus valores continuam guardados, mas alterá-los não muda a página pública.
-
-## Contactos e definições
-
-Atualize a morada, o e-mail, o telefone e os endereços das redes sociais. A morada, o e-mail e o telefone aparecem nos contactos e no rodapé. As ligações sociais aparecem no rodapé. A página de sócios ainda encaminha as informações sobre pagamentos para a secretaria.
 
 ## Biblioteca de imagens
 

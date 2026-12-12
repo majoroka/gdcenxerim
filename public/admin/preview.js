@@ -172,6 +172,31 @@ CMS.registerPreviewTemplate('menu-principal', ({ entry }) =>
   previewHeader((header, openMenu) => updateMenu(header, entry.get('data'), openMenu), true)
 );
 
+CMS.registerPreviewTemplate('rodape-clube', ({ entry }) => previewDevices({
+  src: '/admin/preview-rodape/', selector: '.site-footer',
+  desktopHeight: 340, mobileHeight: 680,
+  note: 'O texto, os contactos e as redes sociais mudam enquanto edita. Os apoios mostram a lista publicada em Patrocinadores.',
+  update(footer) {
+    const data = entry.get('data');
+    for (const element of footer.querySelectorAll('[data-footer-field]')) {
+      const field = element.dataset.footerField;
+      const value = data.get(field) || '';
+      element.textContent = value;
+      if (field === 'email') element.href = 'mailto:' + value;
+      if (field === 'phone') element.href = 'tel:' + value.replace(/\s/g, '');
+    }
+    const socials = footer.querySelector('.socials');
+    for (const link of socials.querySelectorAll('[data-network]')) {
+      const value = (data.get(link.dataset.network) || '').trim();
+      const valid = value.startsWith('https://') && URL.canParse(value);
+      if (valid) link.href = value;
+      else link.removeAttribute('href');
+      link.hidden = !valid;
+    }
+    socials.hidden = !socials.querySelector('a:not([hidden])');
+  },
+}));
+
 const PAGE_PREVIEW_SIZES = [
   { label: 'Computador', width: 1280, height: 768 },
   { label: 'Telemóvel', width: 375, height: 667 },

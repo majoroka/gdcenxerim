@@ -107,6 +107,25 @@ collections:
                 hint: "Use um caminho do site, como /eventos, ou uma ligação que comece por https://."
                 pattern: ['^(?:/(?![/\\])\S*|https://[^/\s]\S*)$', "Introduza um caminho do site ou uma ligação HTTPS, sem espaços."]
               - {label: Destacar com contorno, name: highlight, widget: boolean, required: false, default: false}
+  - name: rodape
+    label: Rodapé
+    files:
+      - name: rodape-clube
+        label: Rodapé do site
+        file: src/content/configuracoes/site.md
+        fields:
+          - {label: Título de apresentação, name: title, widget: string}
+          - {label: Texto de apresentação, name: intro, widget: text}
+          - {label: Morada, name: address, widget: string, hint: "Também aparece na página Contactos."}
+          - {label: E-mail, name: email, widget: string, hint: "Também aparece na página Contactos."}
+          - {label: Telefone, name: phone, widget: string, hint: "Também aparece na página Contactos."}
+          - label: Facebook
+            name: facebook
+            widget: string
+            required: false
+            pattern: &url_https ['^https://[^/\s?#]+[^\s]*$', "Introduza um endereço completo que comece por https://."]
+            hint: "Deixe vazio para ocultar a ligação."
+          - {label: Instagram, name: instagram, widget: string, required: false, pattern: *url_https, hint: "Deixe vazio para ocultar a ligação."}
   - name: noticias
     label: Notícias
     folder: src/content/noticias
@@ -135,8 +154,11 @@ collections:
       - label: Logótipo
         name: logo
         widget: image
+        required: false
         hint: "Cerca de 512 px no lado maior. Use PNG ou WebP transparente, idealmente até 150 KB. Mantenha as proporções da marca."
-      - {label: Website, name: url, widget: string, required: false}
+      - {label: Website, name: url, widget: string, required: false, pattern: *url_https}
+      - {label: Mostrar no rodapé, name: active, widget: boolean, default: true}
+      - {label: Ordem no rodapé, name: order, widget: number, value_type: int, min: 1, required: false, hint: "O menor número aparece primeiro. Sem número, aparece no fim."}
   - name: eventos
     label: Eventos e Agenda
     folder: src/content/eventos
@@ -165,12 +187,12 @@ collections:
         label: O Clube
         file: src/content/paginas/clube.md
         fields: &campos_pagina
-          - {label: Nome interno, name: title, widget: string}
-          - {label: Título de destaque, name: hero_title, widget: string}
-          - {label: Texto de destaque, name: hero_intro, widget: text}
-          - {label: Título da secção, name: section_title, widget: string}
-          - {label: Texto da secção, name: section_text, widget: text}
-          - {label: Conteúdo adicional, name: body, widget: markdown, required: false}
+          - &nome_pagina {label: Nome interno, name: title, widget: string}
+          - &titulo_destaque {label: Título de destaque, name: hero_title, widget: string}
+          - &texto_destaque {label: Texto de destaque, name: hero_intro, widget: text}
+          - &titulo_seccao {label: Título da secção, name: section_title, widget: string}
+          - &texto_seccao {label: Texto da secção, name: section_text, widget: text}
+          - &conteudo_adicional {label: Conteúdo adicional, name: body, widget: markdown, required: false}
       - name: ginastica
         label: Ginástica
         file: src/content/paginas/ginastica.md
@@ -182,24 +204,19 @@ collections:
       - name: socios
         label: Sócios
         file: src/content/paginas/socios.md
-        fields: *campos_pagina
+        fields:
+          - *nome_pagina
+          - *titulo_destaque
+          - *texto_destaque
+          - *titulo_seccao
+          - *texto_seccao
+          - *conteudo_adicional
+          - {label: IBAN, name: iban, widget: string, required: false, hint: "Não aparece na página pública de Sócios."}
+          - {label: MB Way, name: mbway, widget: string, required: false, hint: "Não aparece na página pública de Sócios."}
       - name: contactos
         label: Contactos
         file: src/content/paginas/contactos.md
         fields: *campos_pagina
-  - name: configuracoes
-    label: Contactos e definições
-    folder: src/content/configuracoes
-    create: false
-    fields:
-      - {label: Nome interno, name: title, widget: string}
-      - {label: Morada, name: address, widget: string}
-      - {label: Email, name: email, widget: string}
-      - {label: Telefone, name: phone, widget: string}
-      - {label: Instagram, name: instagram, widget: string, required: false}
-      - {label: Facebook, name: facebook, widget: string, required: false}
-      - {label: IBAN, name: iban, widget: string, required: false}
-      - {label: MB Way, name: mbway, widget: string, required: false}
   - name: documentacao
     label: Documentação
     format: frontmatter
