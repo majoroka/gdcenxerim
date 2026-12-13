@@ -12,9 +12,11 @@ function previewImage(path, getAsset) {
   return '';
 }
 
-function updateSlide(slide, data, image) {
-  const picture = image ? `url(${JSON.stringify(image)})` : 'linear-gradient(#173650, #173650)';
-  slide.style.setProperty('--slide-image', picture);
+function updateSlide(slide, data, image, mobileImage) {
+  for (const [property, url] of [['--slide-image-desktop', image], ['--slide-image-mobile', mobileImage]]) {
+    if (url) slide.style.setProperty(property, `url(${JSON.stringify(url)})`);
+    else slide.style.removeProperty(property);
+  }
   slide.querySelector('h1').textContent = data.get('title') || 'Título do destaque';
 
   const summary = slide.querySelector('.slide-summary');
@@ -157,8 +159,9 @@ function previewHeader(update, showMobileMenu = false) {
 CMS.registerPreviewTemplate('destaques-home', ({ entry, getAsset }) => {
   const data = entry.get('data');
   const image = previewImage(data.get('image'), getAsset);
+  const mobileImage = previewImage(data.get('image_mobile'), getAsset);
   return previewDevices({ src: '/admin/preview-destaque/', selector: '.home-hero',
-    desktopHeight: 680, mobileHeight: 620, update: hero => updateSlide(hero.querySelector('.hero-slide'), data, image),
+    desktopHeight: 680, mobileHeight: 620, update: hero => updateSlide(hero.querySelector('.hero-slide'), data, image, mobileImage),
     note: data.get('active') === false ? 'Oculto — este destaque não aparece no site.' : undefined });
 });
 

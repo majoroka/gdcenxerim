@@ -11,13 +11,15 @@ const newsDate = new Intl.DateTimeFormat('pt-PT', {
   year: 'numeric',
   timeZone: 'UTC',
 });
-type SlideSettings = { data: { active: boolean; order: number } };
-const slides = (await getCollection('destaquesHome', ({ data }: SlideSettings) => data.active))
-  .sort((a: SlideSettings, b: SlideSettings) => a.data.order - b.data.order);
+const slideEntries: CollectionEntry<'destaquesHome'>[] = await getCollection('destaquesHome');
+const slides = slideEntries.filter(({ data }) => data.active).sort((a, b) => a.data.order - b.data.order);
 ---
 <BaseLayout title="Grupo Desportivo e Cultural do Enxerim" preview={preview}>
   {slides.length > 0 && <section class="home-hero hero-slider" aria-label="Destaques do clube">
-    {slides.map((slide: any, index: number) => <article class={`hero-slide ${index === 0 ? 'is-active' : ''}`} style={`--slide-image: url('${slide.data.image}')`} aria-hidden={index === 0 ? 'false' : 'true'}>
+    {slides.map((slide, index) => <article class:list={['hero-slide', { 'is-active': index === 0 }]} style={{
+      '--slide-image-desktop': `url(${JSON.stringify(slide.data.image)})`,
+      '--slide-image-mobile': slide.data.image_mobile ? `url(${JSON.stringify(slide.data.image_mobile)})` : undefined,
+    }} aria-hidden={index !== 0}>
       <div class="hero-copy"><p class="eyebrow">DESTAQUE</p><h1>{slide.data.title}</h1><p>{slide.data.summary}</p><div class="actions"><a class="button gold" href={slide.data.link}>{slide.data.button_label}</a></div></div>
       <p class="hero-count"><span>{String(index + 1).padStart(2, '0')}</span><b> / {String(slides.length).padStart(2, '0')}</b></p>
     </article>)}

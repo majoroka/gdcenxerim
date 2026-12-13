@@ -15,6 +15,7 @@ export const collections = {
       title: z.string(),
       summary: z.string(),
       image: z.string(),
+      image_mobile: z.string().trim().nullish(),
       button_label: z.string(),
       link: z.string(),
       order: z.number().default(0),

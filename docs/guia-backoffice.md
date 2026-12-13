@@ -10,13 +10,16 @@ title: Guia de edição do backoffice
 
 ## Destaques da Home
 
-Cada ficha corresponde a um slide. Preencha o título, um texto curto, a imagem de fundo, o texto do botão e a respetiva ligação. Use, por exemplo, `/eventos` para ligar à agenda.
+Cada ficha corresponde a um slide. Preencha o título, um texto curto, a imagem para computador, o texto do botão e a respetiva ligação. Use, por exemplo, `/eventos` para ligar à agenda.
 
-Compare o recorte da imagem e a leitura do texto nas vistas **Computador** e **Telemóvel** enquanto edita, sem precisar de usar outro dispositivo.
+Compare o recorte e a leitura do texto nas vistas **Computador** e **Telemóvel** antes de guardar. Se escolher uma imagem para telemóvel, só muda a vista **Telemóvel**. Se a remover, essa vista volta a usar a imagem do computador. Não precisa de alterar os destaques já publicados.
 
 - **Ordem:** use números diferentes para os slides. O menor aparece primeiro.
 - **Ativo:** desligue para ocultar o slide e guardar o conteúdo para mais tarde. A lista indica o estado junto ao título.
-- **Imagem de fundo:** 2400 × 1350 px (16:9). Prefira WebP, com cerca de 400 KB se mantiver boa qualidade. Use 700 KB como referência máxima. Deixe margem à volta do assunto principal, pois o enquadramento muda no telemóvel. Escreva títulos e datas nos campos do slide para continuarem legíveis mesmo quando a imagem é cortada.
+- **Imagem para computador (obrigatória):** para novas composições, recomendamos **1920 × 900 px**. As imagens existentes de 2400 × 1350 px continuam válidas. Prefira WebP, com cerca de 400 KB (referência máxima: 700 KB). Coloque o assunto principal mais à direita para deixar o texto legível à esquerda.
+- **Imagem para telemóvel (opcional):** recomendamos **1080 × 1800 px**, em WebP, idealmente até 300 KB. Também pode usar 1080 × 1350 px, com mais recorte lateral em ecrãs estreitos. Deixe margem à volta do assunto principal. Esta versão é usada em ecrãs até 760 px de largura; se o campo estiver vazio, usa-se a imagem do computador.
+
+Escreva títulos e datas nos campos de texto do slide, em vez de os incorporar na fotografia, para continuarem legíveis nos dois enquadramentos.
 
 ## Identidade do clube
 
