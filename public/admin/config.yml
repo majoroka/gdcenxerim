@@ -31,7 +31,7 @@ collections:
         name: image_mobile
         widget: image
         required: false
-        hint: "1080 × 1800 px (vertical). 1080 × 1350 px também funciona, com mais recorte lateral. Prefira WebP, idealmente até 300 KB. Deixe vazio para usar a imagem do computador."
+        hint: "1080 × 1800 px (vertical), em WebP ou JPG. Procure ficar perto dos 300 KB sem perder qualidade; não é um limite obrigatório. 1080 × 1350 px também funciona, com mais recorte lateral. Deixe vazio para usar a imagem do computador."
       - {label: Texto do botão, name: button_label, widget: string}
       - {label: Ligação do botão, name: link, widget: string, hint: "Ex.: /eventos ou /atividades/ginastica"}
       - label: Enquadramento da imagem no computador
