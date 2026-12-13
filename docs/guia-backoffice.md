@@ -18,8 +18,12 @@ Compare o recorte e a leitura do texto nas vistas **Computador** e **Telemóvel*
 - **Ativo:** desligue para ocultar o slide e guardar o conteúdo para mais tarde. A lista indica o estado junto ao título.
 - **Imagem para computador (obrigatória):** para novas composições, recomendamos **1920 × 900 px**. As imagens existentes de 2400 × 1350 px continuam válidas. Prefira WebP, com cerca de 400 KB (referência máxima: 700 KB). Coloque o assunto principal mais à direita para deixar o texto legível à esquerda.
 - **Imagem para telemóvel (opcional):** recomendamos **1080 × 1800 px**, em WebP, idealmente até 300 KB. Também pode usar 1080 × 1350 px, com mais recorte lateral em ecrãs estreitos. Deixe margem à volta do assunto principal. Esta versão é usada em ecrãs até 760 px de largura; se o campo estiver vazio, usa-se a imagem do computador.
+- **Enquadramento:** escolha separadamente para computador e telemóvel **Preencher** (pode recortar) ou **Mostrar inteira** (pode deixar margens escuras). O formato 1080 × 1080 px pode ser usado; escolha **Mostrar inteira** se não quiser cortar o cartaz.
+- **Texto:** para cada dispositivo, escolha a posição vertical e o alinhamento, e ajuste o tamanho do título e do texto em píxeis. Deixe os tamanhos vazios para manter a dimensão automática. Se não selecionar uma posição, usa-se o canto superior esquerdo. Os destaques existentes mantêm os valores anteriores.
 
 Escreva títulos e datas nos campos de texto do slide, em vez de os incorporar na fotografia, para continuarem legíveis nos dois enquadramentos.
+
+Para mudar um slide, abra a sua ficha em **Destaques da Home** e altere **Título**, **Texto** e **Texto do botão**. A pré-visualização dessa ficha acompanha as alterações antes de guardar. Os campos antigos em **Páginas do site → Página inicial** não alteram os slides; a pré-visualização dessa página mostra os destaques da última publicação. Depois de guardar, aguarde a publicação do site para ver o resultado público.
 
 ## Identidade do clube
 

@@ -17,6 +17,16 @@ function updateSlide(slide, data, image, mobileImage) {
     if (url) slide.style.setProperty(property, `url(${JSON.stringify(url)})`);
     else slide.style.removeProperty(property);
   }
+  for (const [field, fallback] of [
+    ['fit_desktop', 'cover'], ['fit_mobile', 'cover'],
+    ['vertical_desktop', 'top'], ['vertical_mobile', 'top'],
+    ['align_desktop', 'left'], ['align_mobile', 'left'],
+  ]) {
+    slide.setAttribute('data-' + field.replaceAll('_', '-'), data.get(field) || fallback);
+  }
+  for (const field of ['title_size_desktop', 'title_size_mobile', 'text_size_desktop', 'text_size_mobile']) {
+    updateSize(slide, '--' + field.replaceAll('_', '-'), data.get(field));
+  }
   slide.querySelector('h1').textContent = data.get('title') || 'Título do destaque';
 
   const summary = slide.querySelector('.slide-summary');

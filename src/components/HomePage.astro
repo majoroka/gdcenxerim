@@ -16,9 +16,17 @@ const slides = slideEntries.filter(({ data }) => data.active).sort((a, b) => a.d
 ---
 <BaseLayout title="Grupo Desportivo e Cultural do Enxerim" preview={preview}>
   {slides.length > 0 && <section class="home-hero hero-slider" aria-label="Destaques do clube">
-    {slides.map((slide, index) => <article class:list={['hero-slide', { 'is-active': index === 0 }]} style={{
+    {slides.map((slide, index) => <article class:list={['hero-slide', { 'is-active': index === 0 }]}
+    data-fit-desktop={slide.data.fit_desktop || 'cover'} data-fit-mobile={slide.data.fit_mobile || 'cover'}
+    data-vertical-desktop={slide.data.vertical_desktop || 'top'} data-vertical-mobile={slide.data.vertical_mobile || 'top'}
+    data-align-desktop={slide.data.align_desktop || 'left'} data-align-mobile={slide.data.align_mobile || 'left'}
+    style={{
       '--slide-image-desktop': `url(${JSON.stringify(slide.data.image)})`,
       '--slide-image-mobile': slide.data.image_mobile ? `url(${JSON.stringify(slide.data.image_mobile)})` : undefined,
+      '--title-size-desktop': slide.data.title_size_desktop ? `${slide.data.title_size_desktop}px` : undefined,
+      '--title-size-mobile': slide.data.title_size_mobile ? `${slide.data.title_size_mobile}px` : undefined,
+      '--text-size-desktop': slide.data.text_size_desktop ? `${slide.data.text_size_desktop}px` : undefined,
+      '--text-size-mobile': slide.data.text_size_mobile ? `${slide.data.text_size_mobile}px` : undefined,
     }} aria-hidden={index !== 0}>
       <div class="hero-copy"><p class="eyebrow">DESTAQUE</p><h1>{slide.data.title}</h1><p>{slide.data.summary}</p><div class="actions"><a class="button gold" href={slide.data.link}>{slide.data.button_label}</a></div></div>
       <p class="hero-count"><span>{String(index + 1).padStart(2, '0')}</span><b> / {String(slides.length).padStart(2, '0')}</b></p>

@@ -34,6 +34,39 @@ collections:
         hint: "1080 × 1800 px (vertical). 1080 × 1350 px também funciona, com mais recorte lateral. Prefira WebP, idealmente até 300 KB. Deixe vazio para usar a imagem do computador."
       - {label: Texto do botão, name: button_label, widget: string}
       - {label: Ligação do botão, name: link, widget: string, hint: "Ex.: /eventos ou /atividades/ginastica"}
+      - label: Enquadramento da imagem no computador
+        name: fit_desktop
+        widget: select
+        required: false
+        default: cover
+        options: &enquadramento
+          - {label: Preencher (pode recortar), value: cover}
+          - {label: Mostrar inteira (pode deixar margens), value: contain}
+      - {label: Enquadramento da imagem no telemóvel, name: fit_mobile, widget: select, required: false, default: cover, options: *enquadramento}
+      - label: Posição vertical do texto no computador
+        name: vertical_desktop
+        widget: select
+        required: false
+        default: top
+        options: &posicao_vertical
+          - {label: Em cima, value: top}
+          - {label: Ao centro, value: center}
+          - {label: Em baixo, value: bottom}
+      - {label: Posição vertical do texto no telemóvel, name: vertical_mobile, widget: select, required: false, default: top, options: *posicao_vertical}
+      - label: Alinhamento do texto no computador
+        name: align_desktop
+        widget: select
+        required: false
+        default: left
+        options: &alinhamento_hero
+          - {label: À esquerda, value: left}
+          - {label: Ao centro, value: center}
+          - {label: À direita, value: right}
+      - {label: Alinhamento do texto no telemóvel, name: align_mobile, widget: select, required: false, default: left, options: *alinhamento_hero}
+      - {label: Tamanho do título no computador (px), name: title_size_desktop, widget: number, value_type: int, min: 24, max: 120, required: false, hint: "Deixe vazio para usar o tamanho automático."}
+      - {label: Tamanho do título no telemóvel (px), name: title_size_mobile, widget: number, value_type: int, min: 20, max: 72, required: false, hint: "Deixe vazio para usar o tamanho automático."}
+      - {label: Tamanho do texto no computador (px), name: text_size_desktop, widget: number, value_type: int, min: 14, max: 36, required: false, hint: "Deixe vazio para usar o tamanho automático."}
+      - {label: Tamanho do texto no telemóvel (px), name: text_size_mobile, widget: number, value_type: int, min: 14, max: 30, required: false, hint: "Deixe vazio para usar o tamanho automático."}
       - {label: Ordem, name: order, widget: number, value_type: int, min: 1, hint: "Escolha um número diferente para cada destaque. O menor aparece primeiro."}
       - {label: Ativo, name: active, widget: boolean, default: true, required: false, hint: "Desative para ocultar este destaque da página inicial."}
   - name: identidade
