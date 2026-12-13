@@ -1,8 +1,8 @@
 ---
 title: A nossa sede
 summary: O nosso espaço para pensarmos a coletividade
-image: /uploads/destaques/sede-desktop.webp
-image_mobile: /uploads/destaques/sede-mobile.webp
+image: /uploads/destaques/sede-desktop.jpg
+image_mobile: /uploads/destaques/sede-mobile.jpg
 button_label: Conhecer
 link: /eventos
 fit_desktop: cover
