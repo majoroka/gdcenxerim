@@ -102,6 +102,8 @@ function updateMenu(header, data, openMenu) {
   button.setAttribute('aria-expanded', String(expanded));
   button.setAttribute('aria-label', expanded ? 'Fechar menu' : 'Abrir menu');
   updateSize(nav, '--menu-font-size', data.get('font_size'));
+  const weights = { Normal: 400, Médio: 500, Seminegrito: 600, Negrito: 700 };
+  nav.style.setProperty('--menu-font-weight', weights[data.get('font_weight')] ?? 500);
 }
 
 const PreviewFrame = createClass({

@@ -20,6 +20,7 @@ type HeaderIdentity = {
 };
 type HeaderMenu = {
   font_size: number;
+  font_weight?: string;
   letter_case: string;
   items?: { label: string; href: string; highlight?: boolean }[];
 };
@@ -73,7 +74,10 @@ const links = (menu.items ?? [])
           'menu-lowercase': menu.letter_case === 'lowercase',
           'menu-sentence-case': menu.letter_case === 'sentence',
         }]}
-        style={Number.isFinite(menu.font_size) ? { '--menu-font-size': menu.font_size + 'px' } : undefined}
+        style={{
+          '--menu-font-size': Number.isFinite(menu.font_size) ? `${menu.font_size}px` : undefined,
+          '--menu-font-weight': weights[menu.font_weight ?? 'Médio'] ?? 500,
+        }}
         aria-label="Navegação principal"
         hidden={!links.length}
       >
@@ -116,7 +120,7 @@ const links = (menu.items ?? [])
   .uppercase { text-transform: uppercase; }
   .main-nav {
     font-size: clamp(14px, var(--menu-font-size, 17px), 22px);
-    font-weight: 500;
+    font-weight: var(--menu-font-weight, 500);
     overflow-wrap: anywhere;
   }
   .main-nav :global(a) { line-height: 1.2; }

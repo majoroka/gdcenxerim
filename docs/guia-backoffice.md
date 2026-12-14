@@ -39,7 +39,7 @@ Em **Cabeçalho**, edite o logótipo, o nome e o lema. Compare as vistas **Compu
 
 Em **Menu principal**, edite o texto e a ligação de cada item. Pode acrescentar, remover ou arrastar itens para mudar a ordem. Use caminhos como `/eventos` para páginas do site e endereços completos com `https://` para ligações externas. A opção **Destacar com contorno** dá ao item o estilo usado na Área reservada.
 
-Escolha um tamanho de 14 a 22 px e o estilo **Como está escrito**, **Maiúsculas**, **Minúsculas** ou **Primeira letra maiúscula**. A última opção apresenta, por exemplo, «Área reservada», mesmo que o texto original da ligação esteja todo em maiúsculas. O tamanho e o estilo aplicam-se ao computador e ao telemóvel.
+Escolha um tamanho de 14 a 22 px, o peso **Normal**, **Médio**, **Seminegrito** ou **Negrito**, e o estilo **Como está escrito**, **Maiúsculas**, **Minúsculas** ou **Primeira letra maiúscula**. O peso predefinido é **Médio**, mantendo o aspeto existente. A última opção de estilo apresenta, por exemplo, «Área reservada», mesmo que o texto original da ligação esteja todo em maiúsculas. Estas definições aplicam-se ao computador e ao telemóvel.
 
 Use o painel de pré-visualização da ficha **Menu principal** para comparar as duas vistas antes de publicar. A vista de telemóvel mostra o menu aberto para poder ver todos os itens.
 

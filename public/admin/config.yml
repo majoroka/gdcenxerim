@@ -106,6 +106,12 @@ collections:
             min: 14
             max: 22
             hint: "Aplica-se aos itens do menu em computador e telemóvel."
+          - label: Peso da letra
+            name: font_weight
+            widget: select
+            options: [Normal, Médio, Seminegrito, Negrito]
+            default: Médio
+            hint: "Aplica-se aos itens do menu em computador e telemóvel."
           - label: Maiúsculas e minúsculas
             name: letter_case
             widget: select
