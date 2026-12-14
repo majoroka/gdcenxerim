@@ -1,38 +1,46 @@
 {
-  "font_size": 18,
+  "font_size": 16,
   "letter_case": "sentence",
   "items": [
     {
       "label": "Início",
-      "href": "/"
+      "href": "/",
+      "highlight": false
     },
     {
       "label": "O Clube",
-      "href": "/o-clube"
+      "href": "/o-clube",
+      "highlight": false
     },
     {
       "label": "Ginástica",
-      "href": "/atividades/ginastica"
+      "href": "/atividades/ginastica",
+      "highlight": false
     },
     {
       "label": "Caça",
-      "href": "/atividades/caca"
+      "href": "/atividades/caca",
+      "highlight": false
     },
     {
       "label": "Eventos",
-      "href": "/eventos"
+      "href": "/eventos",
+      "highlight": false
     },
     {
       "label": "Notícias",
-      "href": "/noticias/"
+      "href": "/noticias/",
+      "highlight": false
     },
     {
       "label": "Sócios",
-      "href": "/area-de-socios"
+      "href": "/area-de-socios",
+      "highlight": false
     },
     {
       "label": "Contactos",
-      "href": "/contactos"
+      "href": "/contactos",
+      "highlight": false
     },
     {
       "label": "Área reservada",
