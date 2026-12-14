@@ -4,7 +4,12 @@
   "logo_size": 70,
   "logo_size_mobile": 40,
   "title": "Grupo Desportivo e Cultural do Enxerim",
+  "title_size": 20,
+  "title_size_mobile": 14,
+  "weight": "Médio",
   "tagline": "Desporto · Cultura · Comunidade",
-  "weight": "Normal",
+  "tagline_size": 11,
+  "tagline_size_mobile": 10,
+  "tagline_weight": "Normal",
   "uppercase": true
 }
