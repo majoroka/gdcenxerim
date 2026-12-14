@@ -178,24 +178,7 @@ const links = (menu.items ?? [])
     .menu-sentence-case :global(a) { display: block; padding-block: 8px; }
   }
   @media (max-width: 760px) {
-    .site-header {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 44px;
-      gap: 0;
-    }
-    .brand {
-      display: grid;
-      grid-column: 1 / -1;
-      grid-row: 1;
-      grid-template-columns: minmax(0, 1fr) 44px;
-      grid-template-areas: "logo menu" "text text";
-      gap: 8px;
-      align-items: start;
-    }
-    .brand > .club-logo, .brand > .brand-mark { grid-area: logo; }
-    .brand-text { grid-area: text; }
-    .nav-toggle { grid-column: 2; grid-row: 1; align-self: start; position: relative; z-index: 1; }
-    .club-name { font-size: clamp(12px, var(--name-size-mobile, 16px), 28px); }
+    .club-name { font-size: clamp(10px, var(--name-size-mobile, clamp(10px, calc(5vw - 6px), 18px)), 28px); }
     .site-header .brand small { font-size: clamp(9px, var(--tagline-size-mobile, 11px), 20px); }
     .club-logo {
       --club-logo-dimension: clamp(24px, var(--club-logo-size-mobile, 40px), 56px);
