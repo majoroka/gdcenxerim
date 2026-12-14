@@ -87,8 +87,13 @@ collections:
             required: false
             hint: "De 24 a 56 px. Se deixar vazio, usa 40 px."
           - {label: Nome apresentado, name: title, widget: string}
+          - {label: Tamanho do nome no computador (px), name: title_size, widget: number, value_type: int, min: 12, max: 36, required: false, hint: "De 12 a 36 px. Se ficar vazio, usa 21 px."}
+          - {label: Tamanho do nome no telemóvel (px), name: title_size_mobile, widget: number, value_type: int, min: 12, max: 28, required: false, hint: "De 12 a 28 px. Se ficar vazio, usa 18 px."}
+          - {label: Peso do nome, name: weight, widget: select, options: [Normal, Médio, Seminegrito, Negrito]}
           - {label: Lema, name: tagline, widget: string, required: false}
-          - {label: Peso do nome, name: weight, widget: select, options: [Normal, Negrito]}
+          - {label: Tamanho do lema no computador (px), name: tagline_size, widget: number, value_type: int, min: 9, max: 24, required: false, hint: "De 9 a 24 px. Se ficar vazio, usa 11 px."}
+          - {label: Tamanho do lema no telemóvel (px), name: tagline_size_mobile, widget: number, value_type: int, min: 9, max: 20, required: false, hint: "De 9 a 20 px. Se ficar vazio, usa 11 px."}
+          - {label: Peso do lema, name: tagline_weight, widget: select, options: [Normal, Médio, Seminegrito, Negrito], default: Normal}
           - {label: Lema em maiúsculas, name: uppercase, widget: boolean, required: false, default: true}
       - name: menu-principal
         label: Menu principal

@@ -55,7 +55,15 @@ function updateIdentity(header, data, logo) {
   updateSize(image, '--club-logo-size-mobile', data.get('logo_size_mobile'));
   header.querySelector('.brand-mark').hidden = Boolean(logo);
   header.querySelector('.club-name').textContent = data.get('title') || '';
-  header.querySelector('.brand-text').classList.toggle('regular', data.get('weight') === 'Normal');
+  const brandText = header.querySelector('.brand-text');
+  brandText.classList.toggle('regular', data.get('weight') === 'Normal');
+  updateSize(brandText, '--name-size', data.get('title_size'));
+  updateSize(brandText, '--name-size-mobile', data.get('title_size_mobile'));
+  updateSize(brandText, '--tagline-size', data.get('tagline_size'));
+  updateSize(brandText, '--tagline-size-mobile', data.get('tagline_size_mobile'));
+  const weights = { Normal: 400, Médio: 500, Seminegrito: 600, Negrito: 700 };
+  brandText.style.setProperty('--name-weight', weights[data.get('weight')] ?? 700);
+  brandText.style.setProperty('--tagline-weight', weights[data.get('tagline_weight')] ?? 400);
   const tagline = header.querySelector('small');
   tagline.textContent = data.get('tagline') || '';
   tagline.hidden = !tagline.textContent;

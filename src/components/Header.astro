@@ -7,6 +7,11 @@ type HeaderIdentity = {
   theme?: string;
   title: string;
   weight: string;
+  title_size?: number;
+  title_size_mobile?: number;
+  tagline_size?: number;
+  tagline_size_mobile?: number;
+  tagline_weight?: string;
   logo?: string;
   logo_size?: number;
   logo_size_mobile?: number;
@@ -23,6 +28,15 @@ const menu: HeaderMenu = menuData;
 const logoSizes = {
   '--club-logo-size': Number.isFinite(identity.logo_size) ? `${identity.logo_size}px` : undefined,
   '--club-logo-size-mobile': Number.isFinite(identity.logo_size_mobile) ? `${identity.logo_size_mobile}px` : undefined,
+};
+const weights: Record<string, number> = { Normal: 400, Médio: 500, Seminegrito: 600, Negrito: 700 };
+const identityStyles = {
+  '--name-size': Number.isFinite(identity.title_size) ? `${identity.title_size}px` : undefined,
+  '--name-size-mobile': Number.isFinite(identity.title_size_mobile) ? `${identity.title_size_mobile}px` : undefined,
+  '--tagline-size': Number.isFinite(identity.tagline_size) ? `${identity.tagline_size}px` : undefined,
+  '--tagline-size-mobile': Number.isFinite(identity.tagline_size_mobile) ? `${identity.tagline_size_mobile}px` : undefined,
+  '--name-weight': weights[identity.weight] ?? 700,
+  '--tagline-weight': weights[identity.tagline_weight ?? 'Normal'] ?? 400,
 };
 const { preview = false, previewPath = '/' } = Astro.props;
 const pathname = (preview ? previewPath : Astro.url.pathname).replace(/\/+$/, '');
@@ -44,7 +58,7 @@ const links = (menu.items ?? [])
       />
     )}
     {(preview || !identity.logo) && <span class="brand-mark" hidden={!!identity.logo}>GDC</span>}
-    <span class:list={['brand-text', { regular: identity.weight === 'Normal' }]}>
+    <span class:list={['brand-text', { regular: identity.weight === 'Normal' }]} style={identityStyles}>
       <span class="club-name">{identity.title}</span>
       {(preview || identity.tagline) && <small hidden={!identity.tagline} class:list={{ uppercase: identity.uppercase }}>{identity.tagline}</small>}
     </span>
@@ -94,9 +108,10 @@ const links = (menu.items ?? [])
     text-underline-offset: .2em;
   }
   .brand { min-width: 0; }
-  .site-header .brand small { font-size: 11px; font-weight: 400; letter-spacing: .03em; line-height: 1.3; }
+  .site-header .brand small { font-size: clamp(9px, var(--tagline-size, 11px), 24px); font-weight: var(--tagline-weight, 400); letter-spacing: .03em; line-height: 1.3; }
   .brand [hidden] { display: none; }
-  .brand-text { overflow-wrap: anywhere; }
+  .brand-text { min-width: 0; overflow-wrap: anywhere; }
+  .club-name { font-size: clamp(12px, var(--name-size, 21px), 36px); font-weight: var(--name-weight, inherit); }
   .brand-text.regular { font-weight: 400; }
   .uppercase { text-transform: uppercase; }
   .main-nav {
@@ -127,10 +142,13 @@ const links = (menu.items ?? [])
       min-height: 82px;
       padding: 8px clamp(24px, 3vw, 48px);
       gap: 12px;
+      flex-wrap: wrap;
     }
-    .brand { flex: 0 1 345px; }
+    .brand { flex: 0 0 auto; max-width: 100%; }
     .main-nav {
       min-width: 0;
+      max-width: 100%;
+      flex: 1 0 max-content;
       flex-wrap: wrap;
       justify-content: flex-end;
       gap: 8px clamp(8px, .7vw, 12px);
@@ -160,6 +178,8 @@ const links = (menu.items ?? [])
     .menu-sentence-case :global(a) { display: block; padding-block: 8px; }
   }
   @media (max-width: 760px) {
+    .club-name { font-size: clamp(12px, var(--name-size-mobile, 18px), 28px); }
+    .site-header .brand small { font-size: clamp(9px, var(--tagline-size-mobile, 11px), 20px); }
     .club-logo {
       --club-logo-dimension: clamp(24px, var(--club-logo-size-mobile, 40px), 56px);
     }
