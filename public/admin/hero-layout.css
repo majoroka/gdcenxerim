@@ -1,0 +1,11 @@
+.hero-layout { font: 15px system-ui, sans-serif; color: #263443; padding: 12px; border: 1px solid #d5dde5; border-radius: 8px; max-width: 680px; }
+.hero-layout-tabs, .hero-layout-segment { display: flex; flex-wrap: wrap; gap: 4px; }
+.hero-layout button { font: inherit; background: #f4f6f8; color: #233f55; border: 1px solid #aebac7; border-radius: 4px; padding: 8px 11px; cursor: pointer; }
+.hero-layout button[aria-pressed="true"] { background: #235c97; color: white; border-color: #235c97; }
+.hero-layout button:focus-visible, .hero-layout input:focus-visible { outline: 3px solid #efb849; outline-offset: 2px; }
+.hero-layout-tabs button { flex: 1; }
+.hero-layout h4 { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: #42586c; margin: 18px 0 8px; }
+.hero-layout-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 9px 0; }
+.hero-layout-number input { width: 110px; padding: 7px; }
+.hero-layout-hint { font-size: 12px; color: #4f6477; }
+.hero-layout-same { display: block; margin: 16px 0; }

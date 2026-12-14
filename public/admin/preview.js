@@ -167,7 +167,24 @@ function previewHeader(update, showMobileMenu = false) {
 }
 
 CMS.registerPreviewTemplate('destaques-home', ({ entry, getAsset }) => {
-  const data = entry.get('data');
+  let data = entry.get('data');
+  const layout = data.get('hero_layout');
+  if (layout && typeof layout.get === 'function') {
+    const original = data;
+    for (const name of ['fit', 'vertical', 'align', 'title_size', 'text_size']) {
+      for (const device of ['desktop', 'mobile']) {
+        const source = device === 'mobile' && layout.get('same_mobile') ? 'desktop' : device;
+        const key = name + '_' + source;
+        let value = layout.has(key) ? layout.get(key) : original.get(key);
+        if (value === 'auto') value = undefined;
+        if (device === 'mobile' && layout.get('same_mobile') && typeof value === 'number') {
+          if (name === 'title_size') value = Math.min(72, Math.max(20, value));
+          if (name === 'text_size') value = Math.min(30, Math.max(14, value));
+        }
+        data = data.set(name + '_' + device, value);
+      }
+    }
+  }
   const image = previewImage(data.get('image'), getAsset);
   const mobileImage = previewImage(data.get('image_mobile'), getAsset);
   return previewDevices({ src: '/admin/preview-destaque/', selector: '.home-hero',
