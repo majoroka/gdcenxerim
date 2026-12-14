@@ -3,13 +3,13 @@
   "logo": "/uploads/identidade/logotipo-gdce-branco.png",
   "logo_size": 70,
   "logo_size_mobile": 40,
-  "title": "Grupo Desportivo e Cultural do Enxerim",
+  "title": "GRUPO DESPORTIVO E CULTURAL DO ENXERIM",
   "title_size": 20,
-  "title_size_mobile": 12,
+  "title_size_mobile": 10,
   "weight": "Médio",
   "tagline": "Desporto · Cultura · Comunidade",
-  "tagline_size": 11,
-  "tagline_size_mobile": 10,
+  "tagline_size": 12,
+  "tagline_size_mobile": 9,
   "tagline_weight": "Normal",
-  "uppercase": true
+  "uppercase": false
 }
