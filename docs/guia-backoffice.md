@@ -8,6 +8,8 @@ title: Guia de edição do backoffice
 2. Confira o texto, as ligações e, quando disponível, a pré-visualização no editor.
 3. Clique em **Guardar**. O backoffice grava a alteração no GitHub e o Cloudflare Pages atualiza o site a partir daí. Se ainda estiver a ver a versão anterior, aguarde a conclusão da publicação e recarregue a página.
 
+O site utiliza a fonte **Inter** em todas as páginas. Os textos secundários usam um peso regular ou médio para facilitar a leitura. As definições de tamanho do menu e dos destaques continuam disponíveis nas respetivas fichas.
+
 ## Destaques da Home
 
 Cada ficha corresponde a um slide. Preencha o título, um texto curto, a imagem para computador, o texto do botão e a respetiva ligação. Use, por exemplo, `/eventos` para ligar à agenda.

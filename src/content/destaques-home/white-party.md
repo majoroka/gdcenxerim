@@ -14,7 +14,7 @@ align_mobile: left
 title_size_desktop: 54
 title_size_mobile: 38
 text_size_desktop: 23
-text_size_mobile: 14
+text_size_mobile: 16
 order: 1
 active: true
 ---
