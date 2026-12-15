@@ -10,14 +10,18 @@ title: Guia de edição do backoffice
 
 O site utiliza a fonte **Inter** em todas as páginas. Os textos secundários usam um peso regular ou médio para facilitar a leitura. As definições de tamanho do menu e dos destaques continuam disponíveis nas respetivas fichas.
 
-## Destaques da Home
+## HOME — secções e heros
 
-Cada ficha corresponde a um slide. Preencha o título, um texto curto, a imagem para computador, o texto do botão e a respetiva ligação. Use, por exemplo, `/eventos` para ligar à agenda.
+Abra **HOME → HOME — secções e heros**. Nesta ficha pode expandir cada secção, arrastá-la para mudar a ordem, adicionar uma nova ou desligar **Mostrar** para a ocultar sem perder os seus dados. Remover uma secção elimina a sua configuração; as notícias e as imagens utilizadas não são eliminadas. O cabeçalho e o rodapé continuam independentes, nas respetivas áreas.
+
+Use **Adicionar Secções** para escolher entre **Destaques / Heros**, **Últimas notícias**, **Lista de ligações**, **Faixa de chamada** e **Texto e imagem**. Na secção de texto e imagem pode escrever um título e texto, escolher uma imagem opcional, o respetivo texto alternativo e a sua posição no computador, e acrescentar um botão com ligação opcional. No telemóvel os elementos ficam empilhados. Recomenda-se uma imagem de **1200 × 900 px** em WebP ou JPG, idealmente até 300 KB; a imagem é apresentada inteira.
+
+Em **Últimas notícias**, edite o título e o subtítulo. As notícias continuam a ser criadas na coleção **Notícias** e a secção mostra até quatro das mais recentes. Pode mover ou ocultar a secção sem alterar as notícias.
+
+Em **Destaques / Heros**, expanda **Heros** para editar os slides existentes ou adicionar outro. Cada hero tem título, texto curto, imagem para computador, texto do botão e ligação. Use, por exemplo, `/eventos` para ligar à agenda. Arraste os heros para os ordenar; desligue **Mostrar hero** para ocultar apenas um, ou **Mostrar** para ocultar toda a secção.
 
 Compare o recorte e a leitura do texto nas vistas **Computador** e **Telemóvel** antes de guardar. Se escolher uma imagem para telemóvel, só muda a vista **Telemóvel**. Se a remover, essa vista volta a usar a imagem do computador. Não precisa de alterar os destaques já publicados.
 
-- **Ordem:** use números diferentes para os slides. O menor aparece primeiro.
-- **Ativo:** desligue para ocultar o slide e guardar o conteúdo para mais tarde. A lista indica o estado junto ao título.
 - **Imagem para computador (obrigatória):** para novas composições, recomendamos **1920 × 900 px**. As imagens existentes de 2400 × 1350 px continuam válidas. Prefira WebP, com cerca de 400 KB (referência máxima: 700 KB). Coloque o assunto principal mais à direita para deixar o texto legível à esquerda.
 - **Imagem para telemóvel (opcional):** recomendamos **1080 × 1800 px**, em **WebP ou JPG**. Procure ficar perto dos **300 KB** sem perder qualidade; é uma referência, não um limite obrigatório. Também pode usar 1080 × 1350 px, com mais recorte lateral em ecrãs estreitos. Deixe margem à volta do assunto principal. Esta versão é usada em ecrãs até 760 px de largura; se o campo estiver vazio, usa-se a imagem do computador.
 - **Apresentação:** escolha **Computador** ou **Telemóvel** para editar as respetivas definições de imagem e texto. Em **Imagem**, escolha **Preencher** (pode recortar) ou **Mostrar inteira** (pode deixar margens escuras). Em **Texto**, escolha posição vertical e alinhamento, e ajuste o tamanho do título e do texto em píxeis. Deixe os tamanhos vazios para usar a dimensão automática.
@@ -25,7 +29,7 @@ Compare o recorte e a leitura do texto nas vistas **Computador** e **Telemóvel*
 
 Escreva títulos e datas nos campos de texto do slide, em vez de os incorporar na fotografia, para continuarem legíveis nos dois enquadramentos.
 
-Para mudar um slide, abra a sua ficha em **Destaques da Home** e altere **Título**, **Texto** e **Texto do botão**. A pré-visualização dessa ficha acompanha as alterações antes de guardar. Os campos antigos em **Páginas do site → Página inicial** não alteram os slides; a pré-visualização dessa página mostra os destaques da última publicação. Depois de guardar, aguarde a publicação do site para ver o resultado público.
+Na pré-visualização da ficha HOME, escolha o hero pelos botões apresentados e alterne entre **Computador** e **Telemóvel**. Os textos, imagens, apresentação, ordem e visibilidade das secções e dos heros acompanham as alterações antes de guardar. O cabeçalho, o rodapé e os conteúdos da coleção Notícias mostram a última versão publicada. Depois de guardar, aguarde a publicação do site para ver o resultado público.
 
 ## Identidade do clube
 
@@ -65,7 +69,7 @@ Cada ficha com **Mostrar no rodapé** ativo aparece em **Apoios & Parceiros**. O
 
 ## Eventos e Agenda
 
-Preencha o nome, a data, a categoria e um resumo com o local, a hora e a informação necessária para participar. A lista pública ordena os eventos por data e mostra a categoria, o nome e o resumo. A descrição complementar fica na ficha. Esta secção não tem campo de imagem. Para divulgar um evento com cartaz na página inicial, crie também um slide em **Destaques da Home**.
+Preencha o nome, a data, a categoria e um resumo com o local, a hora e a informação necessária para participar. A lista pública ordena os eventos por data e mostra a categoria, o nome e o resumo. A descrição complementar fica na ficha. Esta secção não tem campo de imagem. Para divulgar um evento com cartaz na página inicial, crie também um hero em **HOME → HOME — secções e heros → Destaques / Heros**.
 
 ## Páginas do site
 
@@ -77,9 +81,7 @@ Na ficha **Sócios**, os campos opcionais **IBAN** e **MB Way** não são aprese
 
 Em **Caça**, o mapa é um bloco fixo imediatamente abaixo do texto da zona de caça. A pré-visualização do editor mostra a planta estática; a página pública abre em satélite, com um contorno indicativo e a opção **Planta do ICNF**.
 
-Na ficha **Página inicial**, edite o **Subtítulo de «Últimas notícias»** e alterne entre **Computador** e **Telemóvel** para ver como fica na página. Só o subtítulo muda enquanto escreve. O cabeçalho, o primeiro slide ativo e as notícias vêm da versão publicada; para pré-visualizar uma alteração a um slide antes de guardar, use **Destaques da Home**.
-
-Os campos antigos da ficha inicial estão marcados com **não aparece no site**. Os seus valores continuam guardados, mas alterá-los não muda a página pública.
+A página inicial é editada em **HOME**, separadamente das restantes páginas. Os antigos ficheiros de destaques e da página inicial são mantidos como salvaguarda; a ficha HOME é agora a origem das secções e dos heros.
 
 ## Biblioteca de imagens
 

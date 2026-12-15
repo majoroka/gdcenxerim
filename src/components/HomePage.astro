@@ -1,9 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { resolveHeroLayout } from '../lib/hero-layout';
+import { safeHomeLink, visibleHomeHeroes, visibleHomeSections, type HomeSection } from '../lib/home-sections';
+import homeConfig from '../data/home.json';
 const { preview = false } = Astro.props;
-const home = await getEntry('paginas', 'inicio');
+// A pré-visualização precisa de modelos mesmo quando uma secção foi removida ou ocultada.
+const previewSections: HomeSection[] = [
+  { type: 'destaques', slides: [{ title: 'Título do destaque', summary: '', image: '', button_label: '', link: '/' }] },
+  { type: 'noticias', title: 'Últimas notícias', subtitle: '' },
+  { type: 'atividades', title: '', links: [] },
+  { type: 'chamada', title: '', href: '/', button_label: 'Botão' },
+];
+const homeData = homeConfig as { sections?: unknown };
+const homeSections = preview ? previewSections : visibleHomeSections(homeData.sections);
 const newsEntries: CollectionEntry<'noticias'>[] = await getCollection('noticias');
 const news = newsEntries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 4);
 const newsDate = new Intl.DateTimeFormat('pt-PT', {
@@ -12,35 +22,35 @@ const newsDate = new Intl.DateTimeFormat('pt-PT', {
   year: 'numeric',
   timeZone: 'UTC',
 });
-const slideEntries: CollectionEntry<'destaquesHome'>[] = await getCollection('destaquesHome');
-const slides = slideEntries.filter(({ data }) => data.active).sort((a, b) => a.data.order - b.data.order);
 ---
 <BaseLayout title="Grupo Desportivo e Cultural do Enxerim" preview={preview}>
-  {slides.length > 0 && <section class="home-hero hero-slider" aria-label="Destaques do clube">
-    {slides.map((slide, index) => { const layout = resolveHeroLayout(slide.data); return <article class:list={['hero-slide', { 'is-active': index === 0 }]}
+  <div class="home-sections">
+  {homeSections.map((section) => { const slides = visibleHomeHeroes(section.slides); return <>
+  {section.type === 'destaques' && section.visible !== false && slides.length > 0 && <section data-home-type="destaques" class="home-hero hero-slider" aria-label="Destaques do clube">
+    {slides.map((slide, index) => { const layout = resolveHeroLayout(slide); return <article class:list={['hero-slide', { 'is-active': index === 0 }]}
     data-fit-desktop={layout.fit_desktop} data-fit-mobile={layout.fit_mobile}
     data-vertical-desktop={layout.vertical_desktop} data-vertical-mobile={layout.vertical_mobile}
     data-align-desktop={layout.align_desktop} data-align-mobile={layout.align_mobile}
     style={{
-      '--slide-image-desktop': `url(${JSON.stringify(slide.data.image)})`,
-      '--slide-image-mobile': slide.data.image_mobile ? `url(${JSON.stringify(slide.data.image_mobile)})` : undefined,
+      '--slide-image-desktop': slide.image ? `url(${JSON.stringify(slide.image)})` : undefined,
+      '--slide-image-mobile': slide.image_mobile ? `url(${JSON.stringify(slide.image_mobile)})` : undefined,
       '--title-size-desktop': layout.title_size_desktop ? `${layout.title_size_desktop}px` : undefined,
       '--title-size-mobile': layout.title_size_mobile ? `${layout.title_size_mobile}px` : undefined,
       '--text-size-desktop': layout.text_size_desktop ? `${layout.text_size_desktop}px` : undefined,
       '--text-size-mobile': layout.text_size_mobile ? `${layout.text_size_mobile}px` : undefined,
     }} aria-hidden={index !== 0}>
-      <div class="hero-copy"><p class="eyebrow">DESTAQUE</p><h1>{slide.data.title}</h1><p>{slide.data.summary}</p><div class="actions"><a class="button gold" href={slide.data.link}>{slide.data.button_label}</a></div></div>
+      <div class="hero-copy"><p class="eyebrow">DESTAQUE</p><h1>{slide.title}</h1><p class="slide-summary" hidden={!slide.summary}>{slide.summary}</p><div class="actions" hidden={!slide.button_label || !safeHomeLink(slide.link)}><a class="button gold" href={safeHomeLink(slide.link)}>{slide.button_label}</a></div></div>
       <p class="hero-count"><span>{String(index + 1).padStart(2, '0')}</span><b> / {String(slides.length).padStart(2, '0')}</b></p>
     </article>})}
-    {slides.length > 1 && <div class="hero-controls"><button class="hero-arrow" data-previous aria-label="Destaque anterior">←</button><div class="hero-dots" role="tablist" aria-label="Escolher destaque">{slides.map((_: any, index: number) => <button class={index === 0 ? 'is-active' : ''} data-slide-to={index} role="tab" aria-label={`Mostrar destaque ${index + 1}`} aria-selected={index === 0 ? 'true' : 'false'}></button>)}</div><button class="hero-arrow" data-next aria-label="Destaque seguinte">→</button></div>}
+    {(preview || slides.length > 1) && <div class="hero-controls" hidden={slides.length <= 1}><button class="hero-arrow" data-previous aria-label="Destaque anterior">←</button><div class="hero-dots" role="tablist" aria-label="Escolher destaque">{slides.map((_, index) => <button class={index === 0 ? 'is-active' : ''} data-slide-to={index} role="tab" aria-label={`Mostrar destaque ${index + 1}`} aria-selected={index === 0 ? 'true' : 'false'}></button>)}</div><button class="hero-arrow" data-next aria-label="Destaque seguinte">→</button></div>}
   </section>}
-  <section class="home-news" aria-labelledby="latest-news">
+  {section.type === 'noticias' && section.visible !== false && <section data-home-type="noticias" class="home-news" aria-label={section.title || 'Últimas notícias'}>
     <div class="home-news-inner">
       <header class="news-heading">
-        <h2 id="latest-news">Últimas notícias</h2>
-        {(preview || home?.data.section_title) && (
-          <p data-preview-home-subtitle={preview ? '' : undefined} hidden={!home?.data.section_title}>
-            {home?.data.section_title}
+        <h2>{section.title || 'Últimas notícias'}</h2>
+        {(preview || section.subtitle) && (
+          <p data-preview-home-subtitle={preview ? '' : undefined} hidden={!section.subtitle}>
+            {section.subtitle}
           </p>
         )}
       </header>
@@ -69,11 +79,21 @@ const slides = slideEntries.filter(({ data }) => data.active).sort((a, b) => a.d
         <a class="story-link" href="/noticias/">Ver todas as notícias <span aria-hidden="true">→</span></a>
       </div>
     </div>
-  </section>
-  <section class="section activity-band"><div><p class="eyebrow">ATIVIDADES REGULARES</p><h2>Escolha o seu ritmo.</h2></div><div class="activity-links"><a href="/atividades/ginastica"><span>01</span> Ginástica <b>↗</b></a><a href="/atividades/caca"><span>02</span> Caça <b>↗</b></a></div></section>
-  <section class="join-banner"><div><p class="eyebrow">FAÇA PARTE</p><h2>Um clube mais forte<br/>começa consigo.</h2></div><a class="button gold" href="/area-de-socios">Conhecer vantagens</a></section>
+  </section>}
+  {section.type === 'atividades' && section.visible !== false && <section data-home-type="atividades" class="section activity-band"><div><p class="eyebrow">{section.eyebrow}</p><h2>{section.title}</h2></div><div class="activity-links">{section.links?.map((link, index) => safeHomeLink(link.href) && <a href={safeHomeLink(link.href)}><span>{String(index + 1).padStart(2, '0')}</span> {link.label} <b>↗</b></a>)}</div></section>}
+  {section.type === 'chamada' && section.visible !== false && <section data-home-type="chamada" class="join-banner"><div><p class="eyebrow">{section.eyebrow}</p><h2>{section.title}</h2></div>{section.button_label && safeHomeLink(section.href) && <a class="button gold" href={safeHomeLink(section.href)}>{section.button_label}</a>}</section>}
+  {section.type === 'texto_imagem' && section.visible !== false && <section data-home-type="texto_imagem" class:list={['home-text-image', { 'image-left': section.image_position === 'left' }]}><div class="home-text-copy"><p class="eyebrow">{section.eyebrow}</p><h2>{section.title}</h2><p>{section.text}</p>{section.button_label && safeHomeLink(section.href) && <a class="button gold" href={safeHomeLink(section.href)}>{section.button_label}</a>}</div>{section.image && <img src={section.image} alt={section.image_alt || ''} loading="lazy" decoding="async"/>}</section>}
+  </>})}
+  </div>
 </BaseLayout>
 <style>
+  .home-sections :global([hidden]) { display: none !important; }
+  .home-text-image { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,5vw,70px); align-items:center; padding:clamp(44px,6vw,90px) clamp(20px,8vw,130px); background:#fff; }
+  .home-text-image:not(:has(img)) { grid-template-columns:minmax(0,1fr); }
+  .home-text-image img { width:100%; max-height:430px; object-fit:contain; border-radius:12px; }
+  .home-text-image.image-left img { grid-column:1; grid-row:1; }
+  .home-text-image.image-left .home-text-copy { grid-column:2; grid-row:1; }
+  @media(max-width:760px) { .home-text-image { grid-template-columns:1fr; } .home-text-image.image-left img, .home-text-image.image-left .home-text-copy { grid-column:auto; grid-row:auto; } }
   .home-news {
     background: #edf2f5;
     padding: clamp(44px, 6vw, 90px) clamp(20px, 4vw, 68px);
@@ -150,18 +170,20 @@ const slides = slideEntries.filter(({ data }) => data.active).sort((a, b) => a.d
   }
 </style>
 <script>
-  const slides = Array.from(document.querySelectorAll<HTMLElement>('.hero-slide'));
-  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-slide-to]'));
-  let current = 0;
-  let timer: ReturnType<typeof setInterval> | undefined;
-  function show(index: number) {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => { slide.classList.toggle('is-active', i === current); slide.setAttribute('aria-hidden', String(i !== current)); });
-    dots.forEach((dot, i) => { dot.classList.toggle('is-active', i === current); dot.setAttribute('aria-selected', String(i === current)); });
-  }
-  function restart() { if (timer) clearInterval(timer); timer = setInterval(() => show(current + 1), 6500); }
-  document.querySelector<HTMLButtonElement>('[data-previous]')?.addEventListener('click', () => { show(current - 1); restart(); });
-  document.querySelector<HTMLButtonElement>('[data-next]')?.addEventListener('click', () => { show(current + 1); restart(); });
-  dots.forEach(dot => dot.addEventListener('click', () => { show(Number(dot.dataset.slideTo)); restart(); }));
-  if (!document.body.inert && slides.length > 1) restart();
+  document.querySelectorAll<HTMLElement>('.hero-slider').forEach(slider => {
+    const slides = Array.from(slider.querySelectorAll<HTMLElement>('.hero-slide'));
+    const dots = Array.from(slider.querySelectorAll<HTMLButtonElement>('[data-slide-to]'));
+    let current = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    function show(index: number) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => { slide.classList.toggle('is-active', i === current); slide.setAttribute('aria-hidden', String(i !== current)); });
+      dots.forEach((dot, i) => { dot.classList.toggle('is-active', i === current); dot.setAttribute('aria-selected', String(i === current)); });
+    }
+    function restart() { if (timer) clearInterval(timer); timer = setInterval(() => show(current + 1), 6500); }
+    slider.querySelector<HTMLButtonElement>('[data-previous]')?.addEventListener('click', () => { show(current - 1); restart(); });
+    slider.querySelector<HTMLButtonElement>('[data-next]')?.addEventListener('click', () => { show(current + 1); restart(); });
+    dots.forEach(dot => dot.addEventListener('click', () => { show(Number(dot.dataset.slideTo)); restart(); }));
+    if (!document.body.inert && slides.length > 1) restart();
+  });
 </script>

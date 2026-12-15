@@ -176,8 +176,7 @@ function previewHeader(update, showMobileMenu = false) {
     desktopHeight: 82, mobileHeight: 70, showMobileMenu });
 }
 
-CMS.registerPreviewTemplate('destaques-home', ({ entry, getAsset }) => {
-  let data = entry.get('data');
+function resolvePreviewHero(data) {
   const layout = data.get('hero_layout');
   if (layout && typeof layout.get === 'function') {
     const original = data;
@@ -195,12 +194,8 @@ CMS.registerPreviewTemplate('destaques-home', ({ entry, getAsset }) => {
       }
     }
   }
-  const image = previewImage(data.get('image'), getAsset);
-  const mobileImage = previewImage(data.get('image_mobile'), getAsset);
-  return previewDevices({ src: '/admin/preview-destaque/', selector: '.home-hero',
-    desktopHeight: 680, mobileHeight: 620, update: hero => updateSlide(hero.querySelector('.hero-slide'), data, image, mobileImage),
-    note: data.get('active') === false ? 'Oculto — este destaque não aparece no site.' : undefined });
-});
+  return data;
+}
 
 CMS.registerPreviewTemplate('cabecalho', ({ entry, getAsset }) => {
   const data = entry.get('data');
@@ -270,17 +265,101 @@ const PagePreview = createClass({
   }
 });
 
-CMS.registerPreviewTemplate('inicio', ({ entry }) => h(PagePreview, {
-  src: '/admin/preview-inicio/',
-  note: 'O subtítulo de «Últimas notícias» muda à medida que escreve. O cabeçalho, os destaques e as notícias mostram o conteúdo da última publicação.',
-  update(body) {
-    const subtitle = body.querySelector('[data-preview-home-subtitle]');
-    if (!subtitle) return;
-    const text = entry.getIn(['data', 'section_title']) || '';
-    subtitle.textContent = text;
-    subtitle.hidden = !text;
+const HomePreview = createClass({
+  getInitialState() { return { selectedHero: 0 }; },
+  render() {
+    const { entry, getAsset } = this.props;
+    const sections = [...(entry.getIn(['data', 'sections']) ?? [])];
+    const heroes = sections.flatMap((section, sectionIndex) =>
+      section.get('type') === 'destaques' && section.get('visible') !== false
+        ? [...(section.get('slides') ?? [])].filter(slide => slide.get('active') !== false).map((slide, slideIndex) => ({ slide, sectionIndex, slideIndex }))
+        : []
+    );
+    const selected = Math.min(this.state.selectedHero, Math.max(0, heroes.length - 1));
+    const selectedHero = heroes[selected];
+    return h('div', null,
+      heroes.length > 1 && h('div', { style: { padding: '0 12px', fontFamily: 'sans-serif' } },
+        h('p', null, 'Hero a pré-visualizar:'),
+        h('div', { role: 'group', 'aria-label': 'Escolher hero para pré-visualização', style: { display: 'flex', flexWrap: 'wrap', gap: 8 } },
+          heroes.map(({ slide }, index) => h('button', { type: 'button', key: index, 'aria-pressed': index === selected,
+            onClick: () => this.setState({ selectedHero: index }),
+            style: { background: index === selected ? '#155ba5' : 'transparent', color: index === selected ? '#fff' : 'inherit', border: '1px solid #6c7b8c', borderRadius: 4, padding: '6px 12px', font: 'inherit' }
+          }, slide.get('title') || `Hero ${index + 1}`)))),
+      h(PagePreview, {
+        src: '/admin/preview-inicio/',
+        note: 'As secções e os heros mudam enquanto edita. O cabeçalho, o rodapé e as notícias mostram a última versão publicada.',
+        update(body) {
+          const container = body.querySelector('.home-sections');
+          if (!container) return;
+          if (!container._homeTemplates) {
+            container._homeTemplates = Object.fromEntries([...container.children].map(element => [element.dataset.homeType, element.cloneNode(true)]));
+            const style = body.ownerDocument.createElement('style');
+            style.textContent = '.preview-text-image{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,70px);align-items:center;padding:clamp(44px,6vw,90px) clamp(20px,8vw,130px);background:#fff}.preview-text-image:not(:has(img)){grid-template-columns:minmax(0,1fr)}.preview-text-image img{width:100%;max-height:430px;object-fit:contain;border-radius:12px}.preview-text-image.image-left img{grid-column:1;grid-row:1}.preview-text-image.image-left .home-text-copy{grid-column:2;grid-row:1}@media(max-width:760px){.preview-text-image{grid-template-columns:1fr}.preview-text-image.image-left img,.preview-text-image.image-left .home-text-copy{grid-column:auto;grid-row:auto}}';
+            body.appendChild(style);
+          }
+          const doc = body.ownerDocument;
+          const node = (tag, className, value) => { const el = doc.createElement(tag); if (className) el.className = className; if (value) el.textContent = value; return el; };
+          const setLink = (element, value) => {
+            const href = (value || '').trim();
+            const valid = /^(?:\/(?![/\\])\S*|https:\/\/[^/\s]\S*)$/.test(href);
+            if (valid) element.setAttribute('href', href); else element.removeAttribute('href');
+            return valid;
+          };
+          const result = [];
+          sections.forEach((section, sectionIndex) => {
+            if (section.get('visible') === false) return;
+            const type = section.get('type');
+            let el = container._homeTemplates[type]?.cloneNode(true);
+            if (type === 'destaques' && el) {
+              const slides = [...(section.get('slides') ?? [])].filter(slide => slide.get('active') !== false);
+              if (!slides.length) return;
+              const index = selectedHero?.sectionIndex === sectionIndex ? selectedHero.slideIndex : 0;
+              const data = resolvePreviewHero(slides[index]);
+              const hero = el.querySelector('.hero-slide');
+              updateSlide(hero, data, previewImage(data.get('image'), getAsset), previewImage(data.get('image_mobile'), getAsset));
+              hero.querySelector('.actions').hidden ||= !setLink(hero.querySelector('.button'), data.get('link'));
+              hero.querySelector('.hero-count span').textContent = String(index + 1).padStart(2, '0');
+              hero.querySelector('.hero-count b').textContent = ' / ' + String(slides.length).padStart(2, '0');
+              const controls = el.querySelector('.hero-controls');
+              controls.hidden = slides.length < 2;
+              const dots = controls.querySelector('.hero-dots');
+              dots.replaceChildren(...slides.map((_, i) => { const dot = node('button', i === index ? 'is-active' : ''); dot.tabIndex = -1; return dot; }));
+            } else if (type === 'texto_imagem') {
+              el = node('section', 'preview-text-image' + (section.get('image_position') === 'left' ? ' image-left' : ''));
+              el.dataset.homeType = type;
+              const copy = node('div', 'home-text-copy');
+              copy.append(node('p', 'eyebrow', section.get('eyebrow')), node('h2', '', section.get('title')), node('p', '', section.get('text')));
+              if (section.get('button_label')) { const a = node('a', 'button gold', section.get('button_label')); if (setLink(a, section.get('href'))) copy.append(a); }
+              el.append(copy);
+              const image = previewImage(section.get('image'), getAsset);
+              if (image) { const img = node('img'); img.src = image; img.alt = section.get('image_alt') || ''; el.append(img); }
+            } else if (type === 'noticias' && el) {
+              el.querySelector('h2').textContent = section.get('title') || 'Últimas notícias';
+              const subtitle = el.querySelector('[data-preview-home-subtitle]');
+              subtitle.textContent = section.get('subtitle') || ''; subtitle.hidden = !subtitle.textContent;
+            } else if ((type === 'atividades' || type === 'chamada') && el) {
+              el.querySelector('.eyebrow').textContent = section.get('eyebrow') || '';
+              el.querySelector('h2').textContent = section.get('title') || '';
+              if (type === 'atividades') {
+                const links = el.querySelector('.activity-links'); links.replaceChildren();
+                for (const [index, item] of [...(section.get('links') ?? [])].entries()) {
+                  const a = node('a');
+                  if (setLink(a, item.get('href'))) { a.append(node('span', '', String(index + 1).padStart(2, '0')), doc.createTextNode(' ' + (item.get('label') || '') + ' '), node('b', '', '↗')); links.append(a); }
+                }
+              } else {
+                const a = el.querySelector('a'); a.textContent = section.get('button_label') || ''; a.hidden = !a.textContent || !setLink(a, section.get('href'));
+              }
+            }
+            if (el) result.push(el);
+          });
+          container.replaceChildren(...result);
+        },
+      })
+    );
   },
-}));
+});
+
+CMS.registerPreviewTemplate('home-seccoes', ({ entry, getAsset }) => h(HomePreview, { entry, getAsset }));
 
 // Chamado pelo ficheiro gerado pelo Astro com os nomes das páginas editoriais.
 function registerEditorialPagePreview(id) {

@@ -10,43 +10,92 @@ public_folder: /uploads
 output:
   omit_empty_optional_fields: true
 collections:
-  - name: destaques-home
-    label: Destaques da Home
-    folder: src/content/destaques-home
-    media_folder: /public/uploads/destaques
-    public_folder: /uploads/destaques
-    summary: "{{order}} · {{title}} — {{active | ternary('Ativo','Oculto')}}"
-    sortable_fields:
-      - {field: order, label: Ordem, default_sort: asc}
-    create: true
-    slug: "{{slug}}"
-    fields:
-      - {label: Título, name: title, widget: string}
-      - {label: Texto, name: summary, widget: text}
-      - label: Imagem para computador
-        name: image
-        widget: image
-        hint: "1920 × 900 px; as imagens existentes de 2400 × 1350 px continuam válidas. Prefira WebP, cerca de 400 KB (referência máxima: 700 KB). Deixe espaço à esquerda para o texto. Sem imagem de telemóvel, esta é usada nas duas vistas."
-      - label: Imagem para telemóvel
-        name: image_mobile
-        widget: image
-        required: false
-        hint: "1080 × 1800 px (vertical), em WebP ou JPG. Procure ficar perto dos 300 KB sem perder qualidade; não é um limite obrigatório. 1080 × 1350 px também funciona, com mais recorte lateral. Deixe vazio para usar a imagem do computador."
-      - {label: Texto do botão, name: button_label, widget: string}
-      - {label: Ligação do botão, name: link, widget: string, hint: "Ex.: /eventos ou /atividades/ginastica"}
-      - {label: Valor anterior, name: fit_desktop, widget: hidden, required: false}
-      - {label: Valor anterior, name: fit_mobile, widget: hidden, required: false}
-      - {label: Valor anterior, name: vertical_desktop, widget: hidden, required: false}
-      - {label: Valor anterior, name: vertical_mobile, widget: hidden, required: false}
-      - {label: Valor anterior, name: align_desktop, widget: hidden, required: false}
-      - {label: Valor anterior, name: align_mobile, widget: hidden, required: false}
-      - {label: Valor anterior, name: title_size_desktop, widget: hidden, required: false}
-      - {label: Valor anterior, name: title_size_mobile, widget: hidden, required: false}
-      - {label: Valor anterior, name: text_size_desktop, widget: hidden, required: false}
-      - {label: Valor anterior, name: text_size_mobile, widget: hidden, required: false}
-      - {label: Apresentação, name: hero_layout, widget: hero-layout, required: false}
-      - {label: Ordem, name: order, widget: number, value_type: int, min: 1, hint: "Escolha um número diferente para cada destaque. O menor aparece primeiro."}
-      - {label: Ativo, name: active, widget: boolean, default: true, required: false, hint: "Desative para ocultar este destaque da página inicial."}
+  - name: home
+    label: HOME
+    files:
+      - name: home-seccoes
+        label: HOME — secções e heros
+        file: src/data/home.json
+        media_folder: /public/uploads/home
+        public_folder: /uploads/home
+        fields:
+          - label: Secções
+            name: sections
+            widget: list
+            required: false
+            collapsed: true
+            hint: "Arraste para mudar a ordem. Desative Mostrar para ocultar uma secção sem a apagar."
+            types:
+              - name: destaques
+                label: Destaques / Heros
+                summary: "Heros da página inicial"
+                fields:
+                  - {label: Mostrar, name: visible, widget: boolean, default: true}
+                  - label: Heros
+                    name: slides
+                    widget: list
+                    required: false
+                    collapsed: true
+                    summary: "{{title}}"
+                    hint: "Arraste para mudar a ordem. Cada hero pode ser ocultado sem ser apagado."
+                    fields:
+                      - {label: Mostrar hero, name: active, widget: boolean, default: true}
+                      - {label: Título, name: title, widget: string}
+                      - {label: Texto, name: summary, widget: text}
+                      - {label: Imagem para computador, name: image, widget: image, hint: "1920 × 900 px; WebP ou JPG, de preferência perto de 400 KB. Se não existir imagem para telemóvel, esta é usada nas duas vistas."}
+                      - {label: Imagem para telemóvel, name: image_mobile, widget: image, required: false, hint: "1080 × 1800 px, WebP ou JPG. Procure ficar perto de 300 KB sem perder qualidade."}
+                      - {label: Texto do botão, name: button_label, widget: string}
+                      - {label: Ligação do botão, name: link, widget: string, pattern: ['^(?:/(?![/\\])\S*|https://[^/\s]\S*)$', "Introduza um caminho do site ou uma ligação HTTPS, sem espaços."], hint: "Ex.: /eventos ou /atividades/ginastica"}
+                      - {label: Apresentação, name: hero_layout, widget: hero-layout, required: false, default: {same_mobile: true}}
+                      - {label: Origem, name: source, widget: hidden}
+                      - {label: Ordem anterior, name: order, widget: hidden}
+              - name: noticias
+                label: Últimas notícias
+                fields:
+                  - {label: Mostrar, name: visible, widget: boolean, default: true}
+                  - {label: Título, name: title, widget: string, default: Últimas notícias}
+                  - {label: Subtítulo, name: subtitle, widget: string, required: false}
+              - name: atividades
+                label: Lista de ligações
+                summary: "{{title}}"
+                fields:
+                  - {label: Mostrar, name: visible, widget: boolean, default: true}
+                  - {label: Texto pequeno, name: eyebrow, widget: string, required: false}
+                  - {label: Título, name: title, widget: string}
+                  - label: Ligações
+                    name: links
+                    widget: list
+                    required: false
+                    summary: "{{label}}"
+                    fields:
+                      - {label: Texto, name: label, widget: string}
+                      - {label: Ligação, name: href, widget: string, pattern: ['^(?:/(?![/\\])\S*|https://[^/\s]\S*)$', "Introduza um caminho do site ou uma ligação HTTPS, sem espaços."], hint: "Ex.: /atividades/ginastica ou https://..."}
+              - name: chamada
+                label: Faixa de chamada
+                summary: "{{title}}"
+                fields:
+                  - {label: Mostrar, name: visible, widget: boolean, default: true}
+                  - {label: Texto pequeno, name: eyebrow, widget: string, required: false}
+                  - {label: Título, name: title, widget: string}
+                  - {label: Texto do botão, name: button_label, widget: string, required: false}
+                  - {label: Ligação do botão, name: href, widget: string, required: false, pattern: ['^(?:/(?![/\\])\S*|https://[^/\s]\S*)$', "Introduza um caminho do site ou uma ligação HTTPS, sem espaços."]}
+              - name: texto_imagem
+                label: Texto e imagem
+                summary: "{{title}}"
+                fields:
+                  - {label: Mostrar, name: visible, widget: boolean, default: true}
+                  - {label: Texto pequeno, name: eyebrow, widget: string, required: false}
+                  - {label: Título, name: title, widget: string}
+                  - {label: Texto, name: text, widget: text, required: false}
+                  - {label: Imagem, name: image, widget: image, required: false, hint: "Recomendado 1200 × 900 px, em WebP ou JPG, idealmente até 300 KB. A imagem é apresentada inteira."}
+                  - {label: Descrição da imagem, name: image_alt, widget: string, required: false, hint: "Descreva a imagem; deixe vazio se for apenas decorativa."}
+                  - label: Posição da imagem no computador
+                    name: image_position
+                    widget: select
+                    default: right
+                    options: [{label: À direita, value: right}, {label: À esquerda, value: left}]
+                  - {label: Texto do botão, name: button_label, widget: string, required: false}
+                  - {label: Ligação do botão, name: href, widget: string, required: false, pattern: ['^(?:/(?![/\\])\S*|https://[^/\s]\S*)$', "Introduza um caminho do site ou uma ligação HTTPS, sem espaços."]}
   - name: identidade
     label: Identidade do clube
     files:
@@ -200,16 +249,6 @@ collections:
   - name: paginas
     label: Páginas do site
     files:
-      - name: inicio
-        label: Página inicial
-        file: src/content/paginas/inicio.md
-        fields:
-          - {label: Nome interno, name: title, widget: string, hint: "Identifica esta ficha no backoffice. Não aparece no site."}
-          - {label: Subtítulo de «Últimas notícias», name: section_title, widget: string, hint: "Aparece por baixo de Últimas notícias na página inicial."}
-          - {label: "Título de destaque — não aparece no site", name: hero_title, widget: string, hint: "Campo antigo. Para alterar o título de um slide, abra Destaques da Home."}
-          - {label: "Texto de destaque — não aparece no site", name: hero_intro, widget: text, hint: "Campo antigo. Para alterar o texto de um slide, abra Destaques da Home."}
-          - {label: "Texto da secção — não aparece no site", name: section_text, widget: text, hint: "Campo antigo, mantido para conservar o conteúdo."}
-          - {label: "Conteúdo adicional — não aparece no site", name: body, widget: markdown, required: false, hint: "Campo antigo, mantido para conservar o conteúdo."}
       - name: clube
         label: O Clube
         file: src/content/paginas/clube.md
