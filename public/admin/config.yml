@@ -185,23 +185,37 @@ collections:
               - {label: Destacar com contorno, name: highlight, widget: boolean, required: false, default: false}
   - name: rodape
     label: Rodapé
-    files:
-      - name: rodape-clube
-        label: Rodapé do site
-        file: src/content/configuracoes/site.md
-        fields:
-          - {label: Título de apresentação, name: title, widget: string}
-          - {label: Texto de apresentação, name: intro, widget: text}
-          - {label: Morada, name: address, widget: string, hint: "Também aparece na página Contactos."}
-          - {label: E-mail, name: email, widget: string, hint: "Também aparece na página Contactos."}
-          - {label: Telefone, name: phone, widget: string, hint: "Também aparece na página Contactos."}
-          - label: Facebook
-            name: facebook
-            widget: string
-            required: false
-            pattern: &url_https ['^https://[^/\s?#]+[^\s]*$', "Introduza um endereço completo que comece por https://."]
-            hint: "Deixe vazio para ocultar a ligação."
-          - {label: Instagram, name: instagram, widget: string, required: false, pattern: *url_https, hint: "Deixe vazio para ocultar a ligação."}
+    label_singular: Patrocinador
+    folder: src/content/patrocinadores
+    media_folder: /public/uploads/patrocinadores
+    public_folder: /uploads/patrocinadores
+    create: true
+    index_file:
+      name: site
+      label: Rodapé do site
+      fields:
+        - {label: Título de apresentação, name: title, widget: string}
+        - {label: Texto de apresentação, name: intro, widget: text}
+        - {label: Morada, name: address, widget: string, hint: "Também aparece na página Contactos."}
+        - {label: E-mail, name: email, widget: string, hint: "Também aparece na página Contactos."}
+        - {label: Telefone, name: phone, widget: string, hint: "Também aparece na página Contactos."}
+        - label: Facebook
+          name: facebook
+          widget: string
+          required: false
+          pattern: &url_https ['^https://[^/\s?#]+[^\s]*$', "Introduza um endereço completo que comece por https://."]
+          hint: "Deixe vazio para ocultar a ligação."
+        - {label: Instagram, name: instagram, widget: string, required: false, pattern: *url_https, hint: "Deixe vazio para ocultar a ligação."}
+    fields:
+      - {label: Nome, name: title, widget: string}
+      - label: Logótipo
+        name: logo
+        widget: image
+        required: false
+        hint: "Cerca de 512 px no lado maior. Use PNG ou WebP transparente, idealmente até 150 KB. Mantenha as proporções da marca."
+      - {label: Website, name: url, widget: string, required: false, pattern: *url_https}
+      - {label: Mostrar no rodapé, name: active, widget: boolean, default: true}
+      - {label: Ordem no rodapé, name: order, widget: number, value_type: int, min: 1, required: false, hint: "O menor número aparece primeiro. Sem número, aparece no fim."}
   - name: noticias
     label: Notícias
     folder: src/content/noticias
@@ -219,22 +233,6 @@ collections:
         hint: "1200 × 675 px (16:9), em WebP ou JPEG, idealmente até 250 KB. A imagem aparece inteira em Todas as notícias e na notícia completa. Na página inicial pode ser recortada: deixe margem à volta do assunto principal."
       - {label: Resumo, name: summary, widget: text}
       - {label: Corpo, name: body, widget: markdown}
-  - name: patrocinadores
-    label: Patrocinadores
-    folder: src/content/patrocinadores
-    media_folder: /public/uploads/patrocinadores
-    public_folder: /uploads/patrocinadores
-    create: true
-    fields:
-      - {label: Nome, name: title, widget: string}
-      - label: Logótipo
-        name: logo
-        widget: image
-        required: false
-        hint: "Cerca de 512 px no lado maior. Use PNG ou WebP transparente, idealmente até 150 KB. Mantenha as proporções da marca."
-      - {label: Website, name: url, widget: string, required: false, pattern: *url_https}
-      - {label: Mostrar no rodapé, name: active, widget: boolean, default: true}
-      - {label: Ordem no rodapé, name: order, widget: number, value_type: int, min: 1, required: false, hint: "O menor número aparece primeiro. Sem número, aparece no fim."}
   - name: eventos
     label: Eventos e Agenda
     folder: src/content/eventos

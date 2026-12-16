@@ -207,10 +207,14 @@ CMS.registerPreviewTemplate('menu-principal', ({ entry }) =>
   previewHeader((header, openMenu) => updateMenu(header, entry.get('data'), openMenu), true)
 );
 
-CMS.registerPreviewTemplate('rodape-clube', ({ entry }) => previewDevices({
+CMS.registerPreviewTemplate('rodape', ({ entry, widgetFor }) => entry.get('slug') !== 'site'
+  ? h('div', { style: { padding: '16px', fontFamily: 'sans-serif' } },
+      ...[['Nome', 'title'], ['Logótipo', 'logo'], ['Website', 'url'], ['Mostrar no rodapé', 'active'], ['Ordem no rodapé', 'order']]
+        .map(([label, field]) => h('section', { key: field }, h('h3', null, label), widgetFor(field))))
+  : previewDevices({
   src: '/admin/preview-rodape/', selector: '.site-footer',
   desktopHeight: 340, mobileHeight: 680,
-  note: 'O texto, os contactos e as redes sociais mudam enquanto edita. Os apoios mostram a lista publicada em Patrocinadores.',
+  note: 'O texto, os contactos e as redes sociais mudam enquanto edita. Os apoios mostram os patrocinadores publicados.',
   update(footer) {
     const data = entry.get('data');
     for (const element of footer.querySelectorAll('[data-footer-field]')) {
