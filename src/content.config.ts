@@ -6,7 +6,8 @@ const optionalWebsite = z.string().trim().url().startsWith('https://').or(z.lite
 export const collections = {
   noticias: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/noticias' }), schema: z.object({ title: z.string(), date: z.coerce.date(), summary: z.string(), image: z.string().optional() }) }),
   patrocinadores: defineCollection({ loader: glob({ pattern: ['**/*.md', '!site.md'], base: './src/content/patrocinadores' }), schema: z.object({
-    title: z.string(), logo: z.string().optional(), url: optionalWebsite,
+    title: z.string().optional(), logo: z.string().optional(), url: optionalWebsite,
+    show_name: z.boolean().default(true),
     active: z.boolean().default(true), order: z.number().int().positive().optional()
   }) })
   ,destaquesHome: defineCollection({

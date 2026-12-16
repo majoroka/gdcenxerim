@@ -1,12 +1,12 @@
 ---
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { comparePartners, partnerImageAlt, partnerIsVisible, partnerShowsName } from '../lib/partners';
 const { preview = false } = Astro.props;
 const site = await getEntry('configuracoes', 'site');
 const entries: CollectionEntry<'patrocinadores'>[] = await getCollection('patrocinadores');
 if (!site) throw new Error('Falta a ficha do rodapé.');
 const { data } = site;
-const partners = entries.filter(({ data }) => data.active)
-  .sort((a, b) => (a.data.order ?? Infinity) - (b.data.order ?? Infinity) || a.data.title.localeCompare(b.data.title, 'pt'));
+const partners = entries.filter(({ data }) => partnerIsVisible(data)).sort(comparePartners);
 const networks = [{ key: 'facebook', label: 'Facebook' }, { key: 'instagram', label: 'Instagram' }] as const;
 const hasSocial = networks.some(({ key }) => data[key]);
 ---
@@ -44,8 +44,8 @@ const hasSocial = networks.some(({ key }) => data[key]);
     {partners.map(({ data: partner }) => {
       const Tag = partner.url ? 'a' : 'div';
       return <Tag class="partner" href={partner.url || undefined}>
-        {partner.logo && <img src={partner.logo} alt="" width="120" height="96" loading="lazy" />}
-        <b>{partner.title}</b>
+        {partner.logo?.trim() && <img src={partner.logo} alt={partnerImageAlt(partner)} width="150" height="120" loading="lazy" />}
+        {partnerShowsName(partner) && <b>{partner.title}</b>}
       </Tag>;
     })}
   </div>}
@@ -61,7 +61,7 @@ const hasSocial = networks.some(({ key }) => data[key]);
   .socials a, .partner { display: inline-flex; gap: .5rem; align-items: center; }
   .socials a { min-height: 32px; }
   .site-footer [hidden] { display: none; }
-  .partner img { width: 120px; height: 96px; object-fit: contain; flex: none; }
+  .partner img { width: 150px; height: 120px; object-fit: contain; flex: none; }
   .footer-bottom { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
   .footer-bottom a { font-size: 14px; font-weight: 400; color: #b6c2d0; }
 </style>

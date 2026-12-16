@@ -211,7 +211,8 @@ collections:
           hint: "Deixe vazio para ocultar a ligação."
         - {label: Instagram, name: instagram, widget: string, required: false, pattern: *url_https, hint: "Deixe vazio para ocultar a ligação."}
     fields:
-      - {label: Nome, name: title, widget: string}
+      - {label: Nome, name: title, widget: string, required: false, hint: "Opcional. Preencha para identificar a ficha e o logótipo para leitores de ecrã, mesmo que não queira mostrar o nome no site."}
+      - {label: Mostrar nome no rodapé, name: show_name, widget: boolean, default: true, required: false, hint: "Desative para apresentar só o logótipo, mantendo o nome na ficha."}
       - label: Logótipo
         name: logo
         widget: image

@@ -209,7 +209,7 @@ CMS.registerPreviewTemplate('menu-principal', ({ entry }) =>
 
 CMS.registerPreviewTemplate('rodape', ({ entry, widgetFor }) => entry.get('slug') !== 'site'
   ? h('div', { style: { padding: '16px', fontFamily: 'sans-serif' } },
-      ...[['Nome', 'title'], ['Logótipo', 'logo'], ['Website', 'url'], ['Mostrar no rodapé', 'active'], ['Ordem no rodapé', 'order']]
+      ...[['Nome', 'title'], ['Mostrar nome no rodapé', 'show_name'], ['Logótipo', 'logo'], ['Website', 'url'], ['Mostrar no rodapé', 'active'], ['Ordem no rodapé', 'order']]
         .map(([label, field]) => h('section', { key: field }, h('h3', null, label), widgetFor(field))))
   : previewDevices({
   src: '/admin/preview-rodape/', selector: '.site-footer',
