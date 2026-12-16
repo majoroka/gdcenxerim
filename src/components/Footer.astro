@@ -44,7 +44,7 @@ const hasSocial = networks.some(({ key }) => data[key]);
     {partners.map(({ data: partner }) => {
       const Tag = partner.url ? 'a' : 'div';
       return <Tag class="partner" href={partner.url || undefined}>
-        {partner.logo && <img src={partner.logo} alt="" width="80" height="42" loading="lazy" />}
+        {partner.logo && <img src={partner.logo} alt="" width="120" height="96" loading="lazy" />}
         <b>{partner.title}</b>
       </Tag>;
     })}
@@ -61,7 +61,7 @@ const hasSocial = networks.some(({ key }) => data[key]);
   .socials a, .partner { display: inline-flex; gap: .5rem; align-items: center; }
   .socials a { min-height: 32px; }
   .site-footer [hidden] { display: none; }
-  .partner img { object-fit: contain; }
+  .partner img { width: 120px; height: 96px; object-fit: contain; flex: none; }
   .footer-bottom { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
   .footer-bottom a { font-size: 14px; font-weight: 400; color: #b6c2d0; }
 </style>
