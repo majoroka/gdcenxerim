@@ -49,7 +49,7 @@ Use o painel de pré-visualização da ficha **Menu principal** para comparar as
 
 ## Rodapé
 
-Em **Rodapé → Rodapé do site**, edite o título, a frase de apresentação e os contactos. A morada, o e-mail e o telefone alimentam também a página **Contactos**: basta alterá-los uma vez.
+Em **Rodapé → Texto, contactos e redes sociais**, edite o título, a frase de apresentação e os contactos. A morada, o e-mail e o telefone alimentam também a página **Contactos**: basta alterá-los uma vez.
 
 Em **Facebook** e **Instagram**, cole o endereço completo do perfil do clube, começado por `https://`. Deixe um campo vazio para ocultar essa rede. Se ambos estiverem vazios, a secção **Siga o clube** desaparece. A ligação **Backoffice** mantém-se junto ao copyright.
 
@@ -63,9 +63,9 @@ Preencha o título, a data, um resumo breve e o texto completo em **Corpo**. A p
 
 ## Patrocinadores
 
-Em **Rodapé**, as fichas individuais dos patrocinadores aparecem na mesma lista que **Rodapé do site**. Abra uma ficha para a editar ou escolha **Novo** para acrescentar um patrocinador. Cada ficha com **Mostrar no rodapé** ativo aparece em **Apoios & Parceiros**. O nome é obrigatório; o logótipo e o endereço do site são opcionais. Use **Ordem no rodapé** para ordenar as entidades: os números menores aparecem primeiro, as fichas sem número ficam no fim e os empates são ordenados por nome. Para retirar uma entidade do rodapé sem apagar a ficha, desative **Mostrar no rodapé**.
+Em **Rodapé → Patrocinadores**, abra uma ficha para a editar ou escolha **Novo** para acrescentar um patrocinador. Use **Voltar ao Rodapé** para regressar aos dois acessos do rodapé. Cada ficha com **Mostrar no rodapé** ativo aparece em **Apoios & Parceiros**. O nome é obrigatório; o logótipo e o endereço do site são opcionais. Use **Ordem no rodapé** para ordenar as entidades: os números menores aparecem primeiro, as fichas sem número ficam no fim e os empates são ordenados por nome. Para retirar uma entidade do rodapé sem apagar a ficha, desative **Mostrar no rodapé**.
 
-- **Logótipo:** cerca de 512 px no lado maior, em PNG ou WebP transparente, idealmente até 150 KB. Mantenha as proporções da marca.
+- **Logótipo:** cerca de 512 px no lado maior, em PNG ou WebP transparente, idealmente até 150 KB. Recorte as margens transparentes desnecessárias e mantenha as proporções da marca: margens excessivas podem fazer o logótipo parecer pequeno.
 
 ## Eventos e Agenda
 
@@ -75,7 +75,7 @@ Preencha o nome, a data, a categoria e um resumo com o local, a hora e a informa
 
 Abra a ficha da página que quer atualizar. O nome interno identifica a ficha no editor. Os campos de destaque e de secção alimentam os blocos correspondentes conforme a página. Elementos como os horários da ginástica e a composição dos órgãos sociais continuam definidos no código. As fichas não têm campos de imagem próprios.
 
-Em **O Clube**, **Ginástica**, **Caça**, **Sócios** e **Contactos**, alterne entre **Computador** e **Telemóvel** para ver no layout da página os textos atualizados antes de guardar. Os blocos fixos mostram a versão publicada e os formulários não enviam dados na pré-visualização. **Nome interno** e **Conteúdo adicional** não aparecem nessas páginas. Em **Contactos**, o **Texto da secção** também não aparece; a morada, o e-mail e o telefone são editados em **Rodapé → Rodapé do site**.
+Em **O Clube**, **Ginástica**, **Caça**, **Sócios** e **Contactos**, alterne entre **Computador** e **Telemóvel** para ver no layout da página os textos atualizados antes de guardar. Os blocos fixos mostram a versão publicada e os formulários não enviam dados na pré-visualização. **Nome interno** e **Conteúdo adicional** não aparecem nessas páginas. Em **Contactos**, o **Texto da secção** também não aparece; a morada, o e-mail e o telefone são editados em **Rodapé → Texto, contactos e redes sociais**.
 
 Na ficha **Sócios**, os campos opcionais **IBAN** e **MB Way** não são apresentados na página nem no rodapé. A página continua a encaminhar os pedidos sobre quotas para a secretaria.
 

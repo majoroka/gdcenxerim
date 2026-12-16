@@ -187,12 +187,16 @@ collections:
     label: Rodapé
     label_singular: Patrocinador
     folder: src/content/patrocinadores
+    path: patrocinadores/{{slug}}
+    nested:
+      depth: 2
+      subfolders: false
     media_folder: /public/uploads/patrocinadores
     public_folder: /uploads/patrocinadores
     create: true
     index_file:
       name: site
-      label: Rodapé do site
+      label: Texto, contactos e redes sociais
       fields:
         - {label: Título de apresentação, name: title, widget: string}
         - {label: Texto de apresentação, name: intro, widget: text}
@@ -212,7 +216,7 @@ collections:
         name: logo
         widget: image
         required: false
-        hint: "Cerca de 512 px no lado maior. Use PNG ou WebP transparente, idealmente até 150 KB. Mantenha as proporções da marca."
+        hint: "Cerca de 512 px no lado maior. Use PNG ou WebP transparente, idealmente até 150 KB. Recorte as margens transparentes e mantenha as proporções da marca."
       - {label: Website, name: url, widget: string, required: false, pattern: *url_https}
       - {label: Mostrar no rodapé, name: active, widget: boolean, default: true}
       - {label: Ordem no rodapé, name: order, widget: number, value_type: int, min: 1, required: false, hint: "O menor número aparece primeiro. Sem número, aparece no fim."}
