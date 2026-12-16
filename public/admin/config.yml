@@ -97,10 +97,10 @@ collections:
                   - {label: Texto do botão, name: button_label, widget: string, required: false}
                   - {label: Ligação do botão, name: href, widget: string, required: false, pattern: ['^(?:/(?![/\\])\S*|https://[^/\s]\S*)$', "Introduza um caminho do site ou uma ligação HTTPS, sem espaços."]}
   - name: identidade
-    label: Identidade do clube
+    label: Cabeçalho
     files:
       - name: cabecalho
-        label: Cabeçalho
+        label: Identidade do clube
         file: src/data/cabecalho.json
         media_folder: /public/uploads/identidade
         public_folder: /uploads/identidade
