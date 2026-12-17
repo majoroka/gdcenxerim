@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { heroFit, heroImage, heroOverlay } from '../src/lib/page-hero.ts';
+
+test('o gradiente protege o texto e torna-se transparente à direita', () => {
+  const component = readFileSync(new URL('../src/components/PageHero.astro', import.meta.url), 'utf8');
+  assert.match(component, /var\(--hero-overlay\)\) 30%, rgba\(7, 24, 47, 0\) 100%/);
+});
 
 test('o hero aceita imagens locais e HTTPS e rejeita endereços inseguros', () => {
   assert.equal(heroImage(' /uploads/exemplo.jpg '), '/uploads/exemplo.jpg');

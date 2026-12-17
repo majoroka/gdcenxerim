@@ -382,7 +382,6 @@ function updatePageHero(body, data, getAsset) {
   const amount = data.get('hero_overlay');
   const opacity = Number.isFinite(amount) ? Math.min(100, Math.max(0, amount)) / 100 : 0.75;
   hero.style.setProperty('--hero-overlay', String(opacity));
-  hero.style.setProperty('--hero-overlay-end', String(opacity * 0.6));
   hero.style.setProperty('--hero-fit-desktop', data.get('hero_fit_desktop') === 'contain' ? 'contain' : 'cover');
   hero.style.setProperty('--hero-fit-mobile', data.get('hero_fit_mobile') === 'contain' ? 'contain' : 'cover');
 }

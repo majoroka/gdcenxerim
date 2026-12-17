@@ -6,7 +6,7 @@ const desktop = heroImage(image) || heroImage(imageMobile);
 const mobile = heroImage(imageMobile) || desktop;
 const opacity = heroOverlay(overlay);
 ---
-<section class="page-hero" data-hero-image={desktop ? 'true' : 'false'} style={`--hero-overlay: ${opacity}; --hero-overlay-end: ${opacity * 0.6}; --hero-fit-desktop: ${heroFit(fitDesktop)}; --hero-fit-mobile: ${heroFit(fitMobile)}`}>
+<section class="page-hero" data-hero-image={desktop ? 'true' : 'false'} style={`--hero-overlay: ${opacity}; --hero-fit-desktop: ${heroFit(fitDesktop)}; --hero-fit-mobile: ${heroFit(fitMobile)}`}>
   <picture class="page-hero-picture" hidden={!desktop} aria-hidden="true">
     <source media="(max-width: 760px)" srcset={mobile || undefined} />
     <img src={desktop || undefined} alt="" decoding="async" />
@@ -23,5 +23,5 @@ const opacity = heroOverlay(overlay);
   .page-hero-picture[hidden] { display: none; }
   .page-hero-picture img { width: 100%; height: 100%; object-fit: var(--hero-fit-desktop, cover); object-position: center; display: block; }
   @media (max-width: 760px) { .page-hero-picture img { object-fit: var(--hero-fit-mobile, cover); } }
-  .page-hero[data-hero-image="true"]::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7, 24, 47, var(--hero-overlay)), rgba(7, 24, 47, var(--hero-overlay-end))); }
+  .page-hero[data-hero-image="true"]::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7, 24, 47, var(--hero-overlay)) 0%, rgba(7, 24, 47, var(--hero-overlay)) 30%, rgba(7, 24, 47, 0) 100%); }
 </style>

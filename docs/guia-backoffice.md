@@ -87,7 +87,7 @@ Para o fundo do hero, use os campos **Imagem do hero para computador** e, opcion
 
 Escolha o **Enquadramento** separadamente para computador e telemóvel. **Preencher** ocupa todo o espaço, mas pode recortar a imagem, mesmo com as dimensões recomendadas, porque a proporção do espaço varia com o ecrã. **Mostrar inteira** mostra toda a imagem, podendo deixar margens azuis. As imagens originais não são alteradas. Nas páginas existentes, a opção inicial é **Preencher**, preservando o aspeto atual; confirme ambas as vistas na pré-visualização.
 
-Em **Escurecimento do hero (%)**, 75 é o valor inicial; 0 não escurece a imagem e 100 aplica o escurecimento máximo. O efeito é gradual, mais intenso do lado do texto. Confirme a leitura nas pré-visualizações de computador e telemóvel, pois uma imagem clara pode precisar de maior escurecimento. A ficha **Todas as notícias** configura o hero da lista de notícias.
+Em **Escurecimento do hero (%)**, 75 é o valor inicial; 0 não escurece a imagem e 100 aplica o escurecimento máximo. O efeito é mais intenso junto ao texto e torna-se gradualmente transparente para a direita. Confirme a leitura nas pré-visualizações de computador e telemóvel, pois uma imagem clara pode precisar de maior escurecimento. A ficha **Todas as notícias** configura o hero da lista de notícias.
 
 Cada ficha em **Notícias** também tem imagens e escurecimento próprios para o hero. A imagem principal da notícia é independente e continua a aparecer no artigo e nas listagens como antes; não é aplicada automaticamente ao hero. Se não selecionar nenhuma imagem de hero, mantém-se o fundo azul.
 
