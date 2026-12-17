@@ -4,7 +4,7 @@ import { glob } from 'astro/loaders';
 const optionalWebsite = z.string().trim().url().startsWith('https://').or(z.literal('')).optional();
 
 export const collections = {
-  noticias: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/noticias' }), schema: z.object({ title: z.string(), date: z.coerce.date(), summary: z.string(), image: z.string().optional(), hero_image: z.string().nullish(), hero_image_mobile: z.string().nullish(), hero_overlay: z.number().min(0).max(100).nullish() }) }),
+  noticias: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/noticias' }), schema: z.object({ title: z.string(), date: z.coerce.date(), summary: z.string(), image: z.string().optional(), hero_image: z.string().nullish(), hero_image_mobile: z.string().nullish(), hero_fit_desktop: z.enum(['cover', 'contain']).nullish(), hero_fit_mobile: z.enum(['cover', 'contain']).nullish(), hero_overlay: z.number().min(0).max(100).nullish() }) }),
   patrocinadores: defineCollection({ loader: glob({ pattern: ['**/*.md', '!site.md'], base: './src/content/patrocinadores' }), schema: z.object({
     title: z.string().optional(), logo: z.string().optional(), url: optionalWebsite,
     show_name: z.boolean().default(true),
@@ -44,7 +44,7 @@ export const collections = {
     })
   })
   ,eventos: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/eventos' }), schema: z.object({ title: z.string(), date: z.coerce.date(), summary: z.string(), category: z.string().default('Agenda') }) })
-  ,paginas: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/paginas' }), schema: z.object({ title: z.string(), hero_title: z.string(), hero_intro: z.string(), hero_image: z.string().nullish(), hero_image_mobile: z.string().nullish(), hero_overlay: z.number().min(0).max(100).nullish(), section_title: z.string(), section_text: z.string(), iban: z.string().optional(), mbway: z.string().optional() }) })
+  ,paginas: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/paginas' }), schema: z.object({ title: z.string(), hero_title: z.string(), hero_intro: z.string(), hero_image: z.string().nullish(), hero_image_mobile: z.string().nullish(), hero_fit_desktop: z.enum(['cover', 'contain']).nullish(), hero_fit_mobile: z.enum(['cover', 'contain']).nullish(), hero_overlay: z.number().min(0).max(100).nullish(), section_title: z.string(), section_text: z.string(), iban: z.string().optional(), mbway: z.string().optional() }) })
   ,configuracoes: defineCollection({ loader: glob({ pattern: 'site.md', base: './src/content/patrocinadores' }), schema: z.object({
     title: z.string(), intro: z.string(), address: z.string(), email: z.string(), phone: z.string(),
     instagram: optionalWebsite, facebook: optionalWebsite

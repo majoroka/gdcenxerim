@@ -24,6 +24,17 @@ test('pré-visualização mantém fundo azul sem imagens de hero, incluindo not�
   assert.equal(picture.hidden, true);
   assert.equal(hero.dataset.heroImage, 'false');
   assert.equal(hero.style.props['--hero-overlay'], '0.75');
+  assert.equal(hero.style.props['--hero-fit-desktop'], 'cover');
+  assert.equal(hero.style.props['--hero-fit-mobile'], 'cover');
+});
+
+test('pré-visualização aplica o enquadramento independentemente em cada dispositivo', () => {
+  const { hero } = simular({ hero_image: '/desktop.jpg', hero_fit_desktop: 'contain', hero_fit_mobile: 'cover' });
+  assert.equal(hero.style.props['--hero-fit-desktop'], 'contain');
+  assert.equal(hero.style.props['--hero-fit-mobile'], 'cover');
+  const fallback = simular({ hero_fit_desktop: 'inválido', hero_fit_mobile: 'contain' });
+  assert.equal(fallback.hero.style.props['--hero-fit-desktop'], 'cover');
+  assert.equal(fallback.hero.style.props['--hero-fit-mobile'], 'contain');
 });
 
 test('pré-visualização usa imagem móvel quando existe e a do computador como alternativa', () => {

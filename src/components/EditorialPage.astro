@@ -6,13 +6,13 @@ interface Props {
   title: string;
   path: string;
   eyebrow: string;
-  data: { hero_title: string; hero_intro: string; hero_image?: string | null; hero_image_mobile?: string | null; hero_overlay?: number | null };
+  data: { hero_title: string; hero_intro: string; hero_image?: string | null; hero_image_mobile?: string | null; hero_overlay?: number | null; hero_fit_desktop?: string | null; hero_fit_mobile?: string | null };
   preview?: boolean;
 }
 
 const { title, path, eyebrow, data, preview = false } = Astro.props;
 ---
 <BaseLayout title={title} preview={preview} previewPath={path}>
-  <PageHero eyebrow={eyebrow} title={data.hero_title} intro={data.hero_intro} image={data.hero_image} imageMobile={data.hero_image_mobile} overlay={data.hero_overlay} preview={preview} />
+  <PageHero eyebrow={eyebrow} title={data.hero_title} intro={data.hero_intro} image={data.hero_image} imageMobile={data.hero_image_mobile} overlay={data.hero_overlay} fitDesktop={data.hero_fit_desktop} fitMobile={data.hero_fit_mobile} preview={preview} />
   <slot />
 </BaseLayout>

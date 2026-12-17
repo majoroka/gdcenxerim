@@ -237,7 +237,9 @@ collections:
         required: false
         hint: "1200 × 675 px (16:9), em WebP ou JPEG, idealmente até 250 KB. A imagem aparece inteira em Todas as notícias e na notícia completa. Na página inicial pode ser recortada: deixe margem à volta do assunto principal."
       - &imagem_hero {label: Imagem do hero para computador, name: hero_image, widget: image, required: false, hint: "Opcional. 1920 × 900 px em WebP ou JPG. Sem imagens, mantém o fundo azul."}
+      - &enquadramento_hero {label: Enquadramento no computador, name: hero_fit_desktop, widget: select, options: [{label: Preencher, value: cover}, {label: Mostrar inteira, value: contain}], default: cover, hint: "Preencher pode recortar a imagem; mostrar inteira pode deixar margens azuis."}
       - &imagem_hero_mobile {label: Imagem do hero para telemóvel, name: hero_image_mobile, widget: image, required: false, hint: "Opcional. 1080 × 1350 px em WebP ou JPG. Se ficar vazia, usa a imagem do computador."}
+      - &enquadramento_hero_mobile {label: Enquadramento no telemóvel, name: hero_fit_mobile, widget: select, options: [{label: Preencher, value: cover}, {label: Mostrar inteira, value: contain}], default: cover, hint: "Preencher pode recortar a imagem; mostrar inteira pode deixar margens azuis."}
       - &gradiente_hero {label: Escurecimento do hero (%), name: hero_overlay, widget: number, value_type: int, min: 0, max: 100, default: 75, required: false, hint: "0 é sem escurecimento; 100 é mais escuro. Confirme a leitura do texto nas duas vistas."}
       - {label: Resumo, name: summary, widget: text}
       - {label: Corpo, name: body, widget: markdown}
@@ -263,7 +265,9 @@ collections:
           - &titulo_destaque {label: Título de destaque, name: hero_title, widget: string}
           - &texto_destaque {label: Texto de destaque, name: hero_intro, widget: text}
           - *imagem_hero
+          - *enquadramento_hero
           - *imagem_hero_mobile
+          - *enquadramento_hero_mobile
           - *gradiente_hero
           - &titulo_seccao {label: Título da secção, name: section_title, widget: string}
           - &texto_seccao {label: Texto da secção, name: section_text, widget: text}
@@ -284,7 +288,9 @@ collections:
           - *titulo_destaque
           - *texto_destaque
           - *imagem_hero
+          - *enquadramento_hero
           - *imagem_hero_mobile
+          - *enquadramento_hero_mobile
           - *gradiente_hero
           - *titulo_seccao
           - *texto_seccao
@@ -303,7 +309,9 @@ collections:
           - {label: Título de destaque, name: hero_title, widget: string, default: "O calendário onde o Enxerim se encontra."}
           - {label: Texto de destaque, name: hero_intro, widget: text, default: "Festas, bailes, convívios e momentos que ficam na memória."}
           - *imagem_hero
+          - *enquadramento_hero
           - *imagem_hero_mobile
+          - *enquadramento_hero_mobile
           - *gradiente_hero
       - name: hero-noticias
         label: Todas as notícias
@@ -313,7 +321,9 @@ collections:
           - {label: Título de destaque, name: hero_title, widget: string, default: "Todas as notícias"}
           - {label: Texto de destaque, name: hero_intro, widget: text, default: "As novidades do clube, das mais recentes às mais antigas."}
           - *imagem_hero
+          - *enquadramento_hero
           - *imagem_hero_mobile
+          - *enquadramento_hero_mobile
           - *gradiente_hero
   - name: documentacao
     label: Documentação

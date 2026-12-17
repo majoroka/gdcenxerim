@@ -75,7 +75,7 @@ Use **Ordem no rodapé** para ordenar as entidades: os números menores aparecem
 
 Em **Páginas do site → Eventos → Agenda**, abra uma ficha ou crie um evento. Preencha o nome, a data, a categoria e um resumo com o local, a hora e a informação necessária para participar. A lista pública ordena os eventos por data e mostra a categoria, o nome e o resumo. A descrição complementar fica na ficha. Os eventos individuais não têm campo de imagem. Para divulgar um evento com cartaz na página inicial, crie também um hero em **HOME → HOME — secções e heros → Destaques / Heros**.
 
-Em **Páginas do site → Eventos → Apresentação da página**, edite o texto pequeno, o título, a descrição, as imagens e o escurecimento do hero. A imagem para computador é opcional; a recomendação é 1920 × 900 px em WebP ou JPG. Para telemóvel pode indicar outra imagem, recomendando-se 1080 × 1350 px em WebP ou JPG; se ficar vazia usa-se a do computador. Sem imagens mantém-se o fundo azul. As imagens preenchem o espaço e podem ser recortadas conforme o ecrã.
+Em **Páginas do site → Eventos → Apresentação da página**, edite o texto pequeno, o título, a descrição, as imagens, o enquadramento e o escurecimento do hero. A imagem para computador é opcional; a recomendação é 1920 × 900 px em WebP ou JPG. Para telemóvel pode indicar outra imagem, recomendando-se 1080 × 1350 px em WebP ou JPG; se ficar vazia usa-se a do computador. Sem imagens mantém-se o fundo azul.
 
 O escurecimento inicial é 75%; 0 não escurece a imagem e 100 aplica o máximo. O efeito é gradual e mais intenso do lado do texto. Confira a legibilidade nas vistas de computador e telemóvel antes de guardar. Para regressar à agenda ou à lista de páginas, use as ligações de regresso apresentadas no backoffice.
 
@@ -83,7 +83,9 @@ O escurecimento inicial é 75%; 0 não escurece a imagem e 100 aplica o máximo.
 
 Abra a ficha da página que quer atualizar. O nome interno identifica a ficha no editor. Os campos de destaque e de secção alimentam os blocos correspondentes conforme a página. Elementos como os horários da ginástica e a composição dos órgãos sociais continuam definidos no código.
 
-Para o fundo do hero, use os campos **Imagem do hero para computador** e, opcionalmente, **Imagem do hero para telemóvel**. Recomenda-se 1920 × 900 px no computador e 1080 × 1350 px no telemóvel, em WebP ou JPG. Se a imagem de telemóvel ficar vazia, usa-se a do computador; sem imagens, mantém-se o fundo azul. As imagens preenchem o espaço e podem ser recortadas conforme o ecrã, pelo que deve deixar margem em redor do assunto principal.
+Para o fundo do hero, use os campos **Imagem do hero para computador** e, opcionalmente, **Imagem do hero para telemóvel**. Recomenda-se 1920 × 900 px no computador e 1080 × 1350 px no telemóvel, em WebP ou JPG. Se a imagem de telemóvel ficar vazia, usa-se a do computador; sem imagens, mantém-se o fundo azul.
+
+Escolha o **Enquadramento** separadamente para computador e telemóvel. **Preencher** ocupa todo o espaço, mas pode recortar a imagem, mesmo com as dimensões recomendadas, porque a proporção do espaço varia com o ecrã. **Mostrar inteira** mostra toda a imagem, podendo deixar margens azuis. As imagens originais não são alteradas. Nas páginas existentes, a opção inicial é **Preencher**, preservando o aspeto atual; confirme ambas as vistas na pré-visualização.
 
 Em **Escurecimento do hero (%)**, 75 é o valor inicial; 0 não escurece a imagem e 100 aplica o escurecimento máximo. O efeito é gradual, mais intenso do lado do texto. Confirme a leitura nas pré-visualizações de computador e telemóvel, pois uma imagem clara pode precisar de maior escurecimento. A ficha **Todas as notícias** configura o hero da lista de notícias.
 
