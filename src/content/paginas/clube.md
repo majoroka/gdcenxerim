@@ -6,4 +6,4 @@ section_title: Mais do que um emblema.
 section_text: O Grupo Desportivo e Cultural do Enxerim nasceu da vontade de dar à comunidade um lugar para se encontrar, praticar desporto e celebrar as tradições locais.
 ---
 
-Exemplo..... kjdgfskjfgskdjfgkjsgkjdsfgskdjgf![]()
+Exemplo..... kjdgfskjfgskdjfgkjsgkjdsfgskdjgf![](/uploads/destaques/img-teste.jpg)
