@@ -239,7 +239,7 @@ collections:
       - {label: Resumo, name: summary, widget: text}
       - {label: Corpo, name: body, widget: markdown}
   - name: eventos
-    label: Eventos e Agenda
+    label: Eventos
     folder: src/content/eventos
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
@@ -286,6 +286,16 @@ collections:
         label: Contactos
         file: src/content/paginas/contactos.md
         fields: *campos_pagina
+      - name: hero-eventos
+        label: Eventos
+        file: src/data/page-hero-eventos.json
+        fields:
+          - {label: Texto pequeno, name: hero_eyebrow, widget: string, default: "EVENTOS & CULTURA"}
+          - {label: Título de destaque, name: hero_title, widget: string, default: "O calendário onde o Enxerim se encontra."}
+          - {label: Texto de destaque, name: hero_intro, widget: text, default: "Festas, bailes, convívios e momentos que ficam na memória."}
+          - {label: Imagem do hero para computador, name: hero_image, widget: image, required: false, hint: "Opcional. 1920 × 900 px em WebP ou JPG. Sem imagens, mantém o fundo azul."}
+          - {label: Imagem do hero para telemóvel, name: hero_image_mobile, widget: image, required: false, hint: "Opcional. 1080 × 1350 px em WebP ou JPG. Se ficar vazia, usa a imagem do computador."}
+          - {label: Escurecimento do hero (%), name: hero_overlay, widget: number, value_type: int, min: 0, max: 100, default: 75, required: false, hint: "0 é sem escurecimento; 100 é mais escuro. Confirme a leitura do texto nas duas vistas."}
   - name: documentacao
     label: Documentação
     format: frontmatter

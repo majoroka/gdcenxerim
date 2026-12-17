@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 
 const script = readFileSync(new URL('../public/admin/rodape-navegacao.js', import.meta.url), 'utf8');
 
-function simular({ painelDisponivel = true } = {}) {
+function simular({ painelDisponivel = true, hash = '#/collections/rodape' } = {}) {
   class Element {
     constructor() { this.attributes = new Map(); this.children = []; this.className = ''; }
     setAttribute(name, value) { this.attributes.set(name, value); }
@@ -19,7 +19,7 @@ function simular({ painelDisponivel = true } = {}) {
   const body = new Element();
   const painel = new Element();
   const arvore = new Element();
-  const location = { hash: '#/collections/rodape' };
+  const location = { hash };
   const eventos = {};
   const document = {
     body,
@@ -56,4 +56,17 @@ test('não oculta a navegação nativa se a estrutura esperada não estiver disp
   const { body } = simular({ painelDisponivel: false });
   assert.equal(body.hasAttribute('data-rodape-inicio'), false);
   assert.equal(body.hasAttribute('data-rodape-navegacao'), false);
+});
+
+test('mantém a barra simples noutras coleções mesmo antes de visitar o rodapé', () => {
+  const { body, painel, location, eventos, arvore } = simular({ hash: '#/collections/paginas' });
+  assert.ok(body.hasAttribute('data-rodape-navegacao'));
+  assert.equal(body.hasAttribute('data-rodape-inicio'), false);
+  assert.equal(painel.querySelector('.rodape-indice'), null);
+  let cancelado = false;
+  eventos.click({ target: arvore, preventDefault() { cancelado = true; }, stopPropagation() {} });
+  assert.equal(cancelado, true);
+  assert.equal(location.hash, '#/collections/rodape');
+  eventos.hashchange();
+  assert.ok(painel.querySelector('.rodape-indice'));
 });

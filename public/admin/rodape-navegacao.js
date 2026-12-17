@@ -9,11 +9,17 @@
     const naLista = location.hash === lista;
     if (!noInicio) document.body.removeAttribute('data-rodape-inicio');
     if (!naLista) document.body.removeAttribute('data-rodape-lista');
-    if (!noInicio && !naLista) return;
-
     const painel = document.querySelector('#collection-container .main-inner-main');
     const arvore = document.querySelector('[role="treeitem"][data-label="Rodapé"] > .row');
-    if (!painel || !arvore) return;
+    if (!painel || !arvore) {
+      document.body.removeAttribute('data-rodape-navegacao');
+      return;
+    }
+    // Ocultar a árvore nativa também antes de o Rodapé ser aberto.
+    if (!noInicio && !naLista) {
+      document.body.setAttribute('data-rodape-navegacao', '');
+      return;
+    }
 
     if (naLista && !painel.querySelector('.rodape-voltar')) {
       const bloco = document.createElement('div');

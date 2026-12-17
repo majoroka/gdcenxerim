@@ -1,11 +1,26 @@
 ---
-interface Props { eyebrow: string; title: string; intro: string; preview?: boolean }
-const { eyebrow, title, intro, preview = false } = Astro.props;
+import { heroImage, heroOverlay } from '../lib/page-hero';
+interface Props { eyebrow: string; title: string; intro: string; preview?: boolean; image?: string | null; imageMobile?: string | null; overlay?: number | null }
+const { eyebrow, title, intro, preview = false, image, imageMobile, overlay } = Astro.props;
+const desktop = heroImage(image) || heroImage(imageMobile);
+const mobile = heroImage(imageMobile) || desktop;
+const opacity = heroOverlay(overlay);
 ---
-<section class="page-hero">
+<section class="page-hero" data-hero-image={desktop ? 'true' : 'false'} style={`--hero-overlay: ${opacity}; --hero-overlay-end: ${opacity * 0.6}`}>
+  <picture class="page-hero-picture" hidden={!desktop} aria-hidden="true">
+    <source media="(max-width: 760px)" srcset={mobile || undefined} />
+    <img src={desktop || undefined} alt="" decoding="async" />
+  </picture>
   <div>
-    <p class="eyebrow">{eyebrow}</p>
+    <p class="eyebrow" data-preview-field={preview ? 'hero_eyebrow' : undefined}>{eyebrow}</p>
     <h1 data-preview-field={preview ? 'hero_title' : undefined}>{title}</h1>
     <p class="lead" data-preview-field={preview ? 'hero_intro' : undefined}>{intro}</p>
   </div>
 </section>
+<style>
+  .page-hero { position: relative; isolation: isolate; overflow: hidden; }
+  .page-hero-picture { position: absolute; inset: 0; z-index: -2; }
+  .page-hero-picture[hidden] { display: none; }
+  .page-hero-picture img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+  .page-hero[data-hero-image="true"]::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7, 24, 47, var(--hero-overlay)), rgba(7, 24, 47, var(--hero-overlay-end))); }
+</style>

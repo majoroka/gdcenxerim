@@ -1,0 +1,17 @@
+/* Em caso de falha do script, a coleção original permanece disponível. */
+body[data-eventos-navegacao] [role="treeitem"][data-label="Eventos"] { display: none; }
+body[data-eventos-inicio] #collection-container [role="toolbar"][aria-label="Lista de entradas"],
+body[data-eventos-inicio] #collection-container [role="group"][aria-label="Lista de entradas"],
+body[data-eventos-inicio] #collection-container button[aria-label="Criar nova entrada"],
+body[data-eventos-inicio] #collection-container button[aria-label="Eliminar entradas selecionadas"] { display: none; }
+.eventos-indice { display: none; }
+.eventos-paginas { display: none; padding: 8px 12px 20px; color: #155da8; font-weight: 600; }
+body[data-eventos-inicio] .eventos-paginas { display: inline-block; }
+body[data-eventos-inicio] .eventos-indice { display: block; border-top: 1px solid #c5c7c9; }
+.eventos-indice a { display: flex; align-items: center; min-height: 64px; padding: 0 32px; border-bottom: 1px solid #c5c7c9; color: inherit; font-size: 16px; text-decoration: none !important; }
+.eventos-indice a:hover { background: #e8ebee; }
+.eventos-indice a:focus-visible, .eventos-voltar a:focus-visible, .eventos-paginas:focus-visible { outline: 2px solid #1967d2; outline-offset: -2px; }
+.eventos-voltar { display: none; padding: 8px 0 16px; }
+body[data-eventos-agenda] .eventos-voltar { display: block; }
+.eventos-voltar a { display: inline-block; padding: 8px 12px; color: #155da8; font-weight: 600; }
+.eventos-voltar h3 { margin: 12px 0 0; font-size: 19px; }

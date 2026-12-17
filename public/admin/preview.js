@@ -373,8 +373,37 @@ function registerEditorialPagePreview(id) {
     update(body) {
       for (const element of body.querySelectorAll('[data-preview-field]')) {
         const text = entry.getIn(['data', element.dataset.previewField]);
+        if (element.dataset.previewField === 'hero_eyebrow' && typeof text !== 'string') continue;
         element.textContent = typeof text === 'string' ? text : '';
       }
     },
   }));
 }
+
+CMS.registerPreviewTemplate('hero-eventos', ({ entry, getAsset }) => h(PagePreview, {
+  src: '/admin/preview-eventos/',
+  note: 'Os textos, a imagem e o escurecimento mudam enquanto edita. Confirme a leitura em computador e telemóvel.',
+  update(body) {
+    const data = entry.get('data');
+    for (const element of body.querySelectorAll('[data-preview-field]')) {
+      const text = data.get(element.dataset.previewField);
+      if (typeof text === 'string') element.textContent = text;
+    }
+    const hero = body.querySelector('.page-hero');
+    const picture = hero?.querySelector('.page-hero-picture');
+    if (!picture) return;
+    const desktop = previewImage(data.get('hero_image'), getAsset);
+    const mobile = previewImage(data.get('hero_image_mobile'), getAsset);
+    const fallback = desktop || mobile;
+    const image = picture.querySelector('img');
+    const source = picture.querySelector('source');
+    if (fallback) image.setAttribute('src', fallback); else image.removeAttribute('src');
+    if (mobile || fallback) source.setAttribute('srcset', mobile || fallback); else source.removeAttribute('srcset');
+    picture.hidden = !fallback;
+    hero.dataset.heroImage = fallback ? 'true' : 'false';
+    const amount = data.get('hero_overlay');
+    const opacity = Number.isFinite(amount) ? Math.min(100, Math.max(0, amount)) / 100 : 0.75;
+    hero.style.setProperty('--hero-overlay', String(opacity));
+    hero.style.setProperty('--hero-overlay-end', String(opacity * 0.6));
+  },
+}));

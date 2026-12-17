@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'; import PageHero from '../components/PageHero.astro'; import { getCollection } from 'astro:content';
+import heroConfig from '../data/page-hero-eventos.json';
+const hero = heroConfig as { hero_eyebrow?: string; hero_title?: string; hero_intro?: string; hero_image?: string; hero_image_mobile?: string; hero_overlay?: number };
 const events = (await getCollection('eventos')).sort((a: any, b: any) => a.data.date.getTime() - b.data.date.getTime());
 ---
-<BaseLayout title="Eventos e Cultura"><PageHero eyebrow="EVENTOS & CULTURA" title="O calendário onde o Enxerim se encontra." intro="Festas, bailes, convívios e momentos que ficam na memória." />
+<BaseLayout title="Eventos e Cultura"><PageHero eyebrow={hero.hero_eyebrow ?? 'EVENTOS & CULTURA'} title={hero.hero_title ?? 'O calendário onde o Enxerim se encontra.'} intro={hero.hero_intro ?? 'Festas, bailes, convívios e momentos que ficam na memória.'} image={hero.hero_image} imageMobile={hero.hero_image_mobile} overlay={hero.hero_overlay} />
 <section class="section event-list">{events.map((event: any) => <article><time>{event.data.date.toLocaleDateString('pt-PT', { day: '2-digit', month: 'short' }).toUpperCase()}</time><div><p class="eyebrow">{event.data.category}</p><h2>{event.data.title}</h2><p>{event.data.summary}</p></div><a href="/contactos" aria-label={`Pedir informações sobre ${event.data.title}`}>↗</a></article>)}</section>
 <section class="section gallery-call"><p class="eyebrow">MULTIMÉDIA</p><h2>Momentos que merecem<br/>ser revistos.</h2><p>Brevemente: álbuns de festas, provas de ginástica e convívios do clube.</p></section></BaseLayout>

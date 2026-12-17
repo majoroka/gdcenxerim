@@ -73,11 +73,15 @@ Use **Ordem no rodapé** para ordenar as entidades: os números menores aparecem
 
 ## Eventos e Agenda
 
-Preencha o nome, a data, a categoria e um resumo com o local, a hora e a informação necessária para participar. A lista pública ordena os eventos por data e mostra a categoria, o nome e o resumo. A descrição complementar fica na ficha. Esta secção não tem campo de imagem. Para divulgar um evento com cartaz na página inicial, crie também um hero em **HOME → HOME — secções e heros → Destaques / Heros**.
+Em **Páginas do site → Eventos → Agenda**, abra uma ficha ou crie um evento. Preencha o nome, a data, a categoria e um resumo com o local, a hora e a informação necessária para participar. A lista pública ordena os eventos por data e mostra a categoria, o nome e o resumo. A descrição complementar fica na ficha. Os eventos individuais não têm campo de imagem. Para divulgar um evento com cartaz na página inicial, crie também um hero em **HOME → HOME — secções e heros → Destaques / Heros**.
+
+Em **Páginas do site → Eventos → Apresentação da página**, edite o texto pequeno, o título, a descrição, as imagens e o escurecimento do hero. A imagem para computador é opcional; a recomendação é 1920 × 900 px em WebP ou JPG. Para telemóvel pode indicar outra imagem, recomendando-se 1080 × 1350 px em WebP ou JPG; se ficar vazia usa-se a do computador. Sem imagens mantém-se o fundo azul. As imagens preenchem o espaço e podem ser recortadas conforme o ecrã.
+
+O escurecimento inicial é 75%; 0 não escurece a imagem e 100 aplica o máximo. O efeito é gradual e mais intenso do lado do texto. Confira a legibilidade nas vistas de computador e telemóvel antes de guardar. Para regressar à agenda ou à lista de páginas, use as ligações de regresso apresentadas no backoffice.
 
 ## Páginas do site
 
-Abra a ficha da página que quer atualizar. O nome interno identifica a ficha no editor. Os campos de destaque e de secção alimentam os blocos correspondentes conforme a página. Elementos como os horários da ginástica e a composição dos órgãos sociais continuam definidos no código. As fichas não têm campos de imagem próprios.
+Abra a ficha da página que quer atualizar. O nome interno identifica a ficha no editor. Os campos de destaque e de secção alimentam os blocos correspondentes conforme a página. Elementos como os horários da ginástica e a composição dos órgãos sociais continuam definidos no código. Apenas a apresentação de Eventos dispõe dos campos de imagem de hero descritos acima.
 
 Em **O Clube**, **Ginástica**, **Caça**, **Sócios** e **Contactos**, alterne entre **Computador** e **Telemóvel** para ver no layout da página os textos atualizados antes de guardar. Os blocos fixos mostram a versão publicada e os formulários não enviam dados na pré-visualização. **Nome interno** e **Conteúdo adicional** não aparecem nessas páginas. Em **Contactos**, o **Texto da secção** também não aparece; a morada, o e-mail e o telefone são editados em **Rodapé → Texto, contactos e redes sociais**.
 

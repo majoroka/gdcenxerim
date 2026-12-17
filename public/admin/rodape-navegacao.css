@@ -1,4 +1,4 @@
-/* Só se oculta a árvore nativa depois de o índice alternativo estar disponível. */
+/* A árvore nativa fica visível se a adaptação ou a estrutura do CMS falhar. */
 body[data-rodape-navegacao] [role="treeitem"][data-label="Rodapé"] > [role="group"] { display: none; }
 body[data-rodape-navegacao] [role="treeitem"][data-label="Rodapé"] > .row > .chevron { visibility: hidden; }
 
