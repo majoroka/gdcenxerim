@@ -2,6 +2,6 @@
 title: Bombeiros Silves
 show_name: false
 logo: /uploads/patrocinadores/bombeiros-silves.png
-active: false
+active: true
 order: 4
 ---
