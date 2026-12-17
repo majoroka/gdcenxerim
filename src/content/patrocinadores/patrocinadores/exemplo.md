@@ -1,6 +1,7 @@
 ---
-title: Parceiro local
+title: Bombeiros Silves
+show_name: false
+logo: /uploads/patrocinadores/bombeiros-silves.png
 active: false
-logo: ''
-url: ''
+order: 4
 ---
