@@ -2,7 +2,6 @@
 title: O Clube
 hero_title: Raízes...
 hero_intro: Somos um clube amador que junta gerações através do desporto, da cultura e da amizade.
-hero_image: /uploads/Polidesportivo-em-Planta-Técnica-3D.jpg
 hero_fit_desktop: contain
 hero_fit_mobile: cover
 hero_overlay: 25
