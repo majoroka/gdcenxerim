@@ -5,7 +5,7 @@
       "visible": true,
       "slides": [
         {
-          "source": "white-party.md",
+          "active": true,
           "title": "A nossa sede",
           "summary": "O nosso espaço para pensarmos a coletividade",
           "image": "/uploads/destaques/sede-desktop.jpg",
@@ -25,11 +25,11 @@
             "text_size_desktop": 23,
             "text_size_mobile": 16
           },
-          "order": 1,
-          "active": true
+          "source": "white-party.md",
+          "order": 1
         },
         {
-          "source": "inscricoes-ginastica.md",
+          "active": true,
           "title": "Inscrições de ginástica abertas",
           "summary": "Garanta a sua vaga para a nova época e venha experimentar uma aula.",
           "image": "/uploads/destaques/h1-desktop.jpg",
@@ -41,26 +41,57 @@
             "text_size_desktop": 19,
             "title_size_desktop": 40
           },
-          "order": 2,
-          "active": true
+          "source": "inscricoes-ginastica.md",
+          "order": 2
         },
         {
-          "source": "faca-se-socio.md",
+          "active": true,
           "title": "Faça parte do clube",
           "summary": "Ser sócio é apoiar o desporto, a cultura e a comunidade do Enxerim.",
           "image": "/images/hero-enxerim.png",
           "button_label": "Conhecer vantagens",
           "link": "/area-de-socios",
-          "order": 4,
-          "active": true
+          "hero_layout": {
+            "same_mobile": true
+          },
+          "source": "faca-se-socio.md",
+          "order": 4
         }
       ]
     },
-    { "type": "noticias", "visible": true, "title": "Últimas notícias", "subtitle": "Há sempre uma boa razão para passar por cá." },
-    { "type": "atividades", "visible": true, "eyebrow": "ATIVIDADES REGULARES", "title": "Escolha o seu ritmo.", "links": [
-      { "label": "Ginástica", "href": "/atividades/ginastica" },
-      { "label": "Caça", "href": "/atividades/caca" }
-    ] },
-    { "type": "chamada", "visible": true, "eyebrow": "FAÇA PARTE", "title": "Um clube mais forte começa consigo.", "button_label": "Conhecer vantagens", "href": "/area-de-socios" }
+    {
+      "type": "noticias",
+      "visible": true,
+      "title": "Últimas notícias",
+      "subtitle": "Há sempre uma boa razão para passar por cá."
+    },
+    {
+      "type": "atividades",
+      "visible": true,
+      "title": "Escolha o seu ritmo.",
+      "eyebrow": "ATIVIDADES REGULARES",
+      "links": [
+        {
+          "label": "Ginástica",
+          "href": "/atividades/ginastica"
+        },
+        {
+          "label": "Caça",
+          "href": "/atividades/caca"
+        },
+        {
+          "label": "Eventos",
+          "href": "/eventos"
+        }
+      ]
+    },
+    {
+      "type": "chamada",
+      "visible": true,
+      "title": "Um clube mais forte começa consigo.",
+      "eyebrow": "FAÇA PARTE",
+      "button_label": "Conhecer vantagens",
+      "href": "/area-de-socios"
+    }
   ]
 }
