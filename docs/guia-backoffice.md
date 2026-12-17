@@ -81,9 +81,15 @@ O escurecimento inicial é 75%; 0 não escurece a imagem e 100 aplica o máximo.
 
 ## Páginas do site
 
-Abra a ficha da página que quer atualizar. O nome interno identifica a ficha no editor. Os campos de destaque e de secção alimentam os blocos correspondentes conforme a página. Elementos como os horários da ginástica e a composição dos órgãos sociais continuam definidos no código. Apenas a apresentação de Eventos dispõe dos campos de imagem de hero descritos acima.
+Abra a ficha da página que quer atualizar. O nome interno identifica a ficha no editor. Os campos de destaque e de secção alimentam os blocos correspondentes conforme a página. Elementos como os horários da ginástica e a composição dos órgãos sociais continuam definidos no código.
 
-Em **O Clube**, **Ginástica**, **Caça**, **Sócios** e **Contactos**, alterne entre **Computador** e **Telemóvel** para ver no layout da página os textos atualizados antes de guardar. Os blocos fixos mostram a versão publicada e os formulários não enviam dados na pré-visualização. **Nome interno** e **Conteúdo adicional** não aparecem nessas páginas. Em **Contactos**, o **Texto da secção** também não aparece; a morada, o e-mail e o telefone são editados em **Rodapé → Texto, contactos e redes sociais**.
+Para o fundo do hero, use os campos **Imagem do hero para computador** e, opcionalmente, **Imagem do hero para telemóvel**. Recomenda-se 1920 × 900 px no computador e 1080 × 1350 px no telemóvel, em WebP ou JPG. Se a imagem de telemóvel ficar vazia, usa-se a do computador; sem imagens, mantém-se o fundo azul. As imagens preenchem o espaço e podem ser recortadas conforme o ecrã, pelo que deve deixar margem em redor do assunto principal.
+
+Em **Escurecimento do hero (%)**, 75 é o valor inicial; 0 não escurece a imagem e 100 aplica o escurecimento máximo. O efeito é gradual, mais intenso do lado do texto. Confirme a leitura nas pré-visualizações de computador e telemóvel, pois uma imagem clara pode precisar de maior escurecimento. A ficha **Todas as notícias** configura o hero da lista de notícias.
+
+Cada ficha em **Notícias** também tem imagens e escurecimento próprios para o hero. A imagem principal da notícia é independente e continua a aparecer no artigo e nas listagens como antes; não é aplicada automaticamente ao hero. Se não selecionar nenhuma imagem de hero, mantém-se o fundo azul.
+
+Em **O Clube**, **Ginástica**, **Caça**, **Sócios** e **Contactos**, alterne entre **Computador** e **Telemóvel** para ver no layout da página os textos e o hero atualizados antes de guardar. Os blocos fixos mostram a versão publicada e os formulários não enviam dados na pré-visualização. **Nome interno** e **Conteúdo adicional** não aparecem nessas páginas: imagens inseridas em **Conteúdo adicional** também não aparecem no site nem no hero, mas continuam guardadas na ficha. Para o fundo, escolha a imagem nos campos do hero. Em **Contactos**, o **Texto da secção** também não aparece; a morada, o e-mail e o telefone são editados em **Rodapé → Texto, contactos e redes sociais**.
 
 Na ficha **Sócios**, os campos opcionais **IBAN** e **MB Way** não são apresentados na página nem no rodapé. A página continua a encaminhar os pedidos sobre quotas para a secretaria.
 

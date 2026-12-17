@@ -366,11 +366,31 @@ const HomePreview = createClass({
 CMS.registerPreviewTemplate('home-seccoes', ({ entry, getAsset }) => h(HomePreview, { entry, getAsset }));
 
 // Chamado pelo ficheiro gerado pelo Astro com os nomes das páginas editoriais.
+function updatePageHero(body, data, getAsset) {
+  const hero = body.querySelector('.page-hero');
+  const picture = hero?.querySelector('.page-hero-picture');
+  if (!picture) return;
+  const desktop = previewImage(data.get('hero_image'), getAsset);
+  const mobile = previewImage(data.get('hero_image_mobile'), getAsset);
+  const fallback = desktop || mobile;
+  const image = picture.querySelector('img');
+  const source = picture.querySelector('source');
+  if (fallback) image.setAttribute('src', fallback); else image.removeAttribute('src');
+  if (mobile || fallback) source.setAttribute('srcset', mobile || fallback); else source.removeAttribute('srcset');
+  picture.hidden = !fallback;
+  hero.dataset.heroImage = fallback ? 'true' : 'false';
+  const amount = data.get('hero_overlay');
+  const opacity = Number.isFinite(amount) ? Math.min(100, Math.max(0, amount)) / 100 : 0.75;
+  hero.style.setProperty('--hero-overlay', String(opacity));
+  hero.style.setProperty('--hero-overlay-end', String(opacity * 0.6));
+}
+
 function registerEditorialPagePreview(id) {
-  CMS.registerPreviewTemplate(id, ({ entry }) => h(PagePreview, {
+  CMS.registerPreviewTemplate(id, ({ entry, getAsset }) => h(PagePreview, {
     src: `/admin/preview-paginas/${encodeURIComponent(id)}/`,
     note: 'Os campos visíveis mudam à medida que escreve. O cabeçalho e as secções fixas mostram a versão publicada; os formulários não enviam dados na pré-visualização.',
     update(body) {
+      updatePageHero(body, entry.get('data'), getAsset);
       for (const element of body.querySelectorAll('[data-preview-field]')) {
         const text = entry.getIn(['data', element.dataset.previewField]);
         if (element.dataset.previewField === 'hero_eyebrow' && typeof text !== 'string') continue;
@@ -380,8 +400,9 @@ function registerEditorialPagePreview(id) {
   }));
 }
 
-CMS.registerPreviewTemplate('hero-eventos', ({ entry, getAsset }) => h(PagePreview, {
-  src: '/admin/preview-eventos/',
+function registerPageHeroPreview(id, src) {
+  CMS.registerPreviewTemplate(id, ({ entry, getAsset }) => h(PagePreview, {
+  src,
   note: 'Os textos, a imagem e o escurecimento mudam enquanto edita. Confirme a leitura em computador e telemóvel.',
   update(body) {
     const data = entry.get('data');
@@ -389,21 +410,34 @@ CMS.registerPreviewTemplate('hero-eventos', ({ entry, getAsset }) => h(PagePrevi
       const text = data.get(element.dataset.previewField);
       if (typeof text === 'string') element.textContent = text;
     }
-    const hero = body.querySelector('.page-hero');
-    const picture = hero?.querySelector('.page-hero-picture');
-    if (!picture) return;
-    const desktop = previewImage(data.get('hero_image'), getAsset);
-    const mobile = previewImage(data.get('hero_image_mobile'), getAsset);
-    const fallback = desktop || mobile;
-    const image = picture.querySelector('img');
-    const source = picture.querySelector('source');
-    if (fallback) image.setAttribute('src', fallback); else image.removeAttribute('src');
-    if (mobile || fallback) source.setAttribute('srcset', mobile || fallback); else source.removeAttribute('srcset');
-    picture.hidden = !fallback;
-    hero.dataset.heroImage = fallback ? 'true' : 'false';
-    const amount = data.get('hero_overlay');
-    const opacity = Number.isFinite(amount) ? Math.min(100, Math.max(0, amount)) / 100 : 0.75;
-    hero.style.setProperty('--hero-overlay', String(opacity));
-    hero.style.setProperty('--hero-overlay-end', String(opacity * 0.6));
+    updatePageHero(body, data, getAsset);
   },
-}));
+  }));
+}
+registerPageHeroPreview('hero-eventos', '/admin/preview-eventos/');
+registerPageHeroPreview('hero-noticias', '/admin/preview-noticias/');
+
+CMS.registerPreviewTemplate('noticias', ({ entry, getAsset, widgetFor }) => {
+  const data = entry.get('data');
+  const image = previewImage(data.get('image'), getAsset);
+  const date = data.get('date');
+  return h('div', null,
+    h(PagePreview, {
+      src: '/admin/preview-noticia/',
+      note: 'A imagem do hero é independente da imagem da notícia. Sem imagem de hero, mantém-se o fundo azul.',
+      update(body) {
+        for (const [field, selector] of [['title', 'h1'], ['summary', '.lead']]) {
+          const element = body.querySelector(`.page-hero ${selector}`);
+          if (element) element.textContent = data.get(field) || '';
+        }
+        updatePageHero(body, data, getAsset);
+      },
+    }),
+    h('section', { style: { padding: '0 12px' } },
+      h('h3', null, 'Conteúdo da notícia'),
+      h('p', null, date ? String(date) : ''),
+      image ? h('img', { src: image, alt: '', style: { maxWidth: '100%', height: 'auto' } }) : null,
+      widgetFor('body')
+    )
+  );
+});

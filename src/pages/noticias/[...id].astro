@@ -16,7 +16,7 @@ const dateLabel = date.toLocaleDateString('pt-PT', { dateStyle: 'long', timeZone
 ---
 <BaseLayout title={title} description={summary}>
   <article>
-    <PageHero eyebrow="NOTÍCIAS" title={title} intro={summary} />
+    <PageHero eyebrow="NOTÍCIAS" title={title} intro={summary} image={entry.data.hero_image} imageMobile={entry.data.hero_image_mobile} overlay={entry.data.hero_overlay} />
     <div class="section news-article">
       <time datetime={date.toISOString().slice(0, 10)}>{dateLabel}</time>
       {image?.trim() && <img class="article-image" src={image.trim()} alt="" decoding="async" />}

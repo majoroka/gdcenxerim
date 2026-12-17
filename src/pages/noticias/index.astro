@@ -2,13 +2,15 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import heroConfig from '../../data/page-hero-noticias.json';
+const hero = heroConfig as { hero_eyebrow?: string; hero_title?: string; hero_intro?: string; hero_image?: string; hero_image_mobile?: string; hero_overlay?: number };
 
 const entries: CollectionEntry<'noticias'>[] = await getCollection('noticias');
 const news = entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const formatDate = new Intl.DateTimeFormat('pt-PT', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 <BaseLayout title="Todas as notícias">
-  <PageHero eyebrow="GDC ENXERIM" title="Todas as notícias" intro="As novidades do clube, das mais recentes às mais antigas." />
+  <PageHero eyebrow={hero.hero_eyebrow ?? 'GDC ENXERIM'} title={hero.hero_title ?? 'Todas as notícias'} intro={hero.hero_intro ?? 'As novidades do clube, das mais recentes às mais antigas.'} image={hero.hero_image} imageMobile={hero.hero_image_mobile} overlay={hero.hero_overlay} />
   <div class="section news-archive">
     {news.length > 0 ? (
       <ul class="news-list">

@@ -236,6 +236,9 @@ collections:
         widget: image
         required: false
         hint: "1200 × 675 px (16:9), em WebP ou JPEG, idealmente até 250 KB. A imagem aparece inteira em Todas as notícias e na notícia completa. Na página inicial pode ser recortada: deixe margem à volta do assunto principal."
+      - &imagem_hero {label: Imagem do hero para computador, name: hero_image, widget: image, required: false, hint: "Opcional. 1920 × 900 px em WebP ou JPG. Sem imagens, mantém o fundo azul."}
+      - &imagem_hero_mobile {label: Imagem do hero para telemóvel, name: hero_image_mobile, widget: image, required: false, hint: "Opcional. 1080 × 1350 px em WebP ou JPG. Se ficar vazia, usa a imagem do computador."}
+      - &gradiente_hero {label: Escurecimento do hero (%), name: hero_overlay, widget: number, value_type: int, min: 0, max: 100, default: 75, required: false, hint: "0 é sem escurecimento; 100 é mais escuro. Confirme a leitura do texto nas duas vistas."}
       - {label: Resumo, name: summary, widget: text}
       - {label: Corpo, name: body, widget: markdown}
   - name: eventos
@@ -259,9 +262,12 @@ collections:
           - &nome_pagina {label: Nome interno, name: title, widget: string}
           - &titulo_destaque {label: Título de destaque, name: hero_title, widget: string}
           - &texto_destaque {label: Texto de destaque, name: hero_intro, widget: text}
+          - *imagem_hero
+          - *imagem_hero_mobile
+          - *gradiente_hero
           - &titulo_seccao {label: Título da secção, name: section_title, widget: string}
           - &texto_seccao {label: Texto da secção, name: section_text, widget: text}
-          - &conteudo_adicional {label: Conteúdo adicional, name: body, widget: markdown, required: false}
+          - &conteudo_adicional {label: Conteúdo adicional, name: body, widget: markdown, required: false, hint: "O texto e as imagens deste campo estão guardados, mas não aparecem atualmente no site. Para o fundo do hero, use os campos de imagem do hero acima."}
       - name: ginastica
         label: Ginástica
         file: src/content/paginas/ginastica.md
@@ -277,6 +283,9 @@ collections:
           - *nome_pagina
           - *titulo_destaque
           - *texto_destaque
+          - *imagem_hero
+          - *imagem_hero_mobile
+          - *gradiente_hero
           - *titulo_seccao
           - *texto_seccao
           - *conteudo_adicional
@@ -293,9 +302,19 @@ collections:
           - {label: Texto pequeno, name: hero_eyebrow, widget: string, default: "EVENTOS & CULTURA"}
           - {label: Título de destaque, name: hero_title, widget: string, default: "O calendário onde o Enxerim se encontra."}
           - {label: Texto de destaque, name: hero_intro, widget: text, default: "Festas, bailes, convívios e momentos que ficam na memória."}
-          - {label: Imagem do hero para computador, name: hero_image, widget: image, required: false, hint: "Opcional. 1920 × 900 px em WebP ou JPG. Sem imagens, mantém o fundo azul."}
-          - {label: Imagem do hero para telemóvel, name: hero_image_mobile, widget: image, required: false, hint: "Opcional. 1080 × 1350 px em WebP ou JPG. Se ficar vazia, usa a imagem do computador."}
-          - {label: Escurecimento do hero (%), name: hero_overlay, widget: number, value_type: int, min: 0, max: 100, default: 75, required: false, hint: "0 é sem escurecimento; 100 é mais escuro. Confirme a leitura do texto nas duas vistas."}
+          - *imagem_hero
+          - *imagem_hero_mobile
+          - *gradiente_hero
+      - name: hero-noticias
+        label: Todas as notícias
+        file: src/data/page-hero-noticias.json
+        fields:
+          - {label: Texto pequeno, name: hero_eyebrow, widget: string, default: "GDC ENXERIM"}
+          - {label: Título de destaque, name: hero_title, widget: string, default: "Todas as notícias"}
+          - {label: Texto de destaque, name: hero_intro, widget: text, default: "As novidades do clube, das mais recentes às mais antigas."}
+          - *imagem_hero
+          - *imagem_hero_mobile
+          - *gradiente_hero
   - name: documentacao
     label: Documentação
     format: frontmatter
