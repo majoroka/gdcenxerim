@@ -149,6 +149,12 @@ collections:
           - {label: Tamanho do subtítulo no telemóvel (px), name: subtitle_size_mobile, widget: number, value_type: int, min: 9, max: 20, required: false, hint: "De 9 a 20 px. Se ficar vazio, usa 9 px. O tamanho efetivo respeita a altura do logótipo."}
           - {label: Peso do subtítulo no computador, name: subtitle_weight, widget: select, options: [Normal, Médio, Seminegrito, Negrito], default: Normal}
           - {label: Peso do subtítulo no telemóvel, name: subtitle_weight_mobile, widget: select, options: [Normal, Médio, Seminegrito, Negrito], default: Normal}
+          - label: Alinhamento do lema e subtítulo
+            name: text_alignment
+            widget: select
+            options: [{label: À esquerda, value: left}, {label: Centrado, value: center}]
+            default: left
+            hint: "Alinha as linhas de texto em relação ao nome, no computador e no telemóvel, sem mudar a posição do logótipo."
       - name: menu-principal
         label: Menu principal
         file: src/data/menu.json

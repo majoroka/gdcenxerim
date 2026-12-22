@@ -21,6 +21,7 @@ type HeaderIdentity = {
   subtitle_size_mobile?: number;
   subtitle_weight?: string;
   subtitle_weight_mobile?: string;
+  text_alignment?: 'left' | 'center';
   uppercase?: boolean;
 };
 type HeaderMenu = {
@@ -70,7 +71,7 @@ const links = (menu.items ?? [])
       />
     )}
     {(preview || !identity.logo) && <span class="brand-mark" hidden={!!identity.logo}>GDC</span>}
-    <span class:list={['brand-text', { regular: identity.weight === 'Normal', 'has-subtitle': subtitle }]} style={identityStyles}>
+    <span class:list={['brand-text', { regular: identity.weight === 'Normal', 'has-subtitle': subtitle, 'identity-centered': identity.text_alignment === 'center' }]} style={identityStyles}>
       <span class="club-name">{identity.title}</span>
       {(preview || identity.tagline) && <small hidden={!identity.tagline} class:list={['club-tagline', { uppercase: identity.uppercase }]}>{identity.tagline}</small>}
       {(preview || subtitle) && <small class="club-subtitle" hidden={!subtitle}>{subtitle}</small>}
@@ -140,6 +141,7 @@ const links = (menu.items ?? [])
   }
   .club-name { font-size: var(--name-font-size); font-weight: var(--name-weight, inherit); }
   .brand-text.regular { font-weight: 400; }
+  .brand-text.identity-centered { text-align: center; }
   .brand-text.has-subtitle {
     display: flex;
     flex-direction: column;

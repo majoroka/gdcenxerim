@@ -58,6 +58,7 @@ function updateIdentity(header, data, logo) {
   header.querySelector('.club-name').textContent = data.get('title') || '';
   const brandText = header.querySelector('.brand-text');
   brandText.classList.toggle('regular', data.get('weight') === 'Normal');
+  brandText.classList.toggle('identity-centered', data.get('text_alignment') === 'center');
   updateSize(brandText, '--name-size', data.get('title_size'));
   updateSize(brandText, '--name-size-mobile', data.get('title_size_mobile'));
   updateSize(brandText, '--tagline-size', data.get('tagline_size'));

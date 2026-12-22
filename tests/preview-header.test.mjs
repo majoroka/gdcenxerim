@@ -90,6 +90,15 @@ test('pré-visualização aplica tamanho e peso independentes ao subtítulo', ()
   assert.equal(props['--subtitle-weight-mobile'], 400);
 });
 
+test('pré-visualização permite centrar as linhas e mantém a esquerda por defeito', () => {
+  const { header, elements } = fixture();
+  for (const alignment of ['center', 'left', undefined]) {
+    updateIdentity(header, data({subtitle: 'Desde 1981', text_alignment: alignment}), '/logo.png');
+    assert.equal(elements['.brand-text'].classList.contains('identity-centered'), alignment === 'center');
+    assert.equal(elements['.brand-text'].classList.contains('has-subtitle'), true);
+  }
+});
+
 test('espaçamento do menu pode ser diferente nas duas vistas e aceita zero no telemóvel', () => {
   const { header, elements } = fixture();
   updateMenu(header, data({item_gap: 24, item_gap_mobile: 0}), true);
@@ -114,9 +123,11 @@ test('ajusta apenas a linha que excede a largura disponível', () => {
   const long = line(160);
   const short = line(60);
   elements['.brand-text'].classList.add('has-subtitle');
+  elements['.brand-text'].classList.add('identity-centered');
   elements['.brand-text'].children = [long, short];
   fit(header);
   assert.ok(long.scrollWidth <= long.clientWidth);
+  assert.equal(elements['.brand-text'].classList.contains('identity-centered'), true);
   assert.equal(short.style.props['--identity-fit'], undefined);
   long.clientWidth = 200;
   fit(header);
