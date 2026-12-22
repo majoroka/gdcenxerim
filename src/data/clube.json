@@ -1,12 +1,59 @@
 {
   "sections": [
-    {"type":"hero","visible":true,"hero_eyebrow":"A NOSSA CASA","hero_title":"Raízes...","hero_intro":"Somos um clube amador que junta gerações através do desporto, da cultura e da amizade.","hero_image":"/uploads/Polidesportivo3-em-Planta-Técnica-3D.jpg","hero_fit_desktop":"cover","hero_fit_mobile":"cover","hero_overlay":25},
-    {"type":"texto_colunas","visible":true,"eyebrow":"HISTÓRIA & MISSÃO","title":"Mais do que um emblema.","text":"O Grupo Desportivo e Cultural do Enxerim nasceu da vontade de dar à comunidade um lugar para se encontrar, praticar desporto e celebrar as tradições locais.\n\nEm ligação com o Enxerim e Silves, acreditamos num clube próximo, inclusivo e com portas abertas.","background":"cream"},
-    {"type":"cartoes","visible":true,"eyebrow":"ÓRGÃOS SOCIAIS","background":"soft","cards":[
-      {"eyebrow":"Direção","title":"Presidência","text":"Equipa a anunciar"},
-      {"eyebrow":"Assembleia Geral","title":"Mesa","text":"Equipa a anunciar"},
-      {"eyebrow":"Conselho Fiscal","title":"Fiscalização","text":"Equipa a anunciar"}
-    ]},
-    {"type":"texto_colunas","visible":true,"eyebrow":"INSTALAÇÕES","title":"Uma casa para a atividade.","text":"A sede do GDC Enxerim acolhe os nossos convívios, secretaria e iniciativas culturais. A sala de ginástica recebe treinos de todas as idades, num ambiente seguro e acompanhado.","button_label":"Como chegar →","href":"/contactos","background":"cream"}
+    {
+      "type": "hero",
+      "visible": true,
+      "hero_eyebrow": "A NOSSA CASA",
+      "hero_title": "Raízes...",
+      "hero_intro": "Somos um clube amador que junta gerações através do desporto, da cultura e da amizade.",
+      "hero_image": "/uploads/Polidesportivo3-em-Planta-Técnica-3D.jpg",
+      "hero_fit_desktop": "cover",
+      "hero_fit_mobile": "cover",
+      "hero_overlay": 25
+    },
+    {
+      "type": "texto_colunas",
+      "visible": true,
+      "eyebrow": "HISTÓRIA & MISSÃO",
+      "title": "Mais do que um emblema.",
+      "text": "O Grupo Desportivo e Cultural do Enxerim nasceu da vontade de dar à comunidade um lugar para se encontrar, praticar desporto e celebrar as tradições locais.\n\nEm ligação com o Enxerim e Silves, acreditamos num clube próximo, inclusivo e com portas abertas.",
+      "background": "cream"
+    },
+    {
+      "type": "cartoes",
+      "visible": true,
+      "eyebrow": "ÓRGÃOS SOCIAIS",
+      "background": "soft",
+      "cards": [
+        {
+          "visible": true,
+          "eyebrow": "Direção",
+          "title": "Presidência",
+          "text": "Luis Santos\n\nVasco Cabrita\n\nAntónio José"
+        },
+        {
+          "visible": true,
+          "eyebrow": "Assembleia Geral",
+          "title": "Mesa",
+          "text": "José Sequeira\n\nCélia Sequeira"
+        },
+        {
+          "visible": true,
+          "eyebrow": "Conselho Fiscal",
+          "title": "Fiscalização",
+          "text": "José Manuel\n\nAntónio José"
+        }
+      ]
+    },
+    {
+      "type": "texto_colunas",
+      "visible": true,
+      "eyebrow": "INSTALAÇÕES",
+      "title": "Uma casa para a atividade.",
+      "text": "A sede do GDC Enxerim acolhe os nossos convívios, secretaria e iniciativas culturais. A sala de ginástica recebe treinos de todas as idades, num ambiente seguro e acompanhado.",
+      "background": "cream",
+      "button_label": "Como chegar →",
+      "href": "/contactos"
+    }
   ]
 }
