@@ -86,7 +86,21 @@ O escurecimento inicial é 75%; 0 não escurece a imagem e 100 aplica o máximo.
 
 ## Páginas do site
 
-Abra a ficha da página que quer atualizar. O nome interno identifica a ficha no editor. Os campos de destaque e de secção alimentam os blocos correspondentes conforme a página. Elementos como os horários da ginástica e a composição dos órgãos sociais continuam definidos no código.
+Abra a ficha da página que quer atualizar. Em **O Clube**, todos os blocos são geridos em **Secções**, tal como na HOME. Nas restantes páginas, os campos de destaque e de secção alimentam os blocos correspondentes; elementos como os horários da ginástica continuam definidos no código.
+
+### O Clube — secções
+
+Em **Páginas do site → O Clube**, expanda as secções existentes: **Hero**, **História & Missão**, **Órgãos Sociais** e **Instalações**. Pode alterar os seus conteúdos, arrastar para mudar a ordem ou desligar **Mostrar** para ocultar cada secção sem a apagar. Use **Adicionar Secções** para acrescentar um hero, texto em duas colunas, cartões, texto e imagem, faixa de chamada ou lista de ligações.
+
+- **Hero:** edite o texto pequeno, título, introdução, imagens, enquadramento e escurecimento nos campos descritos abaixo.
+- **Texto em duas colunas:** altere o título e texto; separe os parágrafos com uma linha em branco e, se quiser, acrescente uma ligação.
+- **Cartões:** edite individualmente cada órgão social, incluindo o título e texto. Pode acrescentar, reordenar ou ocultar cartões.
+- **Texto e imagem:** escolha uma imagem opcional, o texto alternativo e a posição à esquerda ou à direita no computador. No telemóvel, os elementos ficam empilhados. Recomenda-se **1200 × 900 px** em WebP ou JPG; a imagem é apresentada inteira.
+- **Faixa de chamada e lista de ligações:** utilize-as para encaminhar o visitante para outras páginas. Use caminhos como `/contactos` ou endereços externos HTTPS.
+
+Pode escolher o fundo das secções de conteúdo. Alterne entre **Computador (1280 px)** e **Telemóvel (375 px)** para verificar o resultado antes de guardar. A ordem, visibilidade, textos, imagens e ligações das secções acompanham a edição. O cabeçalho e o rodapé continuam independentes. O antigo conteúdo adicional, que não era apresentado no site, permanece guardado no ficheiro original da página como salvaguarda; para apresentar novo conteúdo, adicione uma secção.
+
+### Heros das páginas
 
 Para o fundo do hero, use os campos **Imagem do hero para computador** e, opcionalmente, **Imagem do hero para telemóvel**. Recomenda-se 1920 × 900 px no computador e 1080 × 1350 px no telemóvel, em WebP ou JPG. Se a imagem de telemóvel ficar vazia, usa-se a do computador; sem imagens, mantém-se o fundo azul.
 
@@ -96,7 +110,7 @@ Em **Escurecimento do hero (%)**, 75 é o valor inicial; 0 não escurece a image
 
 Cada ficha em **Notícias** também tem imagens e escurecimento próprios para o hero. A imagem principal da notícia é independente e continua a aparecer no artigo e nas listagens como antes; não é aplicada automaticamente ao hero. Se não selecionar nenhuma imagem de hero, mantém-se o fundo azul.
 
-Em **O Clube**, **Ginástica**, **Caça**, **Sócios** e **Contactos**, alterne entre **Computador** e **Telemóvel** para ver no layout da página os textos e o hero atualizados antes de guardar. Os blocos fixos mostram a versão publicada e os formulários não enviam dados na pré-visualização. **Nome interno** e **Conteúdo adicional** não aparecem nessas páginas: imagens inseridas em **Conteúdo adicional** também não aparecem no site nem no hero, mas continuam guardadas na ficha. Para o fundo, escolha a imagem nos campos do hero. Em **Contactos**, o **Texto da secção** também não aparece; a morada, o e-mail e o telefone são editados em **Rodapé → Texto, contactos e redes sociais**.
+Em **Ginástica**, **Caça**, **Sócios** e **Contactos**, alterne entre **Computador** e **Telemóvel** para ver no layout da página os textos e o hero atualizados antes de guardar. Os blocos fixos mostram a versão publicada e os formulários não enviam dados na pré-visualização. **Nome interno** e **Conteúdo adicional** não aparecem nessas páginas: imagens inseridas em **Conteúdo adicional** também não aparecem no site nem no hero, mas continuam guardadas na ficha. Para o fundo, escolha a imagem nos campos do hero. Em **Contactos**, o **Texto da secção** também não aparece; a morada, o e-mail e o telefone são editados em **Rodapé → Texto, contactos e redes sociais**.
 
 Na ficha **Sócios**, os campos opcionais **IBAN** e **MB Way** não são apresentados na página nem no rodapé. A página continua a encaminhar os pedidos sobre quotas para a secretaria.
 

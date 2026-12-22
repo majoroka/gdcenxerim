@@ -408,8 +408,12 @@ function updatePageHero(body, data, getAsset) {
 function registerEditorialPagePreview(id) {
   CMS.registerPreviewTemplate(id, ({ entry, getAsset }) => h(PagePreview, {
     src: `/admin/preview-paginas/${encodeURIComponent(id)}/`,
-    note: 'Os campos visíveis mudam à medida que escreve. O cabeçalho e as secções fixas mostram a versão publicada; os formulários não enviam dados na pré-visualização.',
+    note: id === 'clube' ? 'As secções mudam de ordem e conteúdo enquanto edita. O cabeçalho e o rodapé mostram a última versão publicada.' : 'Os campos visíveis mudam à medida que escreve. O cabeçalho e as secções fixas mostram a versão publicada; os formulários não enviam dados na pré-visualização.',
     update(body) {
+      if (id === 'clube') {
+        updateClubSections(body, entry.getIn(['data', 'sections']), getAsset);
+        return;
+      }
       updatePageHero(body, entry.get('data'), getAsset);
       for (const element of body.querySelectorAll('[data-preview-field]')) {
         const text = entry.getIn(['data', element.dataset.previewField]);
@@ -418,6 +422,89 @@ function registerEditorialPagePreview(id) {
       }
     },
   }));
+}
+
+function updateClubSections(body, sections, getAsset) {
+  const container = body.querySelector('.club-sections');
+  if (!container) return;
+  if (!container._pageTemplates) {
+    container._pageTemplates = Object.fromEntries([...container.children].map(element => [element.dataset.pageType, element.cloneNode(true)]));
+  }
+  const doc = body.ownerDocument;
+  const validLink = href => typeof href === 'string' && /^(?:\/(?![/\\])\S*|https:\/\/[^/\s]\S*)$/.test(href);
+  const setFields = (root, selector, key, data) => {
+    for (const element of root.querySelectorAll(selector)) {
+      const value = data.get(element.dataset[key]) || '';
+      element.textContent = value;
+      element.hidden = !value;
+    }
+  };
+  const setText = (element, value) => {
+    if (!element) return;
+    element.replaceChildren(...String(value || '').split(/\n\s*\n/).map(text => text.trim()).filter(Boolean).map(text => {
+      const p = doc.createElement('p'); p.textContent = text; return p;
+    }));
+  };
+  const setLink = (element, label, href) => {
+    if (!element) return;
+    element.textContent = label || '';
+    element.hidden = !label || !validLink(href);
+    if (!element.hidden) element.setAttribute('href', href);
+    else element.removeAttribute('href');
+  };
+  const rendered = [];
+  for (const section of sections ?? []) {
+    const type = section.get('type');
+    const template = container._pageTemplates[type];
+    if (!template || section.get('visible') === false) continue;
+    const element = template.cloneNode(true);
+    if (type === 'hero') {
+      updatePageHero(element, section, getAsset);
+      setFields(element, '[data-preview-field]', 'previewField', section);
+    } else {
+      const block = element.querySelector('section');
+      const fallback = block.dataset.tone;
+      const tone = section.get('background');
+      block.dataset.tone = ['white', 'cream', 'soft', 'navy', 'gold'].includes(tone) ? tone : fallback;
+      setFields(block, '[data-section-field]', 'sectionField', section);
+      setText(block.querySelector('[data-section-text]'), section.get('text'));
+      setLink(block.querySelector('[data-section-link]'), section.get('button_label'), section.get('href'));
+      if (type === 'texto_imagem') {
+        const image = block.querySelector('[data-section-image]');
+        const url = previewImage(section.get('image'), getAsset);
+        if (url) image.setAttribute('src', url);
+        else image.removeAttribute('src');
+        image.hidden = !url;
+        image.alt = section.get('image_alt') || '';
+        block.dataset.hasImage = url ? 'true' : 'false';
+        block.dataset.imagePosition = section.get('image_position') === 'left' ? 'left' : 'right';
+      }
+      if (type === 'cartoes') {
+        const cards = block.querySelector('[data-section-cards]');
+        const cardTemplate = cards.firstElementChild.cloneNode(true);
+        cards.replaceChildren(...[...(section.get('cards') ?? [])].filter(card => card.get('visible') !== false).map(data => {
+          const card = cardTemplate.cloneNode(true);
+          setFields(card, '[data-card-field]', 'cardField', data);
+          setText(card.querySelector('[data-card-text]'), data.get('text'));
+          setLink(card.querySelector('[data-card-link]'), data.get('button_label'), data.get('href'));
+          return card;
+        }));
+      }
+      if (type === 'atividades') {
+        const links = block.querySelector('[data-section-links]');
+        const linkTemplate = links.firstElementChild.cloneNode(true);
+        links.replaceChildren(...[...(section.get('links') ?? [])].filter(item => validLink(item.get('href'))).map((item, index) => {
+          const link = linkTemplate.cloneNode(true);
+          link.href = item.get('href');
+          link.querySelector('span').textContent = String(index + 1).padStart(2, '0');
+          link.querySelector('strong').textContent = item.get('label') || '';
+          return link;
+        }));
+      }
+    }
+    rendered.push(element);
+  }
+  container.replaceChildren(...rendered);
 }
 
 function registerPageHeroPreview(id, src) {
