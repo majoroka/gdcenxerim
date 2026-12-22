@@ -32,6 +32,14 @@ O Sveltia usa o mesmo OAuth proxy do Worker (`/auth` e `/callback`) que o Decap 
 
 A migração não altera os caminhos dos conteúdos ou das imagens. Depois da publicação, valide primeiro o login, a abertura de uma coleção, a biblioteca de recursos e as pré-visualizações sem guardar alterações. Se for preciso voltar ao Decap, reverta o commit da migração e publique novamente.
 
+## Roadmap — simplificação das Notícias no backoffice
+
+**Por implementar.** Aplicar às Notícias o mesmo princípio de organização já utilizado em Eventos: reunir a configuração da página «Todas as notícias» e a gestão das fichas dos artigos num único percurso intuitivo, evitando acessos redundantes no menu lateral.
+
+- Definir o percurso final de navegação e um regresso claro à página de origem.
+- Preservar todas as fichas, imagens, datas, ligações públicas, secções e pré-visualizações em computador e telemóvel.
+- Validar a organização num piloto local antes de aplicar ao backoffice.
+
 ## Roadmap — biblioteca de imagens e galerias
 
 **Por implementar.** A migração para o Sveltia disponibiliza navegação por pastas e reutilização de imagens. A criação e a ordenação de álbuns no site continuam no roadmap.
