@@ -144,6 +144,7 @@ collections:
           - {label: Tamanho do lema no telemóvel (px), name: tagline_size_mobile, widget: number, value_type: int, min: 9, max: 20, required: false, hint: "De 9 a 20 px. Se ficar vazio, usa 11 px."}
           - {label: Peso do lema, name: tagline_weight, widget: select, options: [Normal, Médio, Seminegrito, Negrito], default: Normal}
           - {label: Lema em maiúsculas, name: uppercase, widget: boolean, required: false, default: true}
+          - {label: Subtítulo, name: subtitle, widget: string, required: false, hint: "Terceira linha, por exemplo, a data de fundação. Deixe vazia para manter apenas o nome e o lema. O texto ajusta-se ao espaço do logótipo."}
       - name: menu-principal
         label: Menu principal
         file: src/data/menu.json
@@ -174,9 +175,10 @@ collections:
             widget: list
             required: false
             summary: "{{fields.label}}"
-            hint: "Arraste os itens para mudar a ordem. A lista segue de cima para baixo."
+            hint: "Arraste os itens para mudar a ordem. Desligue Mostrar no menu para ocultar um item sem remover a página."
             fields:
               - {label: Texto, name: label, widget: string}
+              - {label: Mostrar no menu, name: visible, widget: boolean, required: false, default: true, hint: "Se desligado, oculta apenas o item do menu. A página continua acessível através de outras ligações."}
               - label: Ligação
                 name: href
                 widget: string

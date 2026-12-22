@@ -1,4 +1,4 @@
-/* global CMS, createClass, h */
+/* global CMS, createClass, h, fitClubIdentity */
 function previewImage(path, getAsset) {
   if (!path) return '';
 
@@ -51,8 +51,9 @@ function updateIdentity(header, data, logo) {
   const image = header.querySelector('.club-logo');
   image.hidden = !logo;
   if (logo && image.getAttribute('src') !== logo) image.src = logo;
-  updateSize(image, '--club-logo-size', data.get('logo_size'));
-  updateSize(image, '--club-logo-size-mobile', data.get('logo_size_mobile'));
+  const brand = header.querySelector('.brand');
+  updateSize(brand, '--club-logo-size', data.get('logo_size'));
+  updateSize(brand, '--club-logo-size-mobile', data.get('logo_size_mobile'));
   header.querySelector('.brand-mark').hidden = Boolean(logo);
   header.querySelector('.club-name').textContent = data.get('title') || '';
   const brandText = header.querySelector('.brand-text');
@@ -64,10 +65,15 @@ function updateIdentity(header, data, logo) {
   const weights = { Normal: 400, Médio: 500, Seminegrito: 600, Negrito: 700 };
   brandText.style.setProperty('--name-weight', weights[data.get('weight')] ?? 700);
   brandText.style.setProperty('--tagline-weight', weights[data.get('tagline_weight')] ?? 400);
-  const tagline = header.querySelector('small');
+  const tagline = header.querySelector('.club-tagline');
   tagline.textContent = data.get('tagline') || '';
   tagline.hidden = !tagline.textContent;
   tagline.classList.toggle('uppercase', Boolean(data.get('uppercase')));
+  const subtitle = header.querySelector('.club-subtitle');
+  subtitle.textContent = typeof data.get('subtitle') === 'string' ? data.get('subtitle').trim() : '';
+  subtitle.hidden = !subtitle.textContent;
+  brandText.classList.toggle('has-subtitle', !subtitle.hidden);
+  if (subtitle.hidden) for (const line of brandText.children) line.style.removeProperty('--identity-fit');
 }
 
 function updateMenu(header, data, openMenu) {
@@ -76,6 +82,7 @@ function updateMenu(header, data, openMenu) {
   const links = [];
 
   for (const item of data.get('items') ?? []) {
+    if (item.get('visible') === false) continue;
     const text = item.get('label')?.trim();
     const href = item.get('href')?.trim();
     if (!text || !href || !/^(?:\/(?![/\\])\S*|https:\/\/[^/\s]\S*)$/.test(href)) continue;
@@ -124,6 +131,10 @@ const PreviewFrame = createClass({
     if (!this.container || !this.frame) return;
     const scale = Math.min(1, this.container.clientWidth / this.props.width);
     const element = this.previewElement();
+    // Os mesmos ajustes de largura aplicam-se também às pré-visualizações de páginas.
+    if (element && typeof fitClubIdentity === 'function') {
+      fitClubIdentity(element.matches('.site-header') ? element : element.querySelector('.site-header'));
+    }
     const openNav = this.props.openMenu && element?.querySelector('.main-nav.open');
     const menuBottom = openNav ? openNav.offsetTop + openNav.offsetHeight : 0;
     const height = Math.max(element?.offsetHeight || this.props.height, menuBottom);
@@ -141,6 +152,7 @@ const PreviewFrame = createClass({
       if (this.props.openMenu && nav) this.observer?.observe(nav);
     }
     this.updatePreview();
+    this.frame?.contentDocument?.fonts?.ready.then(() => this.fit());
   },
   updatePreview() {
     const element = this.previewElement();

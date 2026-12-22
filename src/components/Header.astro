@@ -16,13 +16,14 @@ type HeaderIdentity = {
   logo_size?: number;
   logo_size_mobile?: number;
   tagline?: string;
+  subtitle?: string | null;
   uppercase?: boolean;
 };
 type HeaderMenu = {
   font_size: number;
   font_weight?: string;
   letter_case: string;
-  items?: { label: string; href: string; highlight?: boolean }[];
+  items?: { label: string; href: string; highlight?: boolean; visible?: boolean }[];
 };
 const identity: HeaderIdentity = headerData;
 const menu: HeaderMenu = menuData;
@@ -41,12 +42,13 @@ const identityStyles = {
 };
 const { preview = false, previewPath = '/' } = Astro.props;
 const pathname = (preview ? previewPath : Astro.url.pathname).replace(/\/+$/, '');
+const subtitle = identity.subtitle?.trim() || '';
 const links = (menu.items ?? [])
   .map(item => ({ ...item, label: item.label.trim(), href: item.href.trim() }))
-  .filter(({ label, href }) => label && /^(?:\/(?![/\\])\S*|https:\/\/[^/\s]\S*)$/.test(href));
+  .filter(({ label, href, visible }) => visible !== false && label && /^(?:\/(?![/\\])\S*|https:\/\/[^/\s]\S*)$/.test(href));
 ---
 <header class="site-header" data-theme={identity.theme === 'light' ? 'light' : 'dark'}>
-  <a class="brand" href="/" aria-label={`${identity.title} — início`}>
+  <a class="brand" href="/" aria-label={`${identity.title} — início`} style={logoSizes}>
     {(preview || identity.logo) && (
       <img
         class="club-logo"
@@ -55,13 +57,13 @@ const links = (menu.items ?? [])
         alt=""
         width="40"
         height="40"
-        style={logoSizes}
       />
     )}
     {(preview || !identity.logo) && <span class="brand-mark" hidden={!!identity.logo}>GDC</span>}
-    <span class:list={['brand-text', { regular: identity.weight === 'Normal' }]} style={identityStyles}>
+    <span class:list={['brand-text', { regular: identity.weight === 'Normal', 'has-subtitle': subtitle }]} style={identityStyles}>
       <span class="club-name">{identity.title}</span>
-      {(preview || identity.tagline) && <small hidden={!identity.tagline} class:list={{ uppercase: identity.uppercase }}>{identity.tagline}</small>}
+      {(preview || identity.tagline) && <small hidden={!identity.tagline} class:list={['club-tagline', { uppercase: identity.uppercase }]}>{identity.tagline}</small>}
+      {(preview || subtitle) && <small class="club-subtitle" hidden={!subtitle}>{subtitle}</small>}
     </span>
   </a>
   {(preview || links.length > 0) && (
@@ -108,12 +110,46 @@ const links = (menu.items ?? [])
     border-color: currentColor;
   }
   [data-theme="light"] .main-nav :global(a) { color: inherit; opacity: 1; }
-  .brand { min-width: 0; }
-  .site-header .brand small { font-size: clamp(9px, var(--tagline-size, 11px), 24px); font-weight: var(--tagline-weight, 400); letter-spacing: .03em; line-height: 1.3; }
+  .brand {
+    min-width: 0;
+    --club-logo-dimension: clamp(24px, var(--club-logo-size, 40px), 120px);
+    --identity-height: var(--club-logo-dimension);
+  }
+  .brand:has(.brand-mark:not([hidden])) { --identity-height: 40px; }
+  .site-header .brand .club-tagline { font-size: var(--tagline-font-size); font-weight: var(--tagline-weight, 400); letter-spacing: .03em; line-height: 1.3; }
   .brand [hidden] { display: none; }
-  .brand-text { min-width: 0; overflow-wrap: anywhere; }
-  .club-name { font-size: clamp(12px, var(--name-size, 21px), 36px); font-weight: var(--name-weight, inherit); }
+  .brand-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    --name-font-size: clamp(12px, var(--name-size, 21px), 36px);
+    --tagline-font-size: clamp(9px, var(--tagline-size, 11px), 24px);
+    --subtitle-font-size: 11px;
+  }
+  .club-name { font-size: var(--name-font-size); font-weight: var(--name-weight, inherit); }
   .brand-text.regular { font-weight: 400; }
+  .brand-text.has-subtitle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: var(--identity-height);
+    flex: 0 1 auto;
+  }
+  .site-header .brand .has-subtitle > :not([hidden]) {
+    display: block;
+    flex: none;
+    margin: 0;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .site-header .brand .has-subtitle .club-name { font-size: calc(min(var(--name-font-size), var(--identity-height) * .40) * var(--identity-fit, 1)); }
+  .site-header .brand .has-subtitle .club-tagline { font-size: calc(min(var(--tagline-font-size), var(--identity-height) * .25) * var(--identity-fit, 1)); }
+  .site-header .brand .has-subtitle .club-subtitle {
+    font-size: calc(min(var(--subtitle-font-size), var(--identity-height) * .23) * var(--identity-fit, 1));
+    font-weight: 400;
+    letter-spacing: .03em;
+  }
   .uppercase { text-transform: uppercase; }
   .main-nav {
     font-size: clamp(14px, var(--menu-font-size, 17px), 22px);
@@ -138,7 +174,6 @@ const links = (menu.items ?? [])
   }
   .menu-sentence-case :global(a)::first-letter { text-transform: uppercase; }
   .club-logo {
-    --club-logo-dimension: clamp(24px, var(--club-logo-size, 40px), 120px);
     flex: none;
     width: var(--club-logo-dimension);
     height: var(--club-logo-dimension);
@@ -186,13 +221,17 @@ const links = (menu.items ?? [])
     .menu-sentence-case :global(a) { display: block; padding-block: 8px; }
   }
   @media (max-width: 760px) {
-    .club-name { font-size: clamp(10px, var(--name-size-mobile, clamp(10px, calc(5vw - 6px), 18px)), 28px); }
-    .site-header .brand small { font-size: clamp(9px, var(--tagline-size-mobile, 11px), 20px); }
-    .club-logo {
+    .brand-text {
+      --name-font-size: clamp(10px, var(--name-size-mobile, clamp(10px, calc(5vw - 6px), 18px)), 28px);
+      --tagline-font-size: clamp(9px, var(--tagline-size-mobile, 11px), 20px);
+      --subtitle-font-size: 9px;
+    }
+    .brand {
       --club-logo-dimension: clamp(24px, var(--club-logo-size-mobile, 40px), 56px);
     }
   }
 </style>
+<script is:inline src="/scripts/club-identity.js" defer></script>
 <script>
   const button = document.querySelector<HTMLButtonElement>('.nav-toggle');
   const nav = document.querySelector<HTMLElement>('.site-header nav');
