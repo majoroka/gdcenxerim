@@ -5,46 +5,55 @@
   "items": [
     {
       "label": "Início",
+      "visible": true,
       "href": "/",
       "highlight": false
     },
     {
       "label": "Clube",
+      "visible": true,
       "href": "/o-clube",
       "highlight": false
     },
     {
       "label": "Ginástica",
+      "visible": true,
       "href": "/atividades/ginastica",
       "highlight": false
     },
     {
       "label": "Caça",
+      "visible": true,
       "href": "/atividades/caca",
       "highlight": false
     },
     {
       "label": "Eventos",
+      "visible": true,
       "href": "/eventos",
       "highlight": false
     },
     {
       "label": "Notícias",
+      "visible": false,
       "href": "/noticias/",
       "highlight": false
     },
     {
       "label": "Sócios",
+      "visible": true,
       "href": "/area-de-socios",
       "highlight": false
     },
     {
       "label": "Contactos",
+      "visible": true,
       "href": "/contactos",
       "highlight": false
     },
     {
       "label": "Área reservada",
+      "visible": false,
       "href": "/area-reservada",
       "highlight": true
     }
