@@ -1,0 +1,16 @@
+{
+  "sections": [
+    {"type":"hero","visible":true,"hero_eyebrow":"ATIVIDADES","hero_title":"Ginástica para crescer, aprender e ganhar confiança.","hero_intro":"Do primeiro salto ao treino de adultos: descubra o grupo que é certo para si."},
+    {"type":"cartoes","visible":true,"editor_name":"Escalões","background":"cream","card_style":"numbered","cards":[
+      {"eyebrow":"01","title":"Infantil","text":"Movimento, coordenação e alegria para os mais pequenos."},
+      {"eyebrow":"02","title":"Juvenil","text":"Técnica, disciplina e espírito de equipa."},
+      {"eyebrow":"03","title":"Adultos","text":"Bem-estar e treino adaptado ao seu ritmo."}
+    ]},
+    {"type":"horarios","visible":true,"eyebrow":"HORÁRIOS","title":"Treinar faz bem.","text":"Horários indicativos, sujeitos a confirmação no início da época.","background":"blue","rows":[
+      {"label":"Infantil","value":"Ter e Qui · 17:30"},
+      {"label":"Juvenil","value":"Ter e Qui · 18:30"},
+      {"label":"Adultos","value":"Seg e Qua · 19:30"}
+    ]},
+    {"type":"pre_inscricao","visible":true,"eyebrow":"PRÉ-INSCRIÇÃO","title":"Vamos conversar?","text":"Deixe-nos o seu contacto e a equipa da ginástica responde-lhe.","submit_label":"Enviar pedido","background":"white"}
+  ]
+}

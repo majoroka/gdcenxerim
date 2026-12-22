@@ -1,0 +1,6 @@
+{
+  "sections": [
+    {"type":"hero","visible":true,"hero_eyebrow":"CONTACTOS","hero_title":"Fale connosco.","hero_intro":"Tem uma pergunta, ideia ou quer saber mais sobre o clube? Estamos por perto."},
+    {"type":"formulario_contacto","visible":true,"eyebrow":"Sede do clube","background":"white","button_label":"Abrir no mapa →","href":"https://maps.google.com/?q=Enxerim+Silves","submit_label":"Enviar mensagem"}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "sections": [
+    {"type":"hero","visible":true,"hero_eyebrow":"EVENTOS & CULTURA","hero_title":"O calendário onde o Enxerim se encontra.","hero_intro":"Festas, bailes, convívios e momentos que ficam na memória."},
+    {"type":"lista_eventos","visible":true,"background":"cream"},
+    {"type":"texto_simples","visible":true,"eyebrow":"MULTIMÉDIA","title":"Momentos que merecem\nser revistos.","text":"Brevemente: álbuns de festas, provas de ginástica e convívios do clube.","background":"teal"}
+  ]
+}

@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import SpecialPageSection from './SpecialPageSection.astro';
+import { pageBackground, pageParagraphs, pageTypesFor, defaultPageBackground, visiblePageSections, type PageSection } from '../lib/page-sections';
+import { safeHomeLink } from '../lib/home-sections';
+import { heroImage } from '../lib/page-hero';
+interface Props {
+  id: string;
+  title: string;
+  path: string;
+  sections: unknown;
+  preview?: boolean;
+  MapComponent?: typeof import('./EnxerimMap.astro').default;
+  ArchiveComponent?: typeof import('./NewsArchive.astro').default;
+}
+const { id, title, path, sections: data, preview = false, MapComponent, ArchiveComponent } = Astro.props;
+const allowed = pageTypesFor(id);
+const templates: PageSection[] = allowed.map(type => ({
+  type, rows: [{label: 'Item', value: 'Valor'}], cards: [{ title: 'Cartão' }], links: [{ label: 'Ligação', href: '/' }],
+}));
+const sections = preview ? templates : visiblePageSections(data, allowed);
+---
+<BaseLayout title={title} preview={preview} previewPath={path}>
+  <div class="page-sections">
+    {sections.map(section => {
+      const tone = pageBackground(section.background, defaultPageBackground(section.type));
+      const link = safeHomeLink(section.href);
+      const image = heroImage(section.image);
+      const numbered = section.card_style === "numbered";
+      return <div data-page-type={section.type}>
+        {section.type === 'hero' && <PageHero eyebrow={section.hero_eyebrow ?? ''} title={section.hero_title ?? ''} intro={section.hero_intro ?? ''} image={section.hero_image} imageMobile={section.hero_image_mobile} fitDesktop={section.hero_fit_desktop} fitMobile={section.hero_fit_mobile} overlay={section.hero_overlay} preview={preview}/>}
+        {section.type === 'texto_colunas' && <section class="section two-col" data-tone={tone}>
+          <div><p class="eyebrow" data-section-field="eyebrow" hidden={!section.eyebrow}>{section.eyebrow}</p><h2 data-section-field="title" hidden={!section.title}>{section.title}</h2></div>
+          <div><div data-section-text>{pageParagraphs(section.text).map(paragraph => <p>{paragraph}</p>)}</div><a class="text-link" data-section-link href={link} hidden={!link || !section.button_label}>{section.button_label}</a></div>
+        </section>}
+        {section.type === 'cartoes' && <section class="section" data-tone={tone}>
+          <p class="eyebrow" data-section-field="eyebrow" hidden={!section.eyebrow}>{section.eyebrow}</p><h2 data-section-field="title" hidden={!section.title}>{section.title}</h2>
+          <div class={numbered ? "three-cards" : "people"} data-section-cards>
+            {(section.cards ?? []).filter(card => card.visible !== false).map(card => <article class={numbered ? "card" : undefined}><b data-card-field="eyebrow" hidden={!card.eyebrow}>{card.eyebrow}</b><h3 data-card-field="title" hidden={!card.title}>{card.title}</h3><div data-card-text>{pageParagraphs(card.text).map(paragraph => <p>{paragraph}</p>)}</div><a class="text-link" data-card-link href={safeHomeLink(card.href)} hidden={!safeHomeLink(card.href) || !card.button_label}>{card.button_label}</a></article>)}
+          </div>
+        </section>}
+        {section.type === 'texto_imagem' && <section class="section page-text-image" data-tone={tone} data-image-position={section.image_position === 'left' ? 'left' : 'right'} data-has-image={image ? 'true' : 'false'}>
+          <div class="page-text-copy"><p class="eyebrow" data-section-field="eyebrow" hidden={!section.eyebrow}>{section.eyebrow}</p><h2 data-section-field="title" hidden={!section.title}>{section.title}</h2><div data-section-text>{pageParagraphs(section.text).map(paragraph => <p>{paragraph}</p>)}</div><a class="text-link" data-section-link href={link} hidden={!link || !section.button_label}>{section.button_label}</a></div>
+          <img data-section-image src={image || undefined} alt={section.image_alt ?? ''} hidden={!image} loading="lazy" />
+        </section>}
+        {section.type === 'chamada' && <section class="join-banner" data-tone={tone}>
+          <div><p class="eyebrow" data-section-field="eyebrow" hidden={!section.eyebrow}>{section.eyebrow}</p><h2 data-section-field="title" hidden={!section.title}>{section.title}</h2><div data-section-text>{pageParagraphs(section.text).map(paragraph => <p>{paragraph}</p>)}</div></div><a class="button" data-section-link href={link} hidden={!link || !section.button_label}>{section.button_label}</a>
+        </section>}
+        {section.type === 'atividades' && <section class="section activity-band" data-tone={tone}>
+          <div><p class="eyebrow" data-section-field="eyebrow" hidden={!section.eyebrow}>{section.eyebrow}</p><h2 data-section-field="title" hidden={!section.title}>{section.title}</h2></div>
+          <div class="activity-links" data-section-links>{(section.links ?? []).filter(item => safeHomeLink(item.href)).map((item, index) => <a href={safeHomeLink(item.href)}><span>{String(index + 1).padStart(2, '0')}</span><strong>{item.label}</strong><b>→</b></a>)}</div>
+        </section>}
+        {section.type === "texto_simples" && <section class="section page-simple-text" data-tone={tone}>
+          <p class="eyebrow" data-section-field="eyebrow" hidden={!section.eyebrow}>{section.eyebrow}</p><h2 data-section-field="title" hidden={!section.title}>{section.title}</h2><div data-section-text>{pageParagraphs(section.text).map(paragraph => <p>{paragraph}</p>)}</div><a class="text-link" data-section-link href={link} hidden={!link || !section.button_label}>{section.button_label}</a>
+        </section>}
+        <SpecialPageSection section={section} tone={tone} preview={preview} MapComponent={MapComponent} ArchiveComponent={ArchiveComponent} />
+      </div>;
+    })}
+  </div>
+</BaseLayout>
+<style>
+  .page-sections :global([hidden]) {display:none!important}
+  .page-sections :global([data-tone="cream"]) {background:var(--cream);color:var(--ink)}
+  .page-sections :global([data-tone="soft"]) {background:#e8e6de;color:var(--ink)}
+  .page-sections :global([data-tone="white"]) {background:white;color:var(--ink)}
+  .page-sections :global([data-tone="gold"]) {background:#dfb35e;color:var(--ink)}
+  .page-sections :global([data-tone="navy"]) {background:var(--navy);color:white}
+  .page-sections :global([data-tone="blue"]) {background:#173652;color:white}
+  .page-sections :global([data-tone="teal"]) {background:#31566a;color:white}
+  .page-sections :global(:is([data-tone="navy"],[data-tone="blue"],[data-tone="teal"]) :is(.eyebrow,.text-link,.news-list time,.zcm-copy > p,.zcm-preview-note)) {color:var(--gold)}
+  .page-sections :global(:is([data-tone="navy"],[data-tone="blue"],[data-tone="teal"]) :is(.people article,.three-cards article)) {color:var(--ink)}
+  .page-sections :global(:is([data-tone="navy"],[data-tone="blue"],[data-tone="teal"]) :is(.people article,.three-cards article) .text-link) {color:#325574}
+  .page-sections :global(:is([data-tone="white"],[data-tone="cream"],[data-tone="soft"],[data-tone="gold"]) .schedule-list span) {color:var(--ink)}
+  .page-sections :global(.three-cards .card b) {font:11px var(--font-site);color:#a87523;letter-spacing:1px}
+  .page-simple-text h2 {white-space:pre-line}
+  .page-simple-text[data-tone="teal"] :global([data-section-text] p) {max-width:500px;color:#dfe8ed}
+  .page-sections :global([data-section-text] p),.page-sections :global([data-card-text] p) {white-space:pre-line}
+  .page-text-image {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,70px);align-items:center}
+  .page-text-image[data-has-image="false"] {grid-template-columns:1fr}
+  .page-text-image img {width:100%;max-height:430px;object-fit:contain;border-radius:12px}
+  .page-text-image[data-image-position="left"] img {grid-column:1;grid-row:1}
+  .page-text-image[data-image-position="left"][data-has-image="true"] .page-text-copy {grid-column:2;grid-row:1}
+  @media(max-width:760px) {
+    .page-text-image {grid-template-columns:1fr}
+    .page-text-image[data-image-position="left"] img,.page-text-image[data-image-position="left"][data-has-image="true"] .page-text-copy {grid-column:auto;grid-row:auto}
+  }
+</style>

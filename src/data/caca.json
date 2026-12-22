@@ -1,0 +1,10 @@
+{
+  "sections": [
+    {"type":"hero","visible":true,"hero_eyebrow":"ATIVIDADES","hero_title":"Tradição, convívio e respeito pela natureza.","hero_intro":"Informação prática sobre a atividade cinegética associada ao clube."},
+    {"type":"zona_caca","visible":true,"eyebrow":"ZONA DE CAÇA","title":"Em harmonia com o território.","text":"As jornadas são organizadas de acordo com as normas em vigor, promovendo a segurança, a conservação e o respeito entre participantes.","background":"cream"},
+    {"type":"agenda_caca","visible":true,"eyebrow":"PRÓXIMAS DATAS","background":"soft","rows":[
+      {"label":"Calendário venatório","value":"Datas a divulgar"},
+      {"label":"Jornada de convívio","value":"Brevemente"}
+    ],"notice":"Para participar, é indispensável apresentar licença de caça válida, seguro e documentação legal aplicável."}
+  ]
+}

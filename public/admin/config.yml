@@ -282,7 +282,8 @@ collections:
             collapsed: true
             hint: "Tal como na HOME, arraste para mudar a ordem ou desative Mostrar para ocultar uma secção. Adicione outras secções quando precisar."
             types:
-              - name: hero
+              - &seccao_hero
+                name: hero
                 label: Hero
                 summary: "Hero — {{hero_title}}"
                 fields:
@@ -295,7 +296,8 @@ collections:
                   - *imagem_hero_mobile
                   - *enquadramento_hero_mobile
                   - *gradiente_hero
-              - name: texto_colunas
+              - &seccao_texto_colunas
+                name: texto_colunas
                 label: Texto em duas colunas
                 summary: "{{eyebrow}} — {{title}}"
                 fields:
@@ -303,17 +305,20 @@ collections:
                   - &texto_pequeno_clube {label: Texto pequeno, name: eyebrow, widget: string, required: false}
                   - &titulo_clube {label: Título, name: title, widget: string}
                   - &texto_clube {label: Texto, name: text, widget: text, required: false, hint: "Separe os parágrafos com uma linha em branco."}
-                  - &fundo_clube {label: Fundo da secção, name: background, widget: select, required: false, options: [{label: Creme, value: cream}, {label: Branco, value: white}, {label: Cinza suave, value: soft}, {label: Azul escuro, value: navy}, {label: Dourado, value: gold}]}
+                  - &fundo_clube {label: Fundo da secção, name: background, widget: select, required: false, options: [{label: Creme, value: cream}, {label: Branco, value: white}, {label: Cinza suave, value: soft}, {label: Azul escuro, value: navy}, {label: Dourado, value: gold}, {label: Azul médio, value: blue}, {label: Azul petróleo, value: teal}]}
                   - &botao_clube {label: Texto da ligação, name: button_label, widget: string, required: false}
                   - &url_clube {label: Ligação, name: href, widget: string, required: false, hint: "Ex.: /contactos ou https://..."}
-              - name: cartoes
+              - &seccao_cartoes
+                name: cartoes
                 label: Cartões
-                summary: "{{eyebrow}} — {{title}}"
+                summary: "{{editor_name}} {{eyebrow}} {{title}}"
                 fields:
                   - *mostrar_seccao
                   - *texto_pequeno_clube
-                  - {label: Título, name: title, widget: string, required: false}
+                  - &titulo_opcional {label: Título, name: title, widget: string, required: false}
+                  - {label: Nome interno da secção, name: editor_name, widget: string, required: false, hint: "Para identificar a secção no backoffice sem acrescentar um título no site."}
                   - *fundo_clube
+                  - {label: Estilo dos cartões, name: card_style, widget: select, required: false, options: [{label: Compactos, value: compact}, {label: Amplos, value: numbered}]}
                   - label: Cartões
                     name: cards
                     widget: list
@@ -327,7 +332,8 @@ collections:
                       - *texto_clube
                       - *botao_clube
                       - *url_clube
-              - name: texto_imagem
+              - &seccao_texto_imagem
+                name: texto_imagem
                 label: Texto e imagem
                 summary: "{{title}}"
                 fields:
@@ -341,7 +347,8 @@ collections:
                   - {label: Posição da imagem no computador, name: image_position, widget: select, default: right, options: [{label: À direita, value: right}, {label: À esquerda, value: left}]}
                   - *botao_clube
                   - *url_clube
-              - name: chamada
+              - &seccao_chamada
+                name: chamada
                 label: Faixa de chamada
                 summary: "{{title}}"
                 fields:
@@ -352,7 +359,8 @@ collections:
                   - *fundo_clube
                   - *botao_clube
                   - *url_clube
-              - name: atividades
+              - &seccao_atividades
+                name: atividades
                 label: Lista de ligações
                 summary: "{{title}}"
                 fields:
@@ -368,70 +376,220 @@ collections:
                     fields:
                       - {label: Texto, name: label, widget: string}
                       - *url_clube
+              - &seccao_texto_simples
+                name: texto_simples
+                label: Texto simples
+                summary: "{{eyebrow}} — {{title}}"
+                fields:
+                  - *mostrar_seccao
+                  - *texto_pequeno_clube
+                  - {label: Título, name: title, widget: text, required: false}
+                  - *texto_clube
+                  - *fundo_clube
+                  - *botao_clube
+                  - *url_clube
       - name: ginastica
         label: Ginástica
-        file: src/content/paginas/ginastica.md
-        fields: &campos_pagina
-          - &nome_pagina {label: Nome interno, name: title, widget: string}
-          - &titulo_destaque {label: Título de destaque, name: hero_title, widget: string}
-          - &texto_destaque {label: Texto de destaque, name: hero_intro, widget: text}
-          - *imagem_hero
-          - *enquadramento_hero
-          - *imagem_hero_mobile
-          - *enquadramento_hero_mobile
-          - *gradiente_hero
-          - &titulo_seccao {label: Título da secção, name: section_title, widget: string}
-          - &texto_seccao {label: Texto da secção, name: section_text, widget: text}
-          - &conteudo_adicional {label: Conteúdo adicional, name: body, widget: markdown, required: false, hint: "O texto e as imagens deste campo estão guardados, mas não aparecem atualmente no site. Para o fundo do hero, use os campos de imagem do hero acima."}
+        file: src/data/ginastica.json
+        fields:
+          - label: Secções
+            name: sections
+            widget: list
+            required: false
+            collapsed: true
+            hint: "Arraste para mudar a ordem ou desative Mostrar para ocultar uma secção. Adicione outras secções quando precisar."
+            types:
+              - *seccao_hero
+              - *seccao_texto_colunas
+              - *seccao_cartoes
+              - *seccao_texto_imagem
+              - *seccao_chamada
+              - *seccao_atividades
+              - *seccao_texto_simples
+              - name: horarios
+                label: Horários
+                summary: "{{title}}"
+                fields:
+                  - *mostrar_seccao
+                  - *texto_pequeno_clube
+                  - *titulo_clube
+                  - *texto_clube
+                  - *fundo_clube
+                  - &linhas_seccao
+                    label: Linhas
+                    name: rows
+                    widget: list
+                    required: false
+                    collapsed: true
+                    summary: "{{label}} — {{value}}"
+                    fields:
+                      - *mostrar_seccao
+                      - {label: Nome, name: label, widget: string}
+                      - {label: Horário ou data, name: value, widget: string}
+              - name: pre_inscricao
+                label: Formulário de pré-inscrição
+                summary: "{{title}}"
+                fields:
+                  - *mostrar_seccao
+                  - *texto_pequeno_clube
+                  - *titulo_clube
+                  - *texto_clube
+                  - *fundo_clube
+                  - &texto_envio {label: Texto do botão de envio, name: submit_label, widget: string, required: false}
       - name: caca
         label: Caça
-        file: src/content/paginas/caca.md
-        fields: *campos_pagina
+        file: src/data/caca.json
+        fields:
+          - label: Secções
+            name: sections
+            widget: list
+            required: false
+            collapsed: true
+            hint: "Arraste para mudar a ordem ou desative Mostrar para ocultar uma secção. Adicione outras secções quando precisar."
+            types:
+              - *seccao_hero
+              - *seccao_texto_colunas
+              - *seccao_cartoes
+              - *seccao_texto_imagem
+              - *seccao_chamada
+              - *seccao_atividades
+              - *seccao_texto_simples
+              - name: zona_caca
+                label: Zona de caça e mapa
+                summary: "{{title}}"
+                fields:
+                  - *mostrar_seccao
+                  - *texto_pequeno_clube
+                  - *titulo_clube
+                  - *texto_clube
+                  - *fundo_clube
+              - name: agenda_caca
+                label: Próximas datas
+                summary: "{{eyebrow}}"
+                fields:
+                  - *mostrar_seccao
+                  - *texto_pequeno_clube
+                  - *titulo_opcional
+                  - *fundo_clube
+                  - *linhas_seccao
+                  - {label: Nota, name: notice, widget: text, required: false}
       - name: socios
         label: Sócios
-        file: src/content/paginas/socios.md
+        file: src/data/socios.json
         fields:
-          - *nome_pagina
-          - *titulo_destaque
-          - *texto_destaque
-          - *imagem_hero
-          - *enquadramento_hero
-          - *imagem_hero_mobile
-          - *enquadramento_hero_mobile
-          - *gradiente_hero
-          - *titulo_seccao
-          - *texto_seccao
-          - *conteudo_adicional
-          - {label: IBAN, name: iban, widget: string, required: false, hint: "Não aparece na página pública de Sócios."}
-          - {label: MB Way, name: mbway, widget: string, required: false, hint: "Não aparece na página pública de Sócios."}
+          - label: Secções
+            name: sections
+            widget: list
+            required: false
+            collapsed: true
+            hint: "Arraste para mudar a ordem ou desative Mostrar para ocultar uma secção. Adicione outras secções quando precisar."
+            types:
+              - *seccao_hero
+              - *seccao_texto_colunas
+              - *seccao_cartoes
+              - *seccao_texto_imagem
+              - *seccao_chamada
+              - *seccao_atividades
+              - *seccao_texto_simples
+              - name: nova_adesao
+                label: Formulário de adesão
+                summary: "{{title}}"
+                fields:
+                  - *mostrar_seccao
+                  - *texto_pequeno_clube
+                  - *titulo_clube
+                  - *texto_clube
+                  - *fundo_clube
+                  - *texto_envio
+          - label: Dados internos
+            name: dados_internos
+            widget: object
+            required: false
+            collapsed: true
+            hint: "Não aparecem na página pública."
+            fields:
+              - {label: IBAN, name: iban, widget: string, required: false}
+              - {label: MB Way, name: mbway, widget: string, required: false}
       - name: contactos
         label: Contactos
-        file: src/content/paginas/contactos.md
-        fields: *campos_pagina
+        file: src/data/contactos.json
+        fields:
+          - label: Secções
+            name: sections
+            widget: list
+            required: false
+            collapsed: true
+            hint: "Arraste para mudar a ordem ou desative Mostrar para ocultar uma secção. Adicione outras secções quando precisar."
+            types:
+              - *seccao_hero
+              - *seccao_texto_colunas
+              - *seccao_cartoes
+              - *seccao_texto_imagem
+              - *seccao_chamada
+              - *seccao_atividades
+              - *seccao_texto_simples
+              - name: formulario_contacto
+                label: Contactos e formulário
+                summary: "{{eyebrow}}"
+                fields:
+                  - *mostrar_seccao
+                  - {label: Texto pequeno, name: eyebrow, widget: string, required: false, hint: "A morada, o e-mail e o telefone continuam em Rodapé → Texto, contactos e redes sociais."}
+                  - *fundo_clube
+                  - *botao_clube
+                  - *url_clube
+                  - *texto_envio
       - name: hero-eventos
         label: Eventos
-        file: src/data/page-hero-eventos.json
+        file: src/data/eventos.json
         fields:
-          - {label: Texto pequeno, name: hero_eyebrow, widget: string, default: "EVENTOS & CULTURA"}
-          - {label: Título de destaque, name: hero_title, widget: string, default: "O calendário onde o Enxerim se encontra."}
-          - {label: Texto de destaque, name: hero_intro, widget: text, default: "Festas, bailes, convívios e momentos que ficam na memória."}
-          - *imagem_hero
-          - *enquadramento_hero
-          - *imagem_hero_mobile
-          - *enquadramento_hero_mobile
-          - *gradiente_hero
+          - label: Secções
+            name: sections
+            widget: list
+            required: false
+            collapsed: true
+            hint: "Arraste para mudar a ordem ou desative Mostrar para ocultar uma secção. Adicione outras secções quando precisar."
+            types:
+              - *seccao_hero
+              - *seccao_texto_colunas
+              - *seccao_cartoes
+              - *seccao_texto_imagem
+              - *seccao_chamada
+              - *seccao_atividades
+              - *seccao_texto_simples
+              - name: lista_eventos
+                label: Lista de eventos
+                summary: "Eventos da agenda"
+                fields:
+                  - {label: Mostrar, name: visible, widget: boolean, default: true, hint: "Os eventos são geridos nas fichas da Agenda."}
+                  - *texto_pequeno_clube
+                  - *titulo_opcional
+                  - *fundo_clube
       - name: hero-noticias
         label: Todas as notícias
-        file: src/data/page-hero-noticias.json
+        file: src/data/noticias.json
         fields:
-          - {label: Texto pequeno, name: hero_eyebrow, widget: string, default: "GDC ENXERIM"}
-          - {label: Título de destaque, name: hero_title, widget: string, default: "Todas as notícias"}
-          - {label: Texto de destaque, name: hero_intro, widget: text, default: "As novidades do clube, das mais recentes às mais antigas."}
-          - *imagem_hero
-          - *enquadramento_hero
-          - *imagem_hero_mobile
-          - *enquadramento_hero_mobile
-          - *gradiente_hero
+          - label: Secções
+            name: sections
+            widget: list
+            required: false
+            collapsed: true
+            hint: "Arraste para mudar a ordem ou desative Mostrar para ocultar uma secção. Adicione outras secções quando precisar."
+            types:
+              - *seccao_hero
+              - *seccao_texto_colunas
+              - *seccao_cartoes
+              - *seccao_texto_imagem
+              - *seccao_chamada
+              - *seccao_atividades
+              - *seccao_texto_simples
+              - name: lista_noticias
+                label: Lista de notícias
+                summary: "Notícias publicadas"
+                fields:
+                  - {label: Mostrar, name: visible, widget: boolean, default: true, hint: "Os artigos são geridos na coleção Notícias."}
+                  - *texto_pequeno_clube
+                  - *titulo_opcional
+                  - *fundo_clube
   - name: documentacao
     label: Documentação
     format: frontmatter

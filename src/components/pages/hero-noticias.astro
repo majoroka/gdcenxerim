@@ -1,0 +1,7 @@
+---
+import PageSections from '../PageSections.astro';
+import NewsArchive from '../NewsArchive.astro';
+import data from '../../data/noticias.json';
+const { preview = false } = Astro.props;
+---
+<PageSections id="hero-noticias" title="Todas as notícias" path="/noticias" sections={data.sections} preview={preview} ArchiveComponent={NewsArchive} />

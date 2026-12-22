@@ -1,0 +1,6 @@
+---
+import PageSections from '../PageSections.astro';
+import data from '../../data/eventos.json';
+const { preview = false } = Astro.props;
+---
+<PageSections id="hero-eventos" title="Eventos e Cultura" path="/eventos" sections={data.sections} preview={preview} />

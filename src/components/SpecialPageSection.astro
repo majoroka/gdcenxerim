@@ -1,0 +1,64 @@
+---
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { pageParagraphs, type PageSection } from '../lib/page-sections';
+import { safeHomeLink } from '../lib/home-sections';
+interface Props {
+  section: PageSection;
+  tone: string;
+  preview?: boolean;
+  MapComponent?: typeof import('./EnxerimMap.astro').default;
+  ArchiveComponent?: typeof import('./NewsArchive.astro').default;
+}
+const { section, tone, preview = false, MapComponent, ArchiveComponent } = Astro.props;
+const { type, eyebrow, title, text, notice, submit_label } = section;
+const rows = (section.rows ?? []).filter(row => row.visible !== false);
+const events: CollectionEntry<'eventos'>[] = type === 'lista_eventos' ? await getCollection('eventos') : [];
+events.sort((a,b) => a.data.date.getTime() - b.data.date.getTime());
+const site = type === 'formulario_contacto' ? await getEntry('configuracoes','site') : undefined;
+const mapLink = safeHomeLink(section.href);
+---
+{type === 'horarios' && <section class="section schedule" data-tone={tone}>
+  <div>
+    <p class="eyebrow" data-section-field="eyebrow" hidden={!eyebrow}>{eyebrow}</p>
+    <h2 data-section-field="title" hidden={!title}>{title}</h2>
+    <div data-section-text>{pageParagraphs(text).map(paragraph => <p>{paragraph}</p>)}</div>
+  </div>
+  <div class="schedule-list" data-section-rows>{rows.map(row => <p><b>{row.label}</b><span>{row.value}</span></p>)}</div>
+</section>}
+{type === 'zona_caca' && <section class="section" data-tone={tone} aria-labelledby="zona-caca">
+  <div class="two-col">
+    <div><p class="eyebrow" data-section-field="eyebrow" hidden={!eyebrow}>{eyebrow}</p><h2 id="zona-caca" data-section-field="title" hidden={!title}>{title}</h2></div>
+    <div data-section-text>{pageParagraphs(text).map(paragraph => <p>{paragraph}</p>)}</div>
+  </div>
+  {MapComponent && <MapComponent preview={preview} />}
+</section>}
+{type === 'agenda_caca' && <section class="section" data-tone={tone}>
+  <p class="eyebrow" data-section-field="eyebrow" hidden={!eyebrow}>{eyebrow}</p>
+  <h2 data-section-field="title" hidden={!title}>{title}</h2>
+  <div class="agenda" data-section-rows>{rows.map(row => <p><b>{row.label}</b><span>{row.value}</span></p>)}</div>
+  <p class="notice" data-section-field="notice" hidden={!notice}>{notice}</p>
+</section>}
+{(type === 'pre_inscricao' || type === 'nova_adesao') && <section class="section form-section" data-tone={tone}>
+  <div>
+    <p class="eyebrow" data-section-field="eyebrow" hidden={!eyebrow}>{eyebrow}</p>
+    <h2 data-section-field="title" hidden={!title}>{title}</h2>
+    <div data-section-text>{pageParagraphs(text).map(paragraph => <p>{paragraph}</p>)}</div>
+  </div>
+  {type === 'pre_inscricao'
+    ? <form name="pre-inscricao" method="POST" data-netlify="true"><label>Nome<input required name="nome" /></label><label>Email<input required type="email" name="email" /></label><label>Escalão<select name="escalao"><option>Infantil</option><option>Juvenil</option><option>Adultos</option></select></label><button class="button gold" data-submit-label>{submit_label || 'Enviar pedido'}</button></form>
+    : <form name="novo-socio" method="POST" data-netlify="true"><label>Nome completo<input required name="nome" /></label><label>Email<input required type="email" name="email" /></label><label>Contacto<input required name="contacto" /></label><label>NIF<input name="nif" inputmode="numeric" /></label><label>Morada<textarea name="morada"></textarea></label><button class="button gold" data-submit-label>{submit_label || 'Pedir adesão'}</button></form>}
+</section>}
+{type === 'formulario_contacto' && <section class="section contact-grid" data-tone={tone}>
+  <div>
+    <p class="eyebrow" data-section-field="eyebrow" hidden={!eyebrow}>{eyebrow}</p>
+    <h2>{site!.data.address}</h2><p>{site!.data.email}<br/>{site!.data.phone}</p>
+    <p><a class="text-link" data-section-link href={mapLink} hidden={!mapLink || !section.button_label} target="_blank">{section.button_label}</a></p>
+  </div>
+  <form name="contacto" method="POST" data-netlify="true"><label>Nome<input required name="nome" /></label><label>Email<input required type="email" name="email" /></label><label>Mensagem<textarea required name="mensagem"></textarea></label><button class="button gold" data-submit-label>{submit_label || 'Enviar mensagem'}</button></form>
+</section>}
+{type === 'lista_eventos' && <section class="section event-list" data-tone={tone}>
+  <p class="eyebrow" data-section-field="eyebrow" hidden={!eyebrow}>{eyebrow}</p>
+  <h2 data-section-field="title" hidden={!title}>{title}</h2>
+  {events.map(event => <article><time>{event.data.date.toLocaleDateString('pt-PT', { day: '2-digit', month: 'short' }).toUpperCase()}</time><div><p class="eyebrow">{event.data.category}</p><h2>{event.data.title}</h2><p>{event.data.summary}</p></div><a href="/contactos" aria-label={`Pedir informações sobre ${event.data.title}`}>↗</a></article>)}
+</section>}
+{type === 'lista_noticias' && ArchiveComponent && <section data-tone={tone}><ArchiveComponent eyebrow={eyebrow} title={title}/></section>}

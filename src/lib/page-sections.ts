@@ -9,15 +9,47 @@ export type PageSection = HomeSection & {
   hero_fit_desktop?: string;
   hero_fit_mobile?: string;
   hero_overlay?: number;
+  card_style?: string;
+  rows?: { label: string; value: string; visible?: boolean }[];
+  notice?: string;
+  submit_label?: string;
   cards?: { eyebrow?: string; title?: string; text?: string; button_label?: string; href?: string; visible?: boolean }[];
 };
-export const pageSectionTypes = ['hero', 'texto_colunas', 'cartoes', 'texto_imagem', 'chamada', 'atividades'];
-export function visiblePageSections(sections: unknown): PageSection[] {
-  return Array.isArray(sections) ? sections.filter((section): section is PageSection =>
-    section !== null && typeof section === 'object' && pageSectionTypes.includes(section.type) && section.visible !== false) : [];
+export const commonPageSectionTypes = ['hero', 'texto_colunas', 'cartoes', 'texto_imagem', 'chamada', 'atividades', 'texto_simples'];
+const specialPageSectionTypes: Record<string, string[]> = {
+  ginastica: ['horarios', 'pre_inscricao'],
+  caca: ['zona_caca', 'agenda_caca'],
+  socios: ['nova_adesao'],
+  contactos: ['formulario_contacto'],
+  'hero-eventos': ['lista_eventos'],
+  'hero-noticias': ['lista_noticias'],
+};
+export const pageSectionTypes = [...commonPageSectionTypes, ...Object.values(specialPageSectionTypes).flat()];
+export const singletonPageSectionTypes = ['pre_inscricao', 'zona_caca', 'nova_adesao', 'formulario_contacto', 'lista_eventos', 'lista_noticias'];
+export function pageTypesFor(id: string): string[] {
+  return [...commonPageSectionTypes, ...(specialPageSectionTypes[id] ?? [])];
 }
+export function visiblePageSections(sections: unknown, allowed = pageSectionTypes): PageSection[] {
+  const seen = new Set<string>();
+  return Array.isArray(sections) ? sections.filter((section): section is PageSection => {
+    if (!section || typeof section !== 'object' || !allowed.includes(section.type) || section.visible === false) return false;
+    if (singletonPageSectionTypes.includes(section.type)) {
+      if (seen.has(section.type)) return false;
+      seen.add(section.type);
+    }
+    return true;
+  }) : [];
+}
+export const pageTones = ['white', 'cream', 'soft', 'navy', 'gold', 'blue', 'teal'];
 export function pageBackground(value?: string, fallback = 'cream'): string {
-  return ['white', 'cream', 'soft', 'navy', 'gold'].includes(value ?? '') ? value! : fallback;
+  return pageTones.includes(value ?? '') ? value! : fallback;
+}
+export function defaultPageBackground(type: string): string {
+  return ({
+    cartoes: 'soft', chamada: 'gold', atividades: 'navy', texto_imagem: 'white',
+    horarios: 'blue', agenda_caca: 'soft', pre_inscricao: 'white', nova_adesao: 'white',
+    formulario_contacto: 'white',
+  } as Record<string, string>)[type] ?? 'cream';
 }
 export function pageParagraphs(text?: string): string[] {
   return (text ?? '').split(/\n\s*\n/).map(paragraph => paragraph.trim()).filter(Boolean);

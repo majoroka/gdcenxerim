@@ -1,0 +1,13 @@
+{
+  "sections": [
+    {"type":"hero","visible":true,"hero_eyebrow":"ÁREA DE SÓCIOS","hero_title":"Pertencer é apoiar o que nos junta.","hero_intro":"Faça-se sócio e ajude a manter o clube vivo, ativo e próximo."},
+    {"type":"cartoes","visible":true,"editor_name":"Vantagens","background":"cream","card_style":"numbered","cards":[
+      {"eyebrow":"01","title":"Mais perto","text":"Descontos em eventos e prioridade nas iniciativas do clube."},
+      {"eyebrow":"02","title":"Mais vantagens","text":"Condições especiais no bar e nas atividades regulares."},
+      {"eyebrow":"03","title":"Mais clube","text":"A sua quota apoia diretamente a nossa comunidade."}
+    ]},
+    {"type":"nova_adesao","visible":true,"eyebrow":"NOVA ADESÃO","title":"Junte-se a nós.","text":"Preencha o pedido. A direção entra em contacto para finalizar a inscrição.","submit_label":"Pedir adesão","background":"white"},
+    {"type":"texto_simples","visible":true,"eyebrow":"PAGAMENTO DE QUOTAS","title":"Regularize na secretaria.","text":"Para informação sobre valores, IBAN ou pagamento por MB Way, contacte a secretaria do clube. Os dados definitivos serão publicados aqui pela direção.","background":"soft"}
+  ],
+  "dados_internos": {"iban":"","mbway":""}
+}

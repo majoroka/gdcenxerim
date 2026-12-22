@@ -407,25 +407,16 @@ function updatePageHero(body, data, getAsset) {
 
 function registerEditorialPagePreview(id) {
   CMS.registerPreviewTemplate(id, ({ entry, getAsset }) => h(PagePreview, {
-    src: `/admin/preview-paginas/${encodeURIComponent(id)}/`,
-    note: id === 'clube' ? 'As secções mudam de ordem e conteúdo enquanto edita. O cabeçalho e o rodapé mostram a última versão publicada.' : 'Os campos visíveis mudam à medida que escreve. O cabeçalho e as secções fixas mostram a versão publicada; os formulários não enviam dados na pré-visualização.',
+    src: id === 'hero-eventos' ? '/admin/preview-eventos/' : id === 'hero-noticias' ? '/admin/preview-noticias/' : `/admin/preview-paginas/${encodeURIComponent(id)}/`,
+    note: 'As secções mudam de ordem e conteúdo enquanto edita. O cabeçalho, o rodapé e as listas automáticas mostram a última versão publicada. Os formulários não enviam dados na pré-visualização.',
     update(body) {
-      if (id === 'clube') {
-        updateClubSections(body, entry.getIn(['data', 'sections']), getAsset);
-        return;
-      }
-      updatePageHero(body, entry.get('data'), getAsset);
-      for (const element of body.querySelectorAll('[data-preview-field]')) {
-        const text = entry.getIn(['data', element.dataset.previewField]);
-        if (element.dataset.previewField === 'hero_eyebrow' && typeof text !== 'string') continue;
-        element.textContent = typeof text === 'string' ? text : '';
-      }
+      updateEditorialSections(body, entry.getIn(['data', 'sections']), getAsset);
     },
   }));
 }
 
-function updateClubSections(body, sections, getAsset) {
-  const container = body.querySelector('.club-sections');
+function updateEditorialSections(body, sections, getAsset) {
+  const container = body.querySelector('.page-sections');
   if (!container) return;
   if (!container._pageTemplates) {
     container._pageTemplates = Object.fromEntries([...container.children].map(element => [element.dataset.pageType, element.cloneNode(true)]));
@@ -453,10 +444,16 @@ function updateClubSections(body, sections, getAsset) {
     else element.removeAttribute('href');
   };
   const rendered = [];
+  const seen = new Set();
+  const singleton = ['pre_inscricao', 'zona_caca', 'nova_adesao', 'formulario_contacto', 'lista_eventos', 'lista_noticias'];
   for (const section of sections ?? []) {
     const type = section.get('type');
+    if (!Object.hasOwn(container._pageTemplates, type) || section.get('visible') === false) continue;
     const template = container._pageTemplates[type];
-    if (!template || section.get('visible') === false) continue;
+    if (singleton.includes(type)) {
+      if (seen.has(type)) continue;
+      seen.add(type);
+    }
     const element = template.cloneNode(true);
     if (type === 'hero') {
       updatePageHero(element, section, getAsset);
@@ -465,7 +462,7 @@ function updateClubSections(body, sections, getAsset) {
       const block = element.querySelector('section');
       const fallback = block.dataset.tone;
       const tone = section.get('background');
-      block.dataset.tone = ['white', 'cream', 'soft', 'navy', 'gold'].includes(tone) ? tone : fallback;
+      block.dataset.tone = ['white', 'cream', 'soft', 'navy', 'gold', 'blue', 'teal'].includes(tone) ? tone : fallback;
       setFields(block, '[data-section-field]', 'sectionField', section);
       setText(block.querySelector('[data-section-text]'), section.get('text'));
       setLink(block.querySelector('[data-section-link]'), section.get('button_label'), section.get('href'));
@@ -482,8 +479,12 @@ function updateClubSections(body, sections, getAsset) {
       if (type === 'cartoes') {
         const cards = block.querySelector('[data-section-cards]');
         const cardTemplate = cards.firstElementChild.cloneNode(true);
+        const numbered = section.get('card_style') === 'numbered';
+        cards.classList.toggle('people', !numbered);
+        cards.classList.toggle('three-cards', numbered);
         cards.replaceChildren(...[...(section.get('cards') ?? [])].filter(card => card.get('visible') !== false).map(data => {
           const card = cardTemplate.cloneNode(true);
+          card.classList.toggle('card', numbered);
           setFields(card, '[data-card-field]', 'cardField', data);
           setText(card.querySelector('[data-card-text]'), data.get('text'));
           setLink(card.querySelector('[data-card-link]'), data.get('button_label'), data.get('href'));
@@ -501,28 +502,23 @@ function updateClubSections(body, sections, getAsset) {
           return link;
         }));
       }
+      const rows = block.querySelector('[data-section-rows]');
+      if (rows) {
+        const rowTemplate = rows.firstElementChild.cloneNode(true);
+        rows.replaceChildren(...[...(section.get('rows') ?? [])].filter(row => row.get('visible') !== false).map(data => {
+          const row = rowTemplate.cloneNode(true);
+          row.querySelector('b').textContent = data.get('label') || '';
+          row.querySelector('span').textContent = data.get('value') || '';
+          return row;
+        }));
+      }
+      const submit = block.querySelector('[data-submit-label]');
+      if (submit && section.get('submit_label')) submit.textContent = section.get('submit_label');
     }
     rendered.push(element);
   }
   container.replaceChildren(...rendered);
 }
-
-function registerPageHeroPreview(id, src) {
-  CMS.registerPreviewTemplate(id, ({ entry, getAsset }) => h(PagePreview, {
-  src,
-  note: 'Os textos, a imagem e o escurecimento mudam enquanto edita. Confirme a leitura em computador e telemóvel.',
-  update(body) {
-    const data = entry.get('data');
-    for (const element of body.querySelectorAll('[data-preview-field]')) {
-      const text = data.get(element.dataset.previewField);
-      if (typeof text === 'string') element.textContent = text;
-    }
-    updatePageHero(body, data, getAsset);
-  },
-  }));
-}
-registerPageHeroPreview('hero-eventos', '/admin/preview-eventos/');
-registerPageHeroPreview('hero-noticias', '/admin/preview-noticias/');
 
 CMS.registerPreviewTemplate('noticias', ({ entry, getAsset, widgetFor }) => {
   const data = entry.get('data');

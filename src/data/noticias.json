@@ -1,0 +1,6 @@
+{
+  "sections": [
+    {"type":"hero","visible":true,"hero_eyebrow":"GDC ENXERIM","hero_title":"Todas as notícias","hero_intro":"As novidades do clube, das mais recentes às mais antigas."},
+    {"type":"lista_noticias","visible":true,"background":"cream"}
+  ]
+}

@@ -80,25 +80,35 @@ Use **Ordem no rodapé** para ordenar as entidades: os números menores aparecem
 
 Em **Páginas do site → Eventos → Agenda**, abra uma ficha ou crie um evento. Preencha o nome, a data, a categoria e um resumo com o local, a hora e a informação necessária para participar. A lista pública ordena os eventos por data e mostra a categoria, o nome e o resumo. A descrição complementar fica na ficha. Os eventos individuais não têm campo de imagem. Para divulgar um evento com cartaz na página inicial, crie também um hero em **HOME → HOME — secções e heros → Destaques / Heros**.
 
-Em **Páginas do site → Eventos → Apresentação da página**, edite o texto pequeno, o título, a descrição, as imagens, o enquadramento e o escurecimento do hero. A imagem para computador é opcional; a recomendação é 1920 × 900 px em WebP ou JPG. Para telemóvel pode indicar outra imagem, recomendando-se 1080 × 1350 px em WebP ou JPG; se ficar vazia usa-se a do computador. Sem imagens mantém-se o fundo azul.
+Em **Páginas do site → Eventos → Apresentação da página**, encontrará as secções **Hero**, **Lista de eventos** e **Multimédia**. Pode alterar a ordem, ocultar as secções ou acrescentar novas. Expanda o Hero para editar o texto pequeno, o título, a descrição, as imagens, o enquadramento e o escurecimento. A imagem para computador é opcional; a recomendação é 1920 × 900 px em WebP ou JPG. Para telemóvel pode indicar outra imagem, recomendando-se 1080 × 1350 px em WebP ou JPG; se ficar vazia usa-se a do computador. Sem imagens mantém-se o fundo azul. A lista de eventos continua alimentada pelas fichas da Agenda.
 
 O escurecimento inicial é 75%; 0 não escurece a imagem e 100 aplica o máximo. O efeito é gradual e mais intenso do lado do texto. Confira a legibilidade nas vistas de computador e telemóvel antes de guardar. Para regressar à agenda ou à lista de páginas, use as ligações de regresso apresentadas no backoffice.
 
 ## Páginas do site
 
-Abra a ficha da página que quer atualizar. Em **O Clube**, todos os blocos são geridos em **Secções**, tal como na HOME. Nas restantes páginas, os campos de destaque e de secção alimentam os blocos correspondentes; elementos como os horários da ginástica continuam definidos no código.
+Abra a ficha da página que quer atualizar. Em todas as páginas desta coleção, os blocos são geridos em **Secções**, tal como na HOME. Pode alterar os seus conteúdos, arrastar para mudar a ordem ou desligar **Mostrar** para ocultar cada secção sem a apagar. Use **Adicionar Secções** para acrescentar um hero, texto simples, texto em duas colunas, cartões, texto e imagem, faixa de chamada ou lista de ligações.
 
-### O Clube — secções
+### Secções de cada página
 
-Em **Páginas do site → O Clube**, expanda as secções existentes: **Hero**, **História & Missão**, **Órgãos Sociais** e **Instalações**. Pode alterar os seus conteúdos, arrastar para mudar a ordem ou desligar **Mostrar** para ocultar cada secção sem a apagar. Use **Adicionar Secções** para acrescentar um hero, texto em duas colunas, cartões, texto e imagem, faixa de chamada ou lista de ligações.
+- **O Clube:** hero, História & Missão, Órgãos Sociais e Instalações.
+- **Ginástica:** hero, cartões dos escalões, horários editáveis e formulário de pré-inscrição.
+- **Caça:** hero, zona de caça com mapa e próximas datas editáveis.
+- **Sócios:** hero, cartões de vantagens, formulário de adesão e informação sobre quotas.
+- **Contactos:** hero, contactos e formulário. A morada, o e-mail e o telefone continuam a ser editados em **Rodapé → Texto, contactos e redes sociais**.
+- **Eventos → Apresentação da página:** hero, lista de eventos (alimentada pelas fichas da Agenda) e multimédia.
+- **Todas as notícias:** hero e lista de notícias (alimentada pela coleção Notícias).
+
+### Tipos de secção
 
 - **Hero:** edite o texto pequeno, título, introdução, imagens, enquadramento e escurecimento nos campos descritos abaixo.
-- **Texto em duas colunas:** altere o título e texto; separe os parágrafos com uma linha em branco e, se quiser, acrescente uma ligação.
-- **Cartões:** edite individualmente cada órgão social, incluindo o título e texto. Pode acrescentar, reordenar ou ocultar cartões.
+- **Texto simples ou em duas colunas:** altere o título e texto; separe os parágrafos com uma linha em branco e, se quiser, acrescente uma ligação.
+- **Cartões:** edite individualmente cada cartão, incluindo o título e texto. Pode acrescentar, reordenar ou ocultar cartões; escolha o estilo compacto ou amplo.
 - **Texto e imagem:** escolha uma imagem opcional, o texto alternativo e a posição à esquerda ou à direita no computador. No telemóvel, os elementos ficam empilhados. Recomenda-se **1200 × 900 px** em WebP ou JPG; a imagem é apresentada inteira.
 - **Faixa de chamada e lista de ligações:** utilize-as para encaminhar o visitante para outras páginas. Use caminhos como `/contactos` ou endereços externos HTTPS.
 
-Pode escolher o fundo das secções de conteúdo. Alterne entre **Computador (1280 px)** e **Telemóvel (375 px)** para verificar o resultado antes de guardar. A ordem, visibilidade, textos, imagens e ligações das secções acompanham a edição. O cabeçalho e o rodapé continuam independentes. O antigo conteúdo adicional, que não era apresentado no site, permanece guardado no ficheiro original da página como salvaguarda; para apresentar novo conteúdo, adicione uma secção.
+Pode escolher o fundo das secções de conteúdo. Alterne entre **Computador (1280 px)** e **Telemóvel (375 px)** para verificar o resultado antes de guardar. A ordem, visibilidade, textos, imagens e ligações das secções acompanham a edição. O cabeçalho, o rodapé e as listas automáticas mostram o conteúdo publicado. Os antigos ficheiros de páginas e de heros, incluindo o conteúdo adicional não mostrado no site, permanecem guardados como salvaguarda; para apresentar novo conteúdo, adicione uma secção.
+
+Nos formulários pode editar os textos de apresentação e o botão de envio. Os campos e o funcionamento dos formulários permanecem inalterados; na pré-visualização não enviam dados. Os formulários, o mapa e as listas automáticas são apresentados apenas uma vez por página (a primeira secção visível de cada tipo).
 
 ### Heros das páginas
 
@@ -106,15 +116,13 @@ Para o fundo do hero, use os campos **Imagem do hero para computador** e, opcion
 
 Escolha o **Enquadramento** separadamente para computador e telemóvel. **Preencher** ocupa todo o espaço, mas pode recortar a imagem, mesmo com as dimensões recomendadas, porque a proporção do espaço varia com o ecrã. **Mostrar inteira** mostra toda a imagem, podendo deixar margens azuis. As imagens originais não são alteradas. Nas páginas existentes, a opção inicial é **Preencher**, preservando o aspeto atual; confirme ambas as vistas na pré-visualização.
 
-Em **Escurecimento do hero (%)**, 75 é o valor inicial; 0 não escurece a imagem e 100 aplica o escurecimento máximo. O efeito é mais intenso junto ao texto e torna-se gradualmente transparente para a direita. Confirme a leitura nas pré-visualizações de computador e telemóvel, pois uma imagem clara pode precisar de maior escurecimento. A ficha **Todas as notícias** configura o hero da lista de notícias.
+Em **Escurecimento do hero (%)**, 75 é o valor inicial; 0 não escurece a imagem e 100 aplica o escurecimento máximo. O efeito é mais intenso junto ao texto e torna-se gradualmente transparente para a direita. Confirme a leitura nas pré-visualizações de computador e telemóvel, pois uma imagem clara pode precisar de maior escurecimento.
 
 Cada ficha em **Notícias** também tem imagens e escurecimento próprios para o hero. A imagem principal da notícia é independente e continua a aparecer no artigo e nas listagens como antes; não é aplicada automaticamente ao hero. Se não selecionar nenhuma imagem de hero, mantém-se o fundo azul.
 
-Em **Ginástica**, **Caça**, **Sócios** e **Contactos**, alterne entre **Computador** e **Telemóvel** para ver no layout da página os textos e o hero atualizados antes de guardar. Os blocos fixos mostram a versão publicada e os formulários não enviam dados na pré-visualização. **Nome interno** e **Conteúdo adicional** não aparecem nessas páginas: imagens inseridas em **Conteúdo adicional** também não aparecem no site nem no hero, mas continuam guardadas na ficha. Para o fundo, escolha a imagem nos campos do hero. Em **Contactos**, o **Texto da secção** também não aparece; a morada, o e-mail e o telefone são editados em **Rodapé → Texto, contactos e redes sociais**.
+Na ficha **Sócios**, os campos opcionais **IBAN** e **MB Way** estão em **Dados internos** e não são apresentados na página nem no rodapé. A página continua a encaminhar os pedidos sobre quotas para a secretaria.
 
-Na ficha **Sócios**, os campos opcionais **IBAN** e **MB Way** não são apresentados na página nem no rodapé. A página continua a encaminhar os pedidos sobre quotas para a secretaria.
-
-Em **Caça**, o mapa é um bloco fixo imediatamente abaixo do texto da zona de caça. A pré-visualização do editor mostra a planta estática; a página pública abre em satélite, com um contorno indicativo e a opção **Planta do ICNF**.
+Em **Caça**, o mapa continua imediatamente abaixo do texto na secção **Zona de caça e mapa**. A secção completa pode ser reordenada ou ocultada. A pré-visualização do editor mostra a planta estática; a página pública abre em satélite, com um contorno indicativo e a opção **Planta do ICNF**.
 
 A página inicial é editada em **HOME**, separadamente das restantes páginas. Os antigos ficheiros de destaques e da página inicial são mantidos como salvaguarda; a ficha HOME é agora a origem das secções e dos heros.
 
@@ -132,4 +140,4 @@ Após a publicação, um ficheiro eliminado deixa de fazer parte da versão atua
 
 Quando mudar um campo ou a forma como um conteúdo aparece no site, atualize aqui as instruções da secção correspondente. Se alterar uma recomendação de imagem, atualize também a nota junto ao campo de carregamento em `public/admin/config.yml`.
 
-Para acrescentar uma página editorial ao site, coloque o componente partilhado em `src/components/pages/<nome>.astro` e use o mesmo `name` na ficha do CMS. A rota pública importa o componente; a compilação gera a rota e o registo de pré-visualização. O componente recebe a opção `preview`, usa o layout `EditorialPage.astro` e assinala os textos editáveis com `data-preview-field` apenas nesse modo. Não é preciso criar um modelo novo em JavaScript.
+Para acrescentar uma página editorial ao site, coloque o componente em `src/components/pages/<nome>.astro` e use o mesmo `name` na ficha do CMS. A rota pública importa o componente; a compilação gera a rota e o registo de pré-visualização. O componente usa `PageSections.astro` com as secções do ficheiro JSON da página e encaminha a opção `preview`. Os tipos base são partilhados e os tipos específicos ficam em `SpecialPageSection.astro`.
