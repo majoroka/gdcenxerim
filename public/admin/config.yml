@@ -145,6 +145,10 @@ collections:
           - {label: Peso do lema, name: tagline_weight, widget: select, options: [Normal, Médio, Seminegrito, Negrito], default: Normal}
           - {label: Lema em maiúsculas, name: uppercase, widget: boolean, required: false, default: true}
           - {label: Subtítulo, name: subtitle, widget: string, required: false, hint: "Terceira linha, por exemplo, a data de fundação. Deixe vazia para manter apenas o nome e o lema. O texto ajusta-se ao espaço do logótipo."}
+          - {label: Tamanho do subtítulo no computador (px), name: subtitle_size, widget: number, value_type: int, min: 9, max: 24, required: false, hint: "De 9 a 24 px. Se ficar vazio, usa 11 px. O tamanho efetivo respeita a altura do logótipo."}
+          - {label: Tamanho do subtítulo no telemóvel (px), name: subtitle_size_mobile, widget: number, value_type: int, min: 9, max: 20, required: false, hint: "De 9 a 20 px. Se ficar vazio, usa 9 px. O tamanho efetivo respeita a altura do logótipo."}
+          - {label: Peso do subtítulo no computador, name: subtitle_weight, widget: select, options: [Normal, Médio, Seminegrito, Negrito], default: Normal}
+          - {label: Peso do subtítulo no telemóvel, name: subtitle_weight_mobile, widget: select, options: [Normal, Médio, Seminegrito, Negrito], default: Normal}
       - name: menu-principal
         label: Menu principal
         file: src/data/menu.json
@@ -170,6 +174,8 @@ collections:
               - {label: Maiúsculas, value: uppercase}
               - {label: Minúsculas, value: lowercase}
               - {label: Primeira letra maiúscula, value: sentence}
+          - {label: Espaçamento dos itens no computador (px), name: item_gap, widget: number, value_type: int, min: 4, max: 48, required: false, hint: "Distância horizontal entre itens, de 4 a 48 px. Se ficar vazio, mantém o espaçamento automático atual (8–12 px)."}
+          - {label: Espaçamento dos itens no telemóvel (px), name: item_gap_mobile, widget: number, value_type: int, min: 0, max: 48, required: false, hint: "Distância vertical entre itens, de 0 a 48 px. Se ficar vazio, usa 12 px."}
           - label: Itens do menu
             name: items
             widget: list

@@ -72,6 +72,35 @@ test('subtítulo opcional ativa o ajuste, mantém o lema e desaparece quando vaz
   assert.equal(elements['.club-name'].style.props['--identity-fit'], undefined);
 });
 
+test('pré-visualização aplica tamanho e peso independentes ao subtítulo', () => {
+  const { header, elements } = fixture();
+  updateIdentity(header, data({
+    subtitle: 'Desde 1981', subtitle_size: 18, subtitle_size_mobile: 12,
+    subtitle_weight: 'Negrito', subtitle_weight_mobile: 'Médio',
+  }), '/logo.png');
+  const props = elements['.brand-text'].style.props;
+  assert.equal(props['--subtitle-size'], '18px');
+  assert.equal(props['--subtitle-size-mobile'], '12px');
+  assert.equal(props['--subtitle-weight'], 700);
+  assert.equal(props['--subtitle-weight-mobile'], 500);
+  updateIdentity(header, data({subtitle: 'Desde 1981'}), '/logo.png');
+  assert.equal(props['--subtitle-size'], undefined);
+  assert.equal(props['--subtitle-size-mobile'], undefined);
+  assert.equal(props['--subtitle-weight'], 400);
+  assert.equal(props['--subtitle-weight-mobile'], 400);
+});
+
+test('espaçamento do menu pode ser diferente nas duas vistas e aceita zero no telemóvel', () => {
+  const { header, elements } = fixture();
+  updateMenu(header, data({item_gap: 24, item_gap_mobile: 0}), true);
+  const props = elements['.main-nav'].style.props;
+  assert.equal(props['--menu-gap-desktop'], '24px');
+  assert.equal(props['--menu-gap-mobile'], '0px');
+  updateMenu(header, data({}), false);
+  assert.equal(props['--menu-gap-desktop'], undefined);
+  assert.equal(props['--menu-gap-mobile'], undefined);
+});
+
 test('ajusta apenas a linha que excede a largura disponível', () => {
   const code = readFileSync(new URL('../public/scripts/club-identity.js', import.meta.url), 'utf8');
   const fit = runInNewContext(code.slice(0, code.indexOf('\n(() =>')) + '\n;fitClubIdentity');

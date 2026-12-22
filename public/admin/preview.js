@@ -62,9 +62,13 @@ function updateIdentity(header, data, logo) {
   updateSize(brandText, '--name-size-mobile', data.get('title_size_mobile'));
   updateSize(brandText, '--tagline-size', data.get('tagline_size'));
   updateSize(brandText, '--tagline-size-mobile', data.get('tagline_size_mobile'));
+  updateSize(brandText, '--subtitle-size', data.get('subtitle_size'));
+  updateSize(brandText, '--subtitle-size-mobile', data.get('subtitle_size_mobile'));
   const weights = { Normal: 400, Médio: 500, Seminegrito: 600, Negrito: 700 };
   brandText.style.setProperty('--name-weight', weights[data.get('weight')] ?? 700);
   brandText.style.setProperty('--tagline-weight', weights[data.get('tagline_weight')] ?? 400);
+  brandText.style.setProperty('--subtitle-weight', weights[data.get('subtitle_weight')] ?? 400);
+  brandText.style.setProperty('--subtitle-weight-mobile', weights[data.get('subtitle_weight_mobile')] ?? 400);
   const tagline = header.querySelector('.club-tagline');
   tagline.textContent = data.get('tagline') || '';
   tagline.hidden = !tagline.textContent;
@@ -109,6 +113,8 @@ function updateMenu(header, data, openMenu) {
   button.setAttribute('aria-expanded', String(expanded));
   button.setAttribute('aria-label', expanded ? 'Fechar menu' : 'Abrir menu');
   updateSize(nav, '--menu-font-size', data.get('font_size'));
+  updateSize(nav, '--menu-gap-desktop', data.get('item_gap'));
+  updateSize(nav, '--menu-gap-mobile', data.get('item_gap_mobile'));
   const weights = { Normal: 400, Médio: 500, Seminegrito: 600, Negrito: 700 };
   nav.style.setProperty('--menu-font-weight', weights[data.get('font_weight')] ?? 500);
 }
