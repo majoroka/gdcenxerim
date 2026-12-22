@@ -2,6 +2,8 @@
   "font_size": 14,
   "font_weight": "Normal",
   "letter_case": "sentence",
+  "item_gap": 24,
+  "item_gap_mobile": 8,
   "items": [
     {
       "label": "Início",
