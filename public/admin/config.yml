@@ -388,6 +388,39 @@ collections:
                   - *fundo_clube
                   - *botao_clube
                   - *url_clube
+              - name: orgaos_sociais
+                label: Órgãos sociais
+                summary: "{{eyebrow}}"
+                fields:
+                  - *mostrar_seccao
+                  - *texto_pequeno_clube
+                  - *titulo_opcional
+                  - *fundo_clube
+                  - label: Órgãos sociais
+                    name: cards
+                    widget: list
+                    required: false
+                    collapsed: true
+                    summary: "{{eyebrow}} — {{title}}"
+                    fields:
+                      - *mostrar_seccao
+                      - {label: Órgão social, name: eyebrow, widget: string}
+                      - {label: Título, name: title, widget: string, required: false}
+                      - {label: Texto complementar, name: text, widget: text, required: false}
+                      - label: Elementos
+                        name: members
+                        widget: list
+                        required: false
+                        collapsed: true
+                        summary: "{{name}}"
+                        hint: "Arraste para ordenar os elementos. Desative Mostrar para ocultar um elemento sem o apagar."
+                        fields:
+                          - *mostrar_seccao
+                          - {label: Nome, name: name, widget: string}
+                          - {label: Cargo, name: role, widget: string, required: false}
+                          - {label: Fotografia, name: photo, widget: image, required: false, hint: "Recomendado 600 × 700 px em WebP ou JPG. De preferência fundo branco, deixando margem à volta do rosto. Sem fotografia, aparecem as iniciais."}
+                      - *botao_clube
+                      - *url_clube
       - name: ginastica
         label: Ginástica
         file: src/data/ginastica.json

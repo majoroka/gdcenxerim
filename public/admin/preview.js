@@ -476,7 +476,7 @@ function updateEditorialSections(body, sections, getAsset) {
         block.dataset.hasImage = url ? 'true' : 'false';
         block.dataset.imagePosition = section.get('image_position') === 'left' ? 'left' : 'right';
       }
-      if (type === 'cartoes') {
+      if (type === 'cartoes' || type === 'orgaos_sociais') {
         const cards = block.querySelector('[data-section-cards]');
         const cardTemplate = cards.firstElementChild.cloneNode(true);
         const numbered = section.get('card_style') === 'numbered';
@@ -488,6 +488,31 @@ function updateEditorialSections(body, sections, getAsset) {
           setFields(card, '[data-card-field]', 'cardField', data);
           setText(card.querySelector('[data-card-text]'), data.get('text'));
           setLink(card.querySelector('[data-card-link]'), data.get('button_label'), data.get('href'));
+          const members = card.querySelector('[data-board-members]');
+          if (members) {
+            const memberTemplate = members.firstElementChild.cloneNode(true);
+            members.replaceChildren(...[...(data.get('members') ?? [])]
+              .filter(member => member.get('visible') !== false && typeof member.get('name') === 'string' && member.get('name').trim())
+              .map(member => {
+                const row = memberTemplate.cloneNode(true);
+                const name = member.get('name');
+                const role = member.get('role') || '';
+                const photo = previewImage(member.get('photo'), getAsset);
+                row.querySelector('[data-member-name]').textContent = name;
+                const roleElement = row.querySelector('[data-member-role]');
+                roleElement.textContent = role;
+                roleElement.hidden = !role;
+                const img = row.querySelector('[data-member-photo]');
+                const initials = row.querySelector('[data-member-initials]');
+                if (photo) img.setAttribute('src', photo);
+                else img.removeAttribute('src');
+                img.hidden = !photo;
+                const words = name.trim().split(/\s+/).filter(Boolean);
+                initials.textContent = (words.length > 1 ? words[0][0] + words.at(-1)[0] : words[0]?.[0] || '').toLocaleUpperCase('pt-PT');
+                initials.hidden = !!photo;
+                return row;
+              }));
+          }
           return card;
         }));
       }

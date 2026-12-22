@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from './PageHero.astro';
 import SpecialPageSection from './SpecialPageSection.astro';
-import { pageBackground, pageParagraphs, pageTypesFor, defaultPageBackground, visiblePageSections, type PageSection } from '../lib/page-sections';
+import { pageBackground, pageParagraphs, pageTypesFor, defaultPageBackground, visiblePageSections, visibleBoardMembers, boardInitials, type PageSection } from '../lib/page-sections';
 import { safeHomeLink } from '../lib/home-sections';
 import { heroImage } from '../lib/page-hero';
 interface Props {
@@ -17,7 +17,7 @@ interface Props {
 const { id, title, path, sections: data, preview = false, MapComponent, ArchiveComponent } = Astro.props;
 const allowed = pageTypesFor(id);
 const templates: PageSection[] = allowed.map(type => ({
-  type, rows: [{label: 'Item', value: 'Valor'}], cards: [{ title: 'Cartão' }], links: [{ label: 'Ligação', href: '/' }],
+  type, rows: [{label: 'Item', value: 'Valor'}], cards: [{ title: 'Cartão', members: [{ name: 'Elemento' }] }], links: [{ label: 'Ligação', href: '/' }],
 }));
 const sections = preview ? templates : visiblePageSections(data, allowed);
 ---
@@ -28,16 +28,37 @@ const sections = preview ? templates : visiblePageSections(data, allowed);
       const link = safeHomeLink(section.href);
       const image = heroImage(section.image);
       const numbered = section.card_style === "numbered";
+      const isBoard = section.type === 'orgaos_sociais';
       return <div data-page-type={section.type}>
         {section.type === 'hero' && <PageHero eyebrow={section.hero_eyebrow ?? ''} title={section.hero_title ?? ''} intro={section.hero_intro ?? ''} image={section.hero_image} imageMobile={section.hero_image_mobile} fitDesktop={section.hero_fit_desktop} fitMobile={section.hero_fit_mobile} overlay={section.hero_overlay} preview={preview}/>}
         {section.type === 'texto_colunas' && <section class="section two-col" data-tone={tone}>
           <div><p class="eyebrow" data-section-field="eyebrow" hidden={!section.eyebrow}>{section.eyebrow}</p><h2 data-section-field="title" hidden={!section.title}>{section.title}</h2></div>
           <div><div data-section-text>{pageParagraphs(section.text).map(paragraph => <p>{paragraph}</p>)}</div><a class="text-link" data-section-link href={link} hidden={!link || !section.button_label}>{section.button_label}</a></div>
         </section>}
-        {section.type === 'cartoes' && <section class="section" data-tone={tone}>
+        {(section.type === 'cartoes' || isBoard) && <section class="section" data-tone={tone}>
           <p class="eyebrow" data-section-field="eyebrow" hidden={!section.eyebrow}>{section.eyebrow}</p><h2 data-section-field="title" hidden={!section.title}>{section.title}</h2>
           <div class={numbered ? "three-cards" : "people"} data-section-cards>
-            {(section.cards ?? []).filter(card => card.visible !== false).map(card => <article class={numbered ? "card" : undefined}><b data-card-field="eyebrow" hidden={!card.eyebrow}>{card.eyebrow}</b><h3 data-card-field="title" hidden={!card.title}>{card.title}</h3><div data-card-text>{pageParagraphs(card.text).map(paragraph => <p>{paragraph}</p>)}</div><a class="text-link" data-card-link href={safeHomeLink(card.href)} hidden={!safeHomeLink(card.href) || !card.button_label}>{card.button_label}</a></article>)}
+            {(section.cards ?? []).filter(card => card.visible !== false).map(card => <article class={numbered ? "card" : undefined}>
+              <b data-card-field="eyebrow" hidden={!card.eyebrow}>{card.eyebrow}</b>
+              <h3 data-card-field="title" hidden={!card.title}>{card.title}</h3>
+              <div data-card-text>{pageParagraphs(card.text).map(paragraph => <p>{paragraph}</p>)}</div>
+              {isBoard && <ul class="board-members" data-board-members>
+                {visibleBoardMembers(card.members).map(member => {
+                  const photo = heroImage(member.photo);
+                  return <li class="board-member">
+                    <span class="board-avatar" aria-hidden="true">
+                      <img data-member-photo src={photo || undefined} alt="" hidden={!photo} loading="lazy" decoding="async" />
+                      <span class="board-initials" data-member-initials hidden={!!photo}>{boardInitials(member.name)}</span>
+                    </span>
+                    <div class="board-member-copy">
+                      <strong data-member-name>{member.name}</strong>
+                      <span class="board-role" data-member-role hidden={!member.role}>{member.role}</span>
+                    </div>
+                  </li>;
+                })}
+              </ul>}
+              <a class="text-link" data-card-link href={safeHomeLink(card.href)} hidden={!safeHomeLink(card.href) || !card.button_label}>{card.button_label}</a>
+            </article>)}
           </div>
         </section>}
         {section.type === 'texto_imagem' && <section class="section page-text-image" data-tone={tone} data-image-position={section.image_position === 'left' ? 'left' : 'right'} data-has-image={image ? 'true' : 'false'}>
@@ -73,6 +94,19 @@ const sections = preview ? templates : visiblePageSections(data, allowed);
   .page-sections :global(:is([data-tone="navy"],[data-tone="blue"],[data-tone="teal"]) :is(.people article,.three-cards article) .text-link) {color:#325574}
   .page-sections :global(:is([data-tone="white"],[data-tone="cream"],[data-tone="soft"],[data-tone="gold"]) .schedule-list span) {color:var(--ink)}
   .page-sections :global(.three-cards .card b) {font:11px var(--font-site);color:#a87523;letter-spacing:1px}
+  .board-members {list-style:none;padding:0;margin:0}
+  .board-member {display:flex;align-items:center;gap:14px;padding-block:12px;min-width:0}
+  .board-member + .board-member {border-top:1px solid #d9d9d2}
+  .board-avatar {flex:0 0 auto;width:76px;height:86px;padding:4px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}
+  .board-avatar img {display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center}
+  .board-initials {font-weight:600;font-size:20px;letter-spacing:.03em;color:#62768a}
+  .board-member-copy {min-width:0;display:grid;gap:3px;line-height:1.35;overflow-wrap:anywhere}
+  .board-member-copy strong {font-size:16px;font-weight:650}
+  .board-role {font-size:13px;color:#516475}
+  @media(max-width:760px) {
+    .board-avatar {width:64px;height:73px}
+    .board-member {gap:12px}
+  }
   .page-simple-text h2 {white-space:pre-line}
   .page-simple-text[data-tone="teal"] :global([data-section-text] p) {max-width:500px;color:#dfe8ed}
   .page-sections :global([data-section-text] p),.page-sections :global([data-card-text] p) {white-space:pre-line}

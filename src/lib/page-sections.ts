@@ -1,4 +1,5 @@
 import type { HomeSection } from './home-sections';
+export type BoardMember = { name: string; role?: string; photo?: string; visible?: boolean };
 export type PageSection = HomeSection & {
   background?: string;
   hero_eyebrow?: string;
@@ -13,10 +14,11 @@ export type PageSection = HomeSection & {
   rows?: { label: string; value: string; visible?: boolean }[];
   notice?: string;
   submit_label?: string;
-  cards?: { eyebrow?: string; title?: string; text?: string; button_label?: string; href?: string; visible?: boolean }[];
+  cards?: { eyebrow?: string; title?: string; text?: string; button_label?: string; href?: string; visible?: boolean; members?: BoardMember[] }[];
 };
 export const commonPageSectionTypes = ['hero', 'texto_colunas', 'cartoes', 'texto_imagem', 'chamada', 'atividades', 'texto_simples'];
 const specialPageSectionTypes: Record<string, string[]> = {
+  clube: ['orgaos_sociais'],
   ginastica: ['horarios', 'pre_inscricao'],
   caca: ['zona_caca', 'agenda_caca'],
   socios: ['nova_adesao'],
@@ -46,11 +48,19 @@ export function pageBackground(value?: string, fallback = 'cream'): string {
 }
 export function defaultPageBackground(type: string): string {
   return ({
-    cartoes: 'soft', chamada: 'gold', atividades: 'navy', texto_imagem: 'white',
+    cartoes: 'soft', orgaos_sociais: 'soft', chamada: 'gold', atividades: 'navy', texto_imagem: 'white',
     horarios: 'blue', agenda_caca: 'soft', pre_inscricao: 'white', nova_adesao: 'white',
     formulario_contacto: 'white',
   } as Record<string, string>)[type] ?? 'cream';
 }
 export function pageParagraphs(text?: string): string[] {
   return (text ?? '').split(/\n\s*\n/).map(paragraph => paragraph.trim()).filter(Boolean);
+}
+export function visibleBoardMembers(members: unknown): BoardMember[] {
+  return Array.isArray(members) ? members.filter((member): member is BoardMember =>
+    member && typeof member === 'object' && typeof member.name === 'string' && member.name.trim() !== '' && member.visible !== false) : [];
+}
+export function boardInitials(name: string): string {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  return (words.length > 1 ? words[0][0] + words.at(-1)![0] : words[0]?.[0] ?? '').toLocaleUpperCase('pt-PT');
 }

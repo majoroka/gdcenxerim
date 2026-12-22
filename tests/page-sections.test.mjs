@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import yaml from 'js-yaml';
-import { pageBackground, pageParagraphs, pageSectionTypes, pageTypesFor, visiblePageSections } from '../src/lib/page-sections.ts';
+import { pageBackground, pageParagraphs, pageSectionTypes, pageTypesFor, visiblePageSections, visibleBoardMembers, boardInitials } from '../src/lib/page-sections.ts';
 
 test('Todos os tipos de secção são admitidos e os dados de cada um são mantidos', () => {
   const sections = pageSectionTypes.map(type => ({type, visible:true, title:'Exemplo', text:'Texto', background:'navy'}));
@@ -36,6 +36,15 @@ test('Os blocos especializados não aparecem noutras páginas', () => {
 test('Mapa, formulários e listas automáticas não são duplicados na página', () => {
   const sections = [{type:'zona_caca',visible:false},{type:'zona_caca',title:'Primeiro'},{type:'zona_caca',title:'Segundo'},{type:'hero'}];
   assert.deepEqual(visiblePageSections(sections, pageTypesFor('caca')), [sections[1],sections[3]]);
+});
+
+test('Elementos dos órgãos sociais preservam ordem e fotografias e podem ficar ocultos', () => {
+  const members = [{name:'Ana Exemplo',photo:'/foto.jpg'},{name:'Bruno Exemplo',visible:false},{name:'Célia Exemplo'}, {name:''}];
+  assert.deepEqual(visibleBoardMembers(members), [members[0], members[2]]);
+  assert.equal(boardInitials('  Ana Maria Exemplo '),'AE');
+  assert.equal(boardInitials('Célia'),'C');
+  assert.ok(pageTypesFor('clube').includes('orgaos_sociais'));
+  assert.ok(!pageTypesFor('ginastica').includes('orgaos_sociais'));
 });
 
 test('Todas as fichas de páginas usam os mesmos tipos de secção do respetivo componente', () => {

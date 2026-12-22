@@ -20,7 +20,7 @@
       "background": "cream"
     },
     {
-      "type": "cartoes",
+      "type": "orgaos_sociais",
       "visible": true,
       "eyebrow": "ÓRGÃOS SOCIAIS",
       "background": "soft",
@@ -29,19 +29,29 @@
           "visible": true,
           "eyebrow": "Direção",
           "title": "Presidência",
-          "text": "Luis Santos\n\nVasco Cabrita\n\nAntónio José"
+          "members": [
+            {"visible":true,"name":"Luis Santos"},
+            {"visible":true,"name":"Vasco Cabrita"},
+            {"visible":true,"name":"António José"}
+          ]
         },
         {
           "visible": true,
           "eyebrow": "Assembleia Geral",
           "title": "Mesa",
-          "text": "José Sequeira\n\nCélia Sequeira"
+          "members": [
+            {"visible":true,"name":"José Sequeira"},
+            {"visible":true,"name":"Célia Sequeira"}
+          ]
         },
         {
           "visible": true,
           "eyebrow": "Conselho Fiscal",
           "title": "Fiscalização",
-          "text": "José Manuel\n\nAntónio José"
+          "members": [
+            {"visible":true,"name":"José Manuel"},
+            {"visible":true,"name":"António José"}
+          ]
         }
       ]
     },
