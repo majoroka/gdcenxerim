@@ -15,5 +15,6 @@
   "subtitle": "Desde 10 de Julho de 1981",
   "subtitle_size": 11,
   "subtitle_weight": "Normal",
-  "subtitle_weight_mobile": "Normal"
+  "subtitle_weight_mobile": "Normal",
+  "text_alignment": "center"
 }
