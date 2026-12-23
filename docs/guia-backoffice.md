@@ -16,7 +16,7 @@ Abra **HOME → HOME — secções e heros**. Nesta ficha pode expandir cada sec
 
 Use **Adicionar Secções** para escolher entre **Destaques / Heros**, **Últimas notícias**, **Lista de ligações**, **Faixa de chamada** e **Texto e imagem**. Na secção de texto e imagem pode escrever um título e texto, escolher uma imagem opcional, o respetivo texto alternativo e a sua posição no computador, e acrescentar um botão com ligação opcional. No telemóvel os elementos ficam empilhados. Recomenda-se uma imagem de **1200 × 900 px** em WebP ou JPG, idealmente até 300 KB; a imagem é apresentada inteira.
 
-Em **Últimas notícias**, edite o título e o subtítulo. As notícias continuam a ser criadas na coleção **Notícias** e a secção mostra até quatro das mais recentes. Pode mover ou ocultar a secção sem alterar as notícias.
+Em **Últimas notícias**, edite o título e o subtítulo. As notícias são criadas em **Páginas do site → Todas as notícias → Artigos** e a secção mostra até quatro das mais recentes. Pode mover ou ocultar a secção sem alterar as notícias.
 
 Em **Destaques / Heros**, expanda **Heros** para editar os slides existentes ou adicionar outro. Cada hero tem título, texto curto, imagem para computador, texto do botão e ligação. Use, por exemplo, `/eventos` para ligar à agenda. Arraste os heros para os ordenar; desligue **Mostrar hero** para ocultar apenas um, ou **Mostrar** para ocultar toda a secção.
 
@@ -62,6 +62,8 @@ Confira as vistas **Computador** e **Telemóvel** antes de guardar. Os textos, c
 
 ## Notícias
 
+Abra **Páginas do site → Todas as notícias**. Em **Apresentação da página**, edite as secções e o hero da página de arquivo. Em **Artigos**, abra uma notícia existente ou clique em **Novo** para criar outra. Ao sair da edição regressa ao respetivo índice ou lista de artigos. Use **Voltar às notícias** e **Voltar a Páginas do site** para navegar entre os níveis.
+
 Preencha o título, a data, um resumo breve e o texto completo em **Corpo**. A página inicial mostra até quatro notícias, com a mais recente em destaque. O botão **Ler mais** abre a notícia completa, com a data, o resumo e o texto da ficha. A ligação **Ver todas as notícias** abre o arquivo completo, da notícia mais recente à mais antiga, com a miniatura à esquerda de cada notícia que tem imagem. As notícias sem imagem aparecem só com texto.
 
 - **Imagem opcional:** 1200 × 675 px (16:9), em WebP ou JPEG, idealmente até 250 KB. A miniatura no arquivo e a imagem na notícia completa preservam toda a fotografia, incluindo ficheiros de outras proporções. Na página inicial, os cartões podem recortar a imagem para preencher o espaço. Deixe margem à volta do assunto e mantenha rostos e texto importante junto ao centro, sobretudo se a notícia ficar no cartão maior.
@@ -96,7 +98,7 @@ Abra a ficha da página que quer atualizar. Em todas as páginas desta coleção
 - **Sócios:** hero, cartões de vantagens, formulário de adesão e informação sobre quotas.
 - **Contactos:** hero, contactos e formulário. A morada, o e-mail e o telefone continuam a ser editados em **Rodapé → Texto, contactos e redes sociais**.
 - **Eventos → Apresentação da página:** hero, lista de eventos (alimentada pelas fichas da Agenda) e multimédia.
-- **Todas as notícias:** hero e lista de notícias (alimentada pela coleção Notícias).
+- **Todas as notícias → Apresentação da página:** hero e lista de notícias (alimentada pelas fichas em **Artigos**).
 
 ### Tipos de secção
 
@@ -119,7 +121,7 @@ Escolha o **Enquadramento** separadamente para computador e telemóvel. **Preenc
 
 Em **Escurecimento do hero (%)**, 75 é o valor inicial; 0 não escurece a imagem e 100 aplica o escurecimento máximo. O efeito é mais intenso junto ao texto e torna-se gradualmente transparente para a direita. Confirme a leitura nas pré-visualizações de computador e telemóvel, pois uma imagem clara pode precisar de maior escurecimento.
 
-Cada ficha em **Notícias** também tem imagens e escurecimento próprios para o hero. A imagem principal da notícia é independente e continua a aparecer no artigo e nas listagens como antes; não é aplicada automaticamente ao hero. Se não selecionar nenhuma imagem de hero, mantém-se o fundo azul.
+Cada ficha em **Páginas do site → Todas as notícias → Artigos** também tem imagens e escurecimento próprios para o hero. A imagem principal da notícia é independente e continua a aparecer no artigo e nas listagens como antes; não é aplicada automaticamente ao hero. Se não selecionar nenhuma imagem de hero, mantém-se o fundo azul.
 
 Na ficha **Sócios**, os campos opcionais **IBAN** e **MB Way** estão em **Dados internos** e não são apresentados na página nem no rodapé. A página continua a encaminhar os pedidos sobre quotas para a secretaria.
 

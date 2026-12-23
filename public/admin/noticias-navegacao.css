@@ -1,0 +1,17 @@
+/* Em caso de falha do script, a coleção original permanece disponível. */
+body[data-noticias-navegacao] [role="treeitem"][data-label="Notícias"] { display: none; }
+body[data-noticias-inicio] #collection-container [role="toolbar"][aria-label="Lista de entradas"],
+body[data-noticias-inicio] #collection-container [role="group"][aria-label="Lista de entradas"],
+body[data-noticias-inicio] #collection-container button[aria-label="Criar nova entrada"],
+body[data-noticias-inicio] #collection-container button[aria-label="Eliminar entradas selecionadas"] { display: none; }
+.noticias-indice { display: none; }
+.noticias-paginas { display: none; padding: 8px 12px 20px; color: #155da8; font-weight: 600; }
+body[data-noticias-inicio] .noticias-paginas { display: inline-block; }
+body[data-noticias-inicio] .noticias-indice { display: block; border-top: 1px solid #c5c7c9; }
+.noticias-indice a { display: flex; align-items: center; min-height: 64px; padding: 0 32px; border-bottom: 1px solid #c5c7c9; color: inherit; font-size: 16px; text-decoration: none !important; }
+.noticias-indice a:hover { background: #e8ebee; }
+.noticias-indice a:focus-visible, .noticias-voltar a:focus-visible, .noticias-paginas:focus-visible { outline: 2px solid #1967d2; outline-offset: -2px; }
+.noticias-voltar { display: none; padding: 8px 0 16px; }
+body[data-noticias-artigos] .noticias-voltar { display: block; }
+.noticias-voltar a { display: inline-block; padding: 8px 12px; color: #155da8; font-weight: 600; }
+.noticias-voltar h3 { margin: 12px 0 0; font-size: 19px; }
