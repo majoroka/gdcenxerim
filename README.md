@@ -26,7 +26,7 @@ A vista de satélite usa apenas o processo 3437 da [camada «Zonas de caça» do
 
 O administrador acede a `/admin/` num navegador no Mac ou no Windows e inicia sessão com GitHub. O Sveltia CMS grava diretamente no ramo `main` as notícias, eventos, páginas do site, patrocinadores e restantes conteúdos configurados. As vistas de computador e telemóvel no editor mostram o aspeto do site e não exigem usar o backoffice num telemóvel.
 
-As instruções de edição e as recomendações de imagens estão em **Documentação → Guia de edição** e no [ficheiro do guia](docs/guia-backoffice.md). Atualize a secção correspondente do guia quando alterar um campo, uma pré-visualização ou a forma como um conteúdo é publicado.
+As instruções de edição e as recomendações de imagens estão em **Documentação**, organizadas por tema, e no [índice do guia](docs/guia-backoffice.md). Atualize a ficha correspondente quando alterar um campo, uma pré-visualização ou a forma como um conteúdo é publicado, e também a ficha **Dimensões recomendadas das imagens** quando mudar uma recomendação.
 
 O Sveltia usa o mesmo OAuth proxy do Worker (`/auth` e `/callback`) que o Decap usava. Não é necessário voltar a configurar o GitHub ou o Worker para migrar. Para configurar um novo ambiente, crie uma OAuth App no GitHub com a callback URL `https://<worker>.workers.dev/callback`, defina os segredos `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET` no Worker e atualize `base_url` em `public/admin/config.yml`.
 

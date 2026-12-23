@@ -627,9 +627,41 @@ collections:
     label: Documentação
     format: frontmatter
     files:
-      - name: guia-edicao
-        label: Guia de edição
-        file: docs/guia-backoffice.md
-        fields:
+      - name: guia-primeiros-passos
+        label: Primeiros passos e publicação
+        file: docs/guia/primeiros-passos.md
+        fields: &campos_guia
           - {label: Título, name: title, widget: string}
           - {label: Instruções, name: body, widget: markdown}
+      - name: guia-home
+        label: HOME — secções e heros
+        file: docs/guia/home.md
+        fields: *campos_guia
+      - name: guia-cabecalho
+        label: Cabeçalho
+        file: docs/guia/cabecalho.md
+        fields: *campos_guia
+      - name: guia-rodape
+        label: Rodapé e patrocinadores
+        file: docs/guia/rodape.md
+        fields: *campos_guia
+      - name: guia-paginas
+        label: Páginas do site
+        file: docs/guia/paginas.md
+        fields: *campos_guia
+      - name: guia-noticias
+        label: Notícias
+        file: docs/guia/noticias.md
+        fields: *campos_guia
+      - name: guia-eventos
+        label: Eventos e Agenda
+        file: docs/guia/eventos.md
+        fields: *campos_guia
+      - name: guia-biblioteca-imagens
+        label: Biblioteca de imagens e galerias
+        file: docs/guia/biblioteca-imagens.md
+        fields: *campos_guia
+      - name: guia-dimensoes-imagens
+        label: Dimensões recomendadas das imagens
+        file: docs/guia/dimensoes-imagens.md
+        fields: *campos_guia
