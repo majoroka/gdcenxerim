@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { resolveHeroLayout } from '../lib/hero-layout';
-import { safeHomeLink, visibleHomeHeroes, visibleHomeSections, type HomeSection } from '../lib/home-sections';
+import { resolveHeroColors, safeHomeLink, visibleHomeHeroes, visibleHomeSections, type HomeSection } from '../lib/home-sections';
 import homeConfig from '../data/home.json';
 const { preview = false } = Astro.props;
 // A pré-visualização precisa de modelos mesmo quando uma secção foi removida ou ocultada.
@@ -27,11 +27,13 @@ const newsDate = new Intl.DateTimeFormat('pt-PT', {
   <div class="home-sections">
   {homeSections.map((section) => { const slides = visibleHomeHeroes(section.slides); return <>
   {section.type === 'destaques' && section.visible !== false && slides.length > 0 && <section data-home-type="destaques" class="home-hero hero-slider" aria-label="Destaques do clube">
-    {slides.map((slide, index) => { const layout = resolveHeroLayout(slide); return <article class:list={['hero-slide', { 'is-active': index === 0 }]}
+    {slides.map((slide, index) => { const layout = resolveHeroLayout(slide); const colors = resolveHeroColors(slide.button_color); return <article class:list={['hero-slide', { 'is-active': index === 0 }]}
     data-fit-desktop={layout.fit_desktop} data-fit-mobile={layout.fit_mobile}
     data-vertical-desktop={layout.vertical_desktop} data-vertical-mobile={layout.vertical_mobile}
     data-align-desktop={layout.align_desktop} data-align-mobile={layout.align_mobile}
     style={{
+      '--hero-accent': colors.accent,
+      '--hero-button-ink': colors.ink,
       '--slide-image-desktop': slide.image ? `url(${JSON.stringify(slide.image)})` : undefined,
       '--slide-image-mobile': slide.image_mobile ? `url(${JSON.stringify(slide.image_mobile)})` : undefined,
       '--title-size-desktop': layout.title_size_desktop ? `${layout.title_size_desktop}px` : undefined,
@@ -42,7 +44,7 @@ const newsDate = new Intl.DateTimeFormat('pt-PT', {
       <div class="hero-copy"><p class="eyebrow">DESTAQUE</p><h1>{slide.title}</h1><p class="slide-summary" hidden={!slide.summary}>{slide.summary}</p><div class="actions" hidden={!slide.button_label || !safeHomeLink(slide.link)}><a class="button gold" href={safeHomeLink(slide.link)}>{slide.button_label}</a></div></div>
       <p class="hero-count"><span>{String(index + 1).padStart(2, '0')}</span><b> / {String(slides.length).padStart(2, '0')}</b></p>
     </article>})}
-    {(preview || slides.length > 1) && <div class="hero-controls" hidden={slides.length <= 1}><button class="hero-arrow" data-previous aria-label="Destaque anterior">←</button><div class="hero-dots" role="tablist" aria-label="Escolher destaque">{slides.map((_, index) => <button class={index === 0 ? 'is-active' : ''} data-slide-to={index} role="tab" aria-label={`Mostrar destaque ${index + 1}`} aria-selected={index === 0 ? 'true' : 'false'}></button>)}</div><button class="hero-arrow" data-next aria-label="Destaque seguinte">→</button></div>}
+    {(preview || slides.length > 1) && <div class="hero-controls" hidden={slides.length <= 1}><button class="hero-arrow" data-previous aria-label="Destaque anterior">←</button><div class="hero-dots" role="tablist" aria-label="Escolher destaque">{slides.map((slide, index) => <button class={index === 0 ? 'is-active' : ''} style={{ '--hero-accent': resolveHeroColors(slide.button_color).accent }} data-slide-to={index} role="tab" aria-label={`Mostrar destaque ${index + 1}`} aria-selected={index === 0 ? 'true' : 'false'}></button>)}</div><button class="hero-arrow" data-next aria-label="Destaque seguinte">→</button></div>}
   </section>}
   {section.type === 'noticias' && section.visible !== false && <section data-home-type="noticias" class="home-news" aria-label={section.title || 'Últimas notícias'}>
     <div class="home-news-inner">

@@ -12,7 +12,22 @@ function previewImage(path, getAsset) {
   return '';
 }
 
+// Keep in sync with resolveHeroColors in src/lib/home-sections.ts.
+function resolveHeroColors(value) {
+  const accent = typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : '#eebf62';
+  const [r, g, b] = [1, 3, 5].map(i => {
+    const channel = parseInt(accent.slice(i, i + 2), 16) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const ink = accent === '#eebf62' ? '#17263a' : luminance > 0.179 ? '#000000' : '#ffffff';
+  return { accent, ink };
+}
+
 function updateSlide(slide, data, image, mobileImage) {
+  const colors = resolveHeroColors(data.get('button_color'));
+  slide.style.setProperty('--hero-accent', colors.accent);
+  slide.style.setProperty('--hero-button-ink', colors.ink);
   for (const [property, url] of [['--slide-image-desktop', image], ['--slide-image-mobile', mobileImage]]) {
     if (url) slide.style.setProperty(property, `url(${JSON.stringify(url)})`);
     else slide.style.removeProperty(property);
@@ -346,7 +361,12 @@ const HomePreview = createClass({
               const controls = el.querySelector('.hero-controls');
               controls.hidden = slides.length < 2;
               const dots = controls.querySelector('.hero-dots');
-              dots.replaceChildren(...slides.map((_, i) => { const dot = node('button', i === index ? 'is-active' : ''); dot.tabIndex = -1; return dot; }));
+              dots.replaceChildren(...slides.map((slide, i) => {
+                const dot = node('button', i === index ? 'is-active' : '');
+                dot.style.setProperty('--hero-accent', resolveHeroColors(slide.get('button_color')).accent);
+                dot.tabIndex = -1;
+                return dot;
+              }));
             } else if (type === 'texto_imagem') {
               el = node('section', 'preview-text-image' + (section.get('image_position') === 'left' ? ' image-left' : ''));
               el.dataset.homeType = type;

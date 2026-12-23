@@ -45,6 +45,7 @@ collections:
                       - {label: Imagem para computador, name: image, widget: image, hint: "1920 × 900 px; WebP ou JPG, de preferência perto de 400 KB. Se não existir imagem para telemóvel, esta é usada nas duas vistas."}
                       - {label: Imagem para telemóvel, name: image_mobile, widget: image, required: false, hint: "1080 × 1800 px, WebP ou JPG. Procure ficar perto de 300 KB sem perder qualidade."}
                       - {label: Texto do botão, name: button_label, widget: string}
+                      - {label: Cor do botão e indicador, name: button_color, widget: color, default: "#eebf62", required: false, allowInput: true, enableAlpha: false, hint: "Escolha a cor do fundo do botão e do indicador ativo dos heros. O texto do botão ajusta o contraste automaticamente."}
                       - {label: Ligação do botão, name: link, widget: string, pattern: ['^(?:/(?![/\\])\S*|https://[^/\s]\S*)$', "Introduza um caminho do site ou uma ligação HTTPS, sem espaços."], hint: "Ex.: /eventos ou /atividades/ginastica"}
                       - {label: Apresentação, name: hero_layout, widget: hero-layout, required: false, default: {same_mobile: true}}
                       - {label: Origem, name: source, widget: hidden}

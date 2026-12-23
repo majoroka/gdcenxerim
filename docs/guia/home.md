@@ -12,6 +12,8 @@ Em **Últimas notícias**, edite o título e o subtítulo. As notícias são cri
 
 Em **Destaques / Heros**, expanda **Heros** para editar os slides existentes ou adicionar outro. Cada hero tem título, texto curto, imagem para computador, texto do botão e ligação. Use, por exemplo, `/eventos` para ligar à agenda. Arraste os heros para os ordenar; desligue **Mostrar hero** para ocultar apenas um, ou **Mostrar** para ocultar toda a secção.
 
+Em **Cor do botão e indicador**, escolha a cor do fundo do botão, através do seletor de cores ou do código hexadecimal. A mesma cor é usada no indicador ativo e no total de heros desse destaque. O texto do botão adapta-se automaticamente para manter o contraste. Sem uma cor definida, mantém-se o dourado original. A opção aplica-se ao computador e ao telemóvel.
+
 Compare o recorte e a leitura do texto nas vistas **Computador** e **Telemóvel** antes de guardar. Se escolher uma imagem para telemóvel, só muda a vista **Telemóvel**. Se a remover, essa vista volta a usar a imagem do computador. Não precisa de alterar os destaques já publicados.
 
 - **Imagem para computador (obrigatória):** para novas composições, recomendamos **1920 × 900 px**. As imagens existentes de 2400 × 1350 px continuam válidas. Prefira WebP, com cerca de 400 KB (referência máxima: 700 KB). Coloque o assunto principal mais à direita para deixar o texto legível à esquerda.

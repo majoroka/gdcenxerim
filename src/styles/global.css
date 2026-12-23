@@ -43,6 +43,9 @@ h1, h2 { letter-spacing: -.025em; }
 .hero-slide .hero-copy h1 { font-size: var(--hero-title-size); }
 .home-hero .hero-slide .hero-copy p:not(.eyebrow) { font-size: var(--hero-text-size); }
 .hero-slide .actions { justify-content: var(--hero-justify, flex-start); }
+.hero-slide .button.gold { background: var(--hero-accent, var(--gold)); color: var(--hero-button-ink, #17263a); }
+.hero-slide .hero-count b { color: var(--hero-accent, var(--gold)); }
+.hero-dots button.is-active { background: var(--hero-accent, var(--gold)); }
 @media (min-width: 761px) {
   .hero-slide[data-fit-desktop="contain"] { --hero-fit: contain; }
   .hero-slide[data-vertical-desktop="center"] { align-items: center; }
