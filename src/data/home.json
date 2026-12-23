@@ -11,6 +11,7 @@
           "image": "/uploads/destaques/sede-desktop.jpg",
           "image_mobile": "/uploads/destaques/sede-mobile.jpg",
           "button_label": "Conhecer",
+          "button_color": "#94e3fe",
           "link": "/eventos",
           "hero_layout": {
             "same_mobile": false,
@@ -35,6 +36,7 @@
           "image": "/uploads/destaques/h1-desktop.jpg",
           "image_mobile": "/uploads/destaques/h2-mobile.jpg",
           "button_label": "Ver horários",
+          "button_color": "#eebf62",
           "link": "/atividades/ginastica",
           "hero_layout": {
             "same_mobile": true,
@@ -50,6 +52,7 @@
           "summary": "Ser sócio é apoiar o desporto, a cultura e a comunidade do Enxerim.",
           "image": "/images/hero-enxerim.png",
           "button_label": "Conhecer vantagens",
+          "button_color": "#eebf62",
           "link": "/area-de-socios",
           "hero_layout": {
             "same_mobile": true
