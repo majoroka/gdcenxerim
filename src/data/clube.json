@@ -30,9 +30,20 @@
           "eyebrow": "Direção",
           "title": "Presidência",
           "members": [
-            {"visible":true,"name":"Luis Santos"},
-            {"visible":true,"name":"Vasco Cabrita"},
-            {"visible":true,"name":"António José"}
+            {
+              "visible": true,
+              "name": "Luis Santos",
+              "role": "Presidente",
+              "photo": "/uploads/eu-slb.png"
+            },
+            {
+              "visible": true,
+              "name": "Vasco Cabrita"
+            },
+            {
+              "visible": true,
+              "name": "António José"
+            }
           ]
         },
         {
@@ -40,8 +51,14 @@
           "eyebrow": "Assembleia Geral",
           "title": "Mesa",
           "members": [
-            {"visible":true,"name":"José Sequeira"},
-            {"visible":true,"name":"Célia Sequeira"}
+            {
+              "visible": true,
+              "name": "José Sequeira"
+            },
+            {
+              "visible": true,
+              "name": "Célia Sequeira"
+            }
           ]
         },
         {
@@ -49,8 +66,14 @@
           "eyebrow": "Conselho Fiscal",
           "title": "Fiscalização",
           "members": [
-            {"visible":true,"name":"José Manuel"},
-            {"visible":true,"name":"António José"}
+            {
+              "visible": true,
+              "name": "José Manuel"
+            },
+            {
+              "visible": true,
+              "name": "António José"
+            }
           ]
         }
       ]
