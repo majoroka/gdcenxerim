@@ -1,17 +1,102 @@
 {
   "sections": [
-    {"type":"hero","visible":true,"hero_eyebrow":"ATIVIDADES","hero_title":"Ginástica para crescer, aprender e ganhar confiança.","hero_intro":"Do primeiro salto ao treino de adultos: descubra o grupo que é certo para si."},
-    {"type":"cartoes","visible":true,"editor_name":"Escalões","background":"cream","card_style":"numbered","cards":[
-      {"eyebrow":"01","title":"Infantil","text":"Movimento, coordenação e alegria para os mais pequenos."},
-      {"eyebrow":"02","title":"Juvenil","text":"Técnica, disciplina e espírito de equipa."},
-      {"eyebrow":"03","title":"Adultos","text":"Bem-estar e treino adaptado ao seu ritmo."}
-    ]},
-    {"type":"horarios","visible":true,"eyebrow":"HORÁRIOS","title":"Treinar faz bem.","text":"Horários indicativos, sujeitos a confirmação no início da época.","background":"blue","rows":[
-      {"label":"Infantil","value":"Ter e Qui · 17:30"},
-      {"label":"Juvenil","value":"Ter e Qui · 18:30"},
-      {"label":"Adultos","value":"Seg e Qua · 19:30"}
-    ]},
-    {"type":"saraus","visible":true,"eyebrow":"GALERIA","title":"Saraus de ginástica","background":"cream","albums":[]},
-    {"type":"pre_inscricao","visible":true,"eyebrow":"PRÉ-INSCRIÇÃO","title":"Vamos conversar?","text":"Deixe-nos o seu contacto e a equipa da ginástica responde-lhe.","submit_label":"Enviar pedido","background":"white"}
+    {
+      "type": "hero",
+      "visible": true,
+      "hero_eyebrow": "ATIVIDADES",
+      "hero_title": "Ginástica para crescer, aprender e ganhar confiança.",
+      "hero_intro": "Do primeiro salto ao treino de adultos: descubra o grupo que é certo para si.",
+      "hero_fit_desktop": "cover",
+      "hero_fit_mobile": "cover",
+      "hero_overlay": 75
+    },
+    {
+      "type": "cartoes",
+      "visible": true,
+      "background": "cream",
+      "editor_name": "Escalões",
+      "card_style": "numbered",
+      "cards": [
+        {
+          "visible": true,
+          "eyebrow": "01",
+          "title": "Infantil",
+          "text": "Movimento, coordenação e alegria para os mais pequenos."
+        },
+        {
+          "visible": true,
+          "eyebrow": "02",
+          "title": "Juvenil",
+          "text": "Técnica, disciplina e espírito de equipa."
+        },
+        {
+          "visible": true,
+          "eyebrow": "03",
+          "title": "Adultos",
+          "text": "Bem-estar e treino adaptado ao seu ritmo."
+        }
+      ]
+    },
+    {
+      "type": "horarios",
+      "visible": true,
+      "eyebrow": "HORÁRIOS",
+      "title": "Treinar faz bem.",
+      "text": "Horários indicativos, sujeitos a confirmação no início da época.",
+      "background": "blue",
+      "rows": [
+        {
+          "visible": true,
+          "label": "Infantil",
+          "value": "Ter e Qui · 17:30"
+        },
+        {
+          "visible": true,
+          "label": "Juvenil",
+          "value": "Ter e Qui · 18:30"
+        },
+        {
+          "visible": true,
+          "label": "Adultos",
+          "value": "Seg e Qua · 19:30"
+        }
+      ]
+    },
+    {
+      "type": "saraus",
+      "visible": true,
+      "eyebrow": "GALERIA",
+      "title": "Saraus de ginástica",
+      "background": "cream",
+      "albums": [
+        {
+          "visible": true,
+          "title": "XI Sarau",
+          "date": "2026-12-25",
+          "cover": "/uploads/Polidesportivo3-em-Planta-Técnica-3D.jpg",
+          "order": "auto",
+          "photos": [
+            "/uploads/19122026-_MG_1211.jpg",
+            "/uploads/19122026-_MG_1221.jpg",
+            "/uploads/19122026-_MG_1243.jpg",
+            "/uploads/19122026-_MG_1253.jpg",
+            "/uploads/19122026-_MG_1260.jpg",
+            "/uploads/19122026-_MG_1270.jpg",
+            "/uploads/19122026-_MG_1273.jpg",
+            "/uploads/19122026-_MG_1284.jpg",
+            "/uploads/19122026-_MG_1298.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pre_inscricao",
+      "visible": true,
+      "eyebrow": "PRÉ-INSCRIÇÃO",
+      "title": "Vamos conversar?",
+      "text": "Deixe-nos o seu contacto e a equipa da ginástica responde-lhe.",
+      "background": "white",
+      "submit_label": "Enviar pedido"
+    }
   ]
 }
