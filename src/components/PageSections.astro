@@ -16,10 +16,11 @@ interface Props {
 }
 const { id, title, path, sections: data, preview = false, MapComponent, ArchiveComponent } = Astro.props;
 const allowed = pageTypesFor(id);
-const templates: PageSection[] = allowed.map(type => ({
+const visible = visiblePageSections(data, allowed);
+const sections: PageSection[] = preview ? allowed.map(type => ({
   type, rows: [{label: 'Item', value: 'Valor'}], cards: [{ title: 'Cartão', members: [{ name: 'Elemento' }] }], links: [{ label: 'Ligação', href: '/' }],
-}));
-const sections = preview ? templates : visiblePageSections(data, allowed);
+  ...(type === 'saraus' && { albums: visible.find(item => item.type === type)?.albums }),
+})) : visible;
 ---
 <BaseLayout title={title} preview={preview} previewPath={path}>
   <div class="page-sections">

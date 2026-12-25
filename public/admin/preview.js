@@ -465,7 +465,7 @@ function updateEditorialSections(body, sections, getAsset) {
   };
   const rendered = [];
   const seen = new Set();
-  const singleton = ['pre_inscricao', 'zona_caca', 'nova_adesao', 'formulario_contacto', 'lista_eventos', 'lista_noticias'];
+  const singleton = ['pre_inscricao', 'zona_caca', 'nova_adesao', 'formulario_contacto', 'lista_eventos', 'lista_noticias', 'saraus'];
   for (const section of sections ?? []) {
     const type = section.get('type');
     if (!Object.hasOwn(container._pageTemplates, type) || section.get('visible') === false) continue;
@@ -484,6 +484,46 @@ function updateEditorialSections(body, sections, getAsset) {
       const tone = section.get('background');
       block.dataset.tone = ['white', 'cream', 'soft', 'navy', 'gold', 'blue', 'teal'].includes(tone) ? tone : fallback;
       setFields(block, '[data-section-field]', 'sectionField', section);
+      if (type === 'saraus') {
+        block.hidden = true;
+        import('/admin/saraus.js').then(({ sarauAlbums }) => {
+          if (!block.isConnected) return;
+          const list = block.querySelector('.sarau-list');
+          const example = list.firstElementChild;
+          const draftName = url => {
+            if (URL.canParse(url) && new URL(url).origin === window.location.origin) {
+              return getAsset(url)?.fileObj?.name;
+            }
+          };
+          const albums = sarauAlbums(section.get('albums')?.toJS(), JSON.parse(list.dataset.photoOrder || '{}'), draftName);
+          list.replaceChildren(...albums.map((album, i) => {
+            const entry = example.cloneNode(true);
+            const year = entry.querySelector('h3');
+            year.textContent = album.year;
+            year.hidden = album.year === albums[i - 1]?.year;
+            entry.querySelector('h4').textContent = album.title;
+            const time = entry.querySelector('time');
+            time.textContent = album.day;
+            time.dateTime = album.date;
+            entry.querySelector('.sarau-meta span').textContent = album.count;
+            entry.querySelector('.sarau-cover').setAttribute('aria-label', 'Abrir álbum: ' + album.title);
+            entry.querySelector('.sarau-cover img').src = previewImage(album.cover, getAsset);
+            const tiles = entry.querySelector('.sarau-tiles');
+            const tile = tiles.firstElementChild;
+            tiles.replaceChildren(...album.photos.slice(0, 6).map((photo, index) => {
+              const thumb = tile.cloneNode(true);
+              thumb.setAttribute('aria-label', 'Abrir fotografia ' + (index + 1) + ' de ' + album.title);
+              thumb.querySelector('img').src = previewImage(photo, getAsset);
+              const more = thumb.querySelector('span');
+              more.hidden = index !== 5 || album.photos.length <= 6;
+              more.textContent = '+' + (album.photos.length - 6);
+              return thumb;
+            }));
+            return entry;
+          }));
+          block.hidden = !albums.length;
+        });
+      }
       setText(block.querySelector('[data-section-text]'), section.get('text'));
       setLink(block.querySelector('[data-section-link]'), section.get('button_label'), section.get('href'));
       if (type === 'texto_imagem') {

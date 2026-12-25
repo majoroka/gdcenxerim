@@ -11,6 +11,7 @@
       {"label":"Juvenil","value":"Ter e Qui · 18:30"},
       {"label":"Adultos","value":"Seg e Qua · 19:30"}
     ]},
+    {"type":"saraus","visible":true,"eyebrow":"GALERIA","title":"Saraus de ginástica","background":"cream","albums":[]},
     {"type":"pre_inscricao","visible":true,"eyebrow":"PRÉ-INSCRIÇÃO","title":"Vamos conversar?","text":"Deixe-nos o seu contacto e a equipa da ginástica responde-lhe.","submit_label":"Enviar pedido","background":"white"}
   ]
 }

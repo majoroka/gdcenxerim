@@ -1,6 +1,7 @@
 import type { HomeSection } from './home-sections';
 export type BoardMember = { name: string; role?: string; photo?: string; visible?: boolean };
 export type PageSection = HomeSection & {
+  albums?: import('./saraus.js').SarauAlbum[];
   background?: string;
   hero_eyebrow?: string;
   hero_title?: string;
@@ -19,7 +20,7 @@ export type PageSection = HomeSection & {
 export const commonPageSectionTypes = ['hero', 'texto_colunas', 'cartoes', 'texto_imagem', 'chamada', 'atividades', 'texto_simples'];
 const specialPageSectionTypes: Record<string, string[]> = {
   clube: ['orgaos_sociais'],
-  ginastica: ['horarios', 'pre_inscricao'],
+  ginastica: ['horarios', 'pre_inscricao', 'saraus'],
   caca: ['zona_caca', 'agenda_caca'],
   socios: ['nova_adesao'],
   contactos: ['formulario_contacto'],
@@ -27,7 +28,7 @@ const specialPageSectionTypes: Record<string, string[]> = {
   'hero-noticias': ['lista_noticias'],
 };
 export const pageSectionTypes = [...commonPageSectionTypes, ...Object.values(specialPageSectionTypes).flat()];
-export const singletonPageSectionTypes = ['pre_inscricao', 'zona_caca', 'nova_adesao', 'formulario_contacto', 'lista_eventos', 'lista_noticias'];
+export const singletonPageSectionTypes = ['pre_inscricao', 'zona_caca', 'nova_adesao', 'formulario_contacto', 'lista_eventos', 'lista_noticias', 'saraus'];
 export function pageTypesFor(id: string): string[] {
   return [...commonPageSectionTypes, ...(specialPageSectionTypes[id] ?? [])];
 }

@@ -33,6 +33,12 @@ test('Os blocos especializados não aparecem noutras páginas', () => {
   assert.deepEqual(visiblePageSections(sections, pageTypesFor('hero-noticias')).map(section => section.type), ['hero', 'lista_noticias']);
 });
 
+test('os saraus são exclusivos da Ginástica e a secção pode mudar de posição ou ficar oculta', () => {
+  const sections = [{type:'saraus', visible:false}, {type:'horarios'}, {type:'saraus'}, {type:'saraus'}, {type:'pre_inscricao'}];
+  assert.deepEqual(visiblePageSections(sections, pageTypesFor('ginastica')), [sections[1], sections[2], sections[4]]);
+  assert.deepEqual(visiblePageSections(sections, pageTypesFor('clube')), []);
+});
+
 test('Mapa, formulários e listas automáticas não são duplicados na página', () => {
   const sections = [{type:'zona_caca',visible:false},{type:'zona_caca',title:'Primeiro'},{type:'zona_caca',title:'Segundo'},{type:'hero'}];
   assert.deepEqual(visiblePageSections(sections, pageTypesFor('caca')), [sections[1],sections[3]]);

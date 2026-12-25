@@ -38,12 +38,13 @@ Em **Páginas do site → Todas as notícias**, encontram-se os acessos **Aprese
 
 ## Roadmap — biblioteca de imagens e galerias
 
-**Por implementar.** A migração para o Sveltia disponibiliza navegação por pastas e reutilização de imagens. A criação e a ordenação de álbuns no site continuam no roadmap.
+**Saraus de ginástica — implementado após validação do piloto local.** Em **Páginas do site → Ginástica → Secções → Saraus de ginástica**, cada álbum corresponde a um sarau. A secção começa vazia, sem as imagens de teste. Só aparece em `/atividades/ginastica/#saraus` quando houver pelo menos um álbum visível com nome, data válida e fotografias.
 
-- **Começar pelos saraus de ginástica:** organizar por ano e por evento, com um álbum por sarau. Para álbuns grandes, avaliar grupos opcionais por sessão ou atuação.
-- **Ordenar a galeria pública:** mostrar primeiro os álbuns mais recentes. Em cada álbum, permitir escolher a capa e reordenar as fotografias no backoffice, sem renomear nem mover ficheiros. Usar a data da fotografia quando disponível e o nome do ficheiro como alternativa para a ordem inicial.
-- **Gerir imagens no backoffice:** pesquisar e navegar por pastas, reutilizar sem duplicar e verificar as referências, incluindo as que estão fora do CMS, antes de eliminar um ficheiro.
-- **Experimentar com um álbum de teste:** usar apenas imagens de exemplo para validar capa, ordem e apresentação da galeria. Nenhuma imagem existente será movida ou eliminada nesta fase.
+O site agrupa os álbuns por ano, do mais recente para o mais antigo. A capa é independente da ordem das fotografias. A ordenação pode ser manual ou automática, por data de captura (EXIF) e, na falta desta, por nome do ficheiro. A compilação lê as datas das imagens locais sem alterar os originais. A pré-visualização usa o nome dos novos ficheiros até à próxima compilação.
+
+**Gestão de imagens:** o Sveltia permite pesquisar por nome, navegar por pastas e reutilizar imagens sem duplicar ficheiros. Antes de eliminar um ficheiro, verifique também as referências fora do CMS. Consulte [Biblioteca de imagens e galerias](docs/guia/biblioteca-imagens.md).
+
+**Por avaliar:** agrupar as fotografias de álbuns grandes por sessão ou atuação, de forma opcional.
 
 ## Deploy do frontend — Cloudflare Pages
 

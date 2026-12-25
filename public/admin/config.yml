@@ -470,6 +470,42 @@ collections:
                   - *texto_clube
                   - *fundo_clube
                   - &texto_envio {label: Texto do botão de envio, name: submit_label, widget: string, required: false}
+              - name: saraus
+                label: Saraus de ginástica
+                summary: "{{title}}"
+                fields:
+                  - *mostrar_seccao
+                  - {label: Texto pequeno, name: eyebrow, widget: string, required: false, default: Galeria}
+                  - {label: Título, name: title, widget: string, default: Saraus de ginástica}
+                  - *fundo_clube
+                  - label: Álbuns
+                    name: albums
+                    widget: list
+                    label_singular: Álbum
+                    collapsed: true
+                    required: false
+                    summary: "{{date}} · {{title}}"
+                    hint: "Crie um álbum por sarau. A data determina o ano e a ordem no site, do mais recente para o mais antigo."
+                    fields:
+                      - {label: Mostrar álbum, name: visible, widget: boolean, default: true}
+                      - {label: Nome do sarau, name: title, widget: string}
+                      - {label: Data do sarau, name: date, widget: datetime, type: date, format: "YYYY-MM-DD"}
+                      - {label: Capa, name: cover, widget: image, required: false, choose_url: false, hint: "Opcional. Escolha uma imagem em Recursos ou deixe em branco para usar a primeira fotografia."}
+                      - label: Ordem das fotografias
+                        name: order
+                        widget: select
+                        default: auto
+                        options:
+                          - {label: Automática, value: auto}
+                          - {label: Manual, value: manual}
+                        hint: "Automática: data de captura e, se faltar, nome do ficheiro. Para usar a ordem da lista abaixo, escolha Manual."
+                      - label: Fotografias
+                        name: photos
+                        widget: image
+                        multiple: true
+                        choose_url: false
+                        min: 1
+                        hint: "Pode selecionar várias imagens. Em modo manual, arraste as miniaturas ou use as setas. Remover da lista não apaga o ficheiro."
       - name: caca
         label: Caça
         file: src/data/caca.json

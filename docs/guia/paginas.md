@@ -9,7 +9,7 @@ Abra a ficha da página que quer atualizar. Em todas as páginas desta coleção
 ### Secções de cada página
 
 - **O Clube:** hero, História & Missão, Órgãos Sociais e Instalações.
-- **Ginástica:** hero, cartões dos escalões, horários editáveis e formulário de pré-inscrição.
+- **Ginástica:** hero, cartões dos escalões, horários editáveis, saraus de ginástica e formulário de pré-inscrição.
 - **Caça:** hero, zona de caça com mapa e próximas datas editáveis.
 - **Sócios:** hero, cartões de vantagens, formulário de adesão e informação sobre quotas.
 - **Contactos:** hero, contactos e formulário. A morada, o e-mail e o telefone continuam a ser editados em **Rodapé → Texto, contactos e redes sociais**.
@@ -21,6 +21,7 @@ Abra a ficha da página que quer atualizar. Em todas as páginas desta coleção
 - **Hero:** edite o texto pequeno, título, introdução, imagens, enquadramento e escurecimento nos campos descritos abaixo.
 - **Texto simples ou em duas colunas:** altere o título e texto; separe os parágrafos com uma linha em branco e, se quiser, acrescente uma ligação.
 - **Cartões:** edite individualmente cada cartão, incluindo o título e texto. Pode acrescentar, reordenar ou ocultar cartões; escolha o estilo compacto ou amplo.
+- **Saraus de ginástica (Ginástica):** em **Álbuns**, adicione um álbum por sarau, escolha a capa e ordene as fotografias. A galeria não aparece enquanto não houver um álbum visível com nome, data válida e fotografias. Consulte **Documentação → Biblioteca de imagens e galerias**.
 - **Órgãos sociais (O Clube):** expanda a secção e escolha Direção, Assembleia Geral ou Conselho Fiscal. Dentro de **Elementos**, adicione ou edite cada nome, cargo e fotografia opcional. Arraste os elementos ou os órgãos para mudar a ordem e desligue **Mostrar** para os ocultar. A fotografia aparece à esquerda do nome, numa moldura oval branca; sem fotografia aparecem as iniciais. Recomenda-se **600 × 700 px** em WebP ou JPG, de preferência com fundo branco e margem à volta do rosto. Os ficheiros originais não são recortados nem alterados. Confirme o enquadramento nas duas vistas.
 - **Texto e imagem:** escolha uma imagem opcional, o texto alternativo e a posição à esquerda ou à direita no computador. No telemóvel, os elementos ficam empilhados. Recomenda-se **1200 × 900 px** em WebP ou JPG; a imagem é apresentada inteira.
 - **Faixa de chamada e lista de ligações:** utilize-as para encaminhar o visitante para outras páginas. Use caminhos como `/contactos` ou endereços externos HTTPS.

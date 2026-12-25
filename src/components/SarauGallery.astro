@@ -1,0 +1,179 @@
+---
+import type { PageSection } from '../lib/page-sections';
+import { sarauAlbums } from '../lib/saraus.js';
+import { sarauDates } from '../lib/sarau-dates.js';
+
+interface Props { section: PageSection; tone: string; preview: boolean }
+const { section, tone, preview } = Astro.props;
+const visible = sarauAlbums(section.albums);
+const dates = await sarauDates(visible.flatMap(album => album.photos));
+// A pré-visualização só precisa da posição relativa, não dos metadados originais.
+const ranks = Object.fromEntries([...new Set(Object.values(dates))].sort().map((date, i) => [date, String(i).padStart(8, '0')]));
+const order = preview ? Object.fromEntries(Object.entries(dates).map(([file, date]) => [file, ranks[date]])) : undefined;
+const albums = preview
+  ? [{ title: '', date: '', year: '', day: '', count: '', cover: '', photos: [''] }]
+  : sarauAlbums(section.albums, dates);
+---
+{albums.length > 0 && <section id="saraus" class="section saraus" data-tone={tone} aria-labelledby="saraus-heading">
+  <p class="eyebrow" data-section-field="eyebrow" hidden={!section.eyebrow}>{section.eyebrow}</p>
+  <h2 id="saraus-heading" data-section-field="title">{section.title}</h2>
+  <div class="sarau-list" data-photo-order={preview ? JSON.stringify(order) : undefined}>
+    {albums.map((album, i) => <div class="sarau-entry" data-photos={!preview ? JSON.stringify(album.photos) : undefined}>
+      <h3 class="sarau-year" hidden={album.year === albums[i - 1]?.year}>{album.year}</h3>
+      <article class="sarau-card">
+        <a class="sarau-cover" href={album.photos[0]} data-photo="0" aria-label={'Abrir álbum: ' + album.title}>
+          <img src={album.cover || undefined} loading="lazy" decoding="async" alt="" />
+        </a>
+        <div class="sarau-info">
+          <p class="sarau-meta"><time datetime={album.date}>{album.day}</time><span>{album.count}</span></p>
+          <h4>{album.title}</h4>
+          <div class="sarau-tiles">
+            {album.photos.slice(0, 6).map((photo, index) => <a href={photo} data-photo={index}
+              aria-label={'Abrir fotografia ' + (index + 1) + ' de ' + album.title}>
+              <img src={photo || undefined} loading="lazy" decoding="async" alt="" />
+              <span hidden={index !== 5 || album.photos.length <= 6}>+{album.photos.length - 6}</span>
+            </a>)}
+          </div>
+          <a class="sarau-open" href={album.photos[0]} data-photo="0">Ver álbum <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>)}
+  </div>
+  {!preview && <dialog class="sarau-viewer" aria-labelledby="sarau-viewer-title">
+    <header>
+      <strong id="sarau-viewer-title"></strong>
+      <button type="button" aria-label="Fechar álbum" data-close autofocus>×</button>
+    </header>
+    <div class="sarau-stage"><img alt="" /></div>
+    <div class="sarau-toolbar">
+      <button type="button" aria-label="Fotografia anterior" data-prev>←</button>
+      <span aria-live="polite" aria-atomic="true"></span>
+      <button type="button" aria-label="Fotografia seguinte" data-next>→</button>
+    </div>
+    <div class="sarau-strip" aria-label="Fotografias do álbum" role="group"></div>
+  </dialog>}
+</section>}
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('#saraus');
+  const viewer = gallery?.querySelector<HTMLDialogElement>('dialog');
+  if (gallery && viewer && typeof viewer.showModal === 'function') {
+    const title = viewer.querySelector('strong')!;
+    const image = viewer.querySelector('img')!;
+    const counter = viewer.querySelector('.sarau-toolbar span')!;
+    const strip = viewer.querySelector<HTMLElement>('.sarau-strip')!;
+    const prev = viewer.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = viewer.querySelector<HTMLButtonElement>('[data-next]')!;
+    let photos: string[] = [];
+    let current = 0;
+    function show(index: number) {
+      current = (index + photos.length) % photos.length;
+      image.src = photos[current];
+      image.alt = title.textContent + ' — fotografia ' + (current + 1);
+      counter.textContent = (current + 1) + ' de ' + photos.length;
+      strip.querySelector('[aria-current]')?.removeAttribute('aria-current');
+      const selected = strip.children[current];
+      selected.setAttribute('aria-current', 'true');
+      if (!strip.hidden) selected.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    gallery.querySelectorAll<HTMLElement>('[data-photos]').forEach(entry => {
+      entry.addEventListener('click', event => {
+        const link = event.target instanceof Element && event.target.closest<HTMLElement>('[data-photo]');
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        photos = JSON.parse(entry.dataset.photos!);
+        title.textContent = entry.querySelector('h4')!.textContent;
+        prev.hidden = next.hidden = strip.hidden = photos.length < 2;
+        strip.replaceChildren(...photos.map((src, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.setAttribute('aria-label', 'Fotografia ' + (index + 1));
+          const thumbnail = new Image();
+          thumbnail.loading = 'lazy';
+          thumbnail.src = src;
+          thumbnail.alt = '';
+          button.appendChild(thumbnail);
+          button.onclick = () => show(index);
+          return button;
+        }));
+        viewer.showModal();
+        show(Number(link.dataset.photo));
+      });
+    });
+    viewer.querySelector('[data-close]')!.addEventListener('click', () => viewer.close());
+    prev.onclick = () => show(current - 1);
+    next.onclick = () => show(current + 1);
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    let startX = 0;
+    image.addEventListener('touchstart', event => { startX = event.touches[0].clientX; }, { passive: true });
+    image.addEventListener('touchend', event => {
+      const dx = event.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 60) show(current + (dx > 0 ? -1 : 1));
+    });
+    viewer.addEventListener('close', () => {
+      strip.replaceChildren();
+      image.removeAttribute('src');
+    });
+  }
+</script>
+
+<style is:global>
+  .saraus { --sarau-line: color-mix(in srgb, currentColor 20%, transparent); }
+  .saraus .eyebrow { text-transform: uppercase; }
+  .saraus h2, .sarau-card h4 { overflow-wrap: anywhere; }
+  .sarau-entry { margin-top: clamp(24px, 3vw, 44px); }
+  .sarau-year { display: flex; align-items: center; gap: 18px; margin: 0 0 20px; font-size: 19px; }
+  .sarau-year::after { content: ''; height: 1px; background: var(--sarau-line); flex: 1; }
+  .sarau-card { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 82px); align-items: center; }
+  .sarau-cover, .sarau-tiles a { position: relative; display: block; overflow: hidden; border-radius: 6px; background: var(--navy); aspect-ratio: 3 / 2; }
+  .sarau-cover { border-radius: 12px; }
+  .sarau-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .sarau-info { max-width: 470px; }
+  .sarau-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; font-weight: 500; margin: 0 0 12px; }
+  .sarau-meta span { border-left: 1px solid var(--sarau-line); padding-left: 12px; }
+  .sarau-info h4 { font-size: clamp(24px, 2.6vw, 44px); letter-spacing: -.03em; line-height: 1.12; margin: 0 0 24px; }
+  .sarau-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sarau-tiles span { position: absolute; inset: 0; display: grid; place-items: center; background: #07182f99; color: white; font-weight: 700; }
+  .sarau-open { margin-top: 20px; display: inline-flex; gap: 16px; align-items: center; border-bottom: 2px solid currentColor; padding-block: 4px; font-weight: 700; }
+  .sarau-open span { font-size: 22px; line-height: 1; }
+  .sarau-card a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sarau-card img, .sarau-open span { transition: transform .24s; }
+    .sarau-card a:hover img { transform: scale(1.035); }
+    .sarau-open:hover span { transform: translateX(5px); }
+  }
+  @media (max-width: 820px) {
+    .sarau-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .sarau-info { max-width: none; }
+    .sarau-info h4 { margin-bottom: 16px; }
+  }
+  html:has(.sarau-viewer[open]) { overflow: hidden; }
+  .sarau-viewer::backdrop { background: rgb(3 12 23 / .88); }
+  .sarau-viewer[open] {
+    display: flex; flex-direction: column; gap: 12px; width: min(1120px, 94vw); height: 92vh; height: 92dvh;
+    max-width: 100%; max-height: 100%; background: #07182f; color: white; border: 0; border-radius: 12px;
+    margin: auto; padding: 12px clamp(14px, 2vw, 28px) 20px;
+  }
+  .sarau-viewer header, .sarau-toolbar, .sarau-strip { display: flex; align-items: center; flex: none; gap: 12px; }
+  .sarau-viewer header { justify-content: space-between; line-height: 1.2; }
+  .sarau-viewer strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .sarau-viewer button { background: none; border: 1px solid #ffffff54; border-radius: 50%; color: white; width: 44px; height: 44px; padding: 0; cursor: pointer; font-size: 24px; flex: none; }
+  .sarau-viewer button:is(:hover, :focus-visible) { background: #ffffff20; outline: 2px solid white; }
+  .sarau-stage { flex: 1; min-height: 0; }
+  .sarau-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .sarau-toolbar { justify-content: center; font-variant-numeric: tabular-nums; gap: 24px; }
+  .sarau-strip { margin-inline: auto; max-width: 100%; overflow-x: auto; gap: 6px; padding: 4px; }
+  .sarau-strip button { width: 78px; height: 54px; border: 2px solid transparent; border-radius: 6px; overflow: hidden; }
+  .sarau-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sarau-strip [aria-current] { border-color: var(--gold); }
+  @media (max-width: 760px), (max-height: 520px) {
+    .sarau-viewer[open] { width: 100%; height: 100%; border-radius: 0; padding: 8px 12px max(12px, env(safe-area-inset-bottom)); gap: 6px; }
+    .sarau-strip button { width: 56px; height: 44px; }
+  }
+  @media (max-height: 460px) { .sarau-strip { display: none; } }
+</style>
