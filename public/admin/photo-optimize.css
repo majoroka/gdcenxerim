@@ -1,0 +1,15 @@
+.photo-optimize { display:grid; gap:10px; }
+.photo-optimize .photo-buttons { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.photo-optimize button { border:1px solid #87909a; padding:7px 12px; border-radius:4px; background:transparent; color:inherit; font:inherit; cursor:pointer; }
+.photo-optimize button:disabled {opacity:.5; cursor:default;}
+.photo-optimize button:focus-visible {outline:2px solid #1967d2;}
+.photo-optimize .photo-pick {padding:12px 16px; border:1px dashed #89939d; border-radius:6px; background:color-mix(in srgb,currentColor 4%,transparent);}
+.photo-optimize .photo-row {display:grid; grid-template-columns:24px 96px minmax(0,1fr); align-items:center; gap:12px; padding:10px; border:1px solid #9fa6ad; border-radius:5px;}
+.photo-optimize .photo-row.drag-over {outline:2px solid #1967d2;}
+.photo-optimize .photo-row img {width:96px; height:76px; object-fit:contain; background:color-mix(in srgb,currentColor 5%,transparent); border-radius:4px;}
+.photo-optimize .photo-label {overflow-wrap:anywhere; margin:0 0 7px; font-size:14px;}
+.photo-optimize .photo-detail {font-size:12px; margin:3px 0 7px;}
+.photo-optimize .photo-hint {font-size:13px; margin:0; opacity:.87;}
+.photo-optimize .photo-error {color:#b43a23; margin:0; overflow-wrap:anywhere;}
+.photo-optimize .photo-handle {cursor:grab; font-size:19px; text-align:center; }
+@media(max-width:500px){.photo-optimize .photo-row {grid-template-columns:16px 70px minmax(0,1fr);gap:8px;} .photo-optimize .photo-row img {width:70px;height:60px;} }

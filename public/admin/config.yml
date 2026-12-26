@@ -43,8 +43,8 @@ collections:
                       - {label: Mostrar hero, name: active, widget: boolean, default: true}
                       - {label: Título, name: title, widget: string}
                       - {label: Texto, name: summary, widget: text}
-                      - {label: Imagem para computador, name: image, widget: image, hint: "1920 × 900 px; WebP ou JPG, de preferência perto de 400 KB. Se não existir imagem para telemóvel, esta é usada nas duas vistas."}
-                      - {label: Imagem para telemóvel, name: image_mobile, widget: image, required: false, hint: "1080 × 1800 px, WebP ou JPG. Procure ficar perto de 300 KB sem perder qualidade."}
+                      - {label: Imagem para computador, name: image, widget: photo-optimized, photo_profile: hero, hint: "1920 × 900 px; WebP ou JPG. Otimização automática. Se não existir imagem para telemóvel, esta é usada nas duas vistas."}
+                      - {label: Imagem para telemóvel, name: image_mobile, widget: photo-optimized, photo_profile: hero-mobile, required: false, hint: "1080 × 1800 px, WebP ou JPG. Otimização automática."}
                       - {label: Texto do botão, name: button_label, widget: string}
                       - {label: Cor do botão e indicador, name: button_color, widget: color, default: "#eebf62", required: false, allowInput: true, enableAlpha: false, hint: "Escolha a cor do fundo do botão e do indicador ativo dos heros. O texto do botão ajusta o contraste automaticamente."}
                       - {label: Ligação do botão, name: link, widget: string, pattern: ['^(?:/(?![/\\])\S*|https://[^/\s]\S*)$', "Introduza um caminho do site ou uma ligação HTTPS, sem espaços."], hint: "Ex.: /eventos ou /atividades/ginastica"}
@@ -89,7 +89,7 @@ collections:
                   - {label: Texto pequeno, name: eyebrow, widget: string, required: false}
                   - {label: Título, name: title, widget: string}
                   - {label: Texto, name: text, widget: text, required: false}
-                  - {label: Imagem, name: image, widget: image, required: false, hint: "Recomendado 1200 × 900 px, em WebP ou JPG, idealmente até 300 KB. A imagem é apresentada inteira."}
+                  - {label: Imagem, name: image, widget: photo-optimized, photo_profile: section, required: false, hint: "Recomendado 1200 × 900 px. Otimização automática. A imagem é apresentada inteira."}
                   - {label: Descrição da imagem, name: image_alt, widget: string, required: false, hint: "Descreva a imagem; deixe vazio se for apenas decorativa."}
                   - label: Posição da imagem no computador
                     name: image_position
@@ -249,12 +249,13 @@ collections:
       - {label: Data, name: date, widget: datetime}
       - label: Imagem
         name: image
-        widget: image
+        widget: photo-optimized
+        photo_profile: news
         required: false
         hint: "1200 × 675 px (16:9), em WebP ou JPEG, idealmente até 250 KB. A imagem aparece inteira em Todas as notícias e na notícia completa. Na página inicial pode ser recortada: deixe margem à volta do assunto principal."
-      - &imagem_hero {label: Imagem do hero para computador, name: hero_image, widget: image, required: false, hint: "Opcional. 1920 × 900 px em WebP ou JPG. Sem imagens, mantém o fundo azul."}
+      - &imagem_hero {label: Imagem do hero para computador, name: hero_image, widget: photo-optimized, photo_profile: hero, required: false, hint: "Opcional. 1920 × 900 px em WebP ou JPG. Sem imagens, mantém o fundo azul."}
       - &enquadramento_hero {label: Enquadramento no computador, name: hero_fit_desktop, widget: select, options: [{label: Preencher, value: cover}, {label: Mostrar inteira, value: contain}], default: cover, hint: "Preencher pode recortar a imagem; mostrar inteira pode deixar margens azuis."}
-      - &imagem_hero_mobile {label: Imagem do hero para telemóvel, name: hero_image_mobile, widget: image, required: false, hint: "Opcional. 1080 × 1350 px em WebP ou JPG. Se ficar vazia, usa a imagem do computador."}
+      - &imagem_hero_mobile {label: Imagem do hero para telemóvel, name: hero_image_mobile, widget: photo-optimized, photo_profile: hero-mobile, required: false, hint: "Opcional. 1080 × 1350 px em WebP ou JPG. Se ficar vazia, usa a imagem do computador."}
       - &enquadramento_hero_mobile {label: Enquadramento no telemóvel, name: hero_fit_mobile, widget: select, options: [{label: Preencher, value: cover}, {label: Mostrar inteira, value: contain}], default: cover, hint: "Preencher pode recortar a imagem; mostrar inteira pode deixar margens azuis."}
       - &gradiente_hero {label: Escurecimento do hero (%), name: hero_overlay, widget: number, value_type: int, min: 0, max: 100, default: 75, required: false, hint: "0 é sem escurecimento; 100 é mais escuro. Confirme a leitura do texto nas duas vistas."}
       - {label: Resumo, name: summary, widget: text}
@@ -290,12 +291,13 @@ collections:
       - {label: Data do sarau, name: date, widget: datetime, type: date, format: "YYYY-MM-DD"}
       - label: Capa
         name: cover
-        widget: image
+        widget: photo-optimized
+        photo_profile: gallery
         required: false
         choose_url: false
         media_folder: /public/uploads/saraus/{{dirname}}
         public_folder: /uploads/saraus/{{dirname}}
-        hint: "Opcional. Use Recursos do campo para carregar na pasta do sarau. Para reutilizar imagens, escolha Recursos globais ou o ano correspondente."
+        hint: "Opcional. Carregue a imagem para a otimizar e guardar na pasta do sarau. Para reutilizar imagens, escolha Procurar."
       - label: Ordem das fotografias
         name: order
         widget: select
@@ -306,13 +308,14 @@ collections:
         hint: "Automática: data de captura e, se faltar, nome do ficheiro. Manual: segue a ordem da lista abaixo."
       - label: Fotografias
         name: photos
-        widget: image
+        widget: photo-optimized
+        photo_profile: gallery
         multiple: true
         choose_url: false
         media_folder: /public/uploads/saraus/{{dirname}}
         public_folder: /uploads/saraus/{{dirname}}
         min: 1
-        hint: "Preencha o nome e a data. Em Procurar → Recursos do campo → Carregar, as fotografias novas ficam na pasta do sarau, por ano. Para reutilizar imagens, escolha Recursos globais ou o ano correspondente."
+        hint: "Preencha o nome e a data. Carregue as fotografias: são otimizadas e guardadas na pasta do sarau, por ano, conservando a data de captura. Para reutilizar imagens, escolha Procurar."
   - name: paginas
     label: Páginas do site
     files:
@@ -387,7 +390,7 @@ collections:
                   - *titulo_clube
                   - *texto_clube
                   - *fundo_clube
-                  - {label: Imagem, name: image, widget: image, required: false, hint: "1200 × 900 px em WebP ou JPG. A imagem é apresentada inteira."}
+                  - {label: Imagem, name: image, widget: photo-optimized, photo_profile: section, required: false, hint: "1200 × 900 px em WebP ou JPG. A imagem é apresentada inteira."}
                   - {label: Descrição da imagem, name: image_alt, widget: string, required: false}
                   - {label: Posição da imagem no computador, name: image_position, widget: select, default: right, options: [{label: À direita, value: right}, {label: À esquerda, value: left}]}
                   - *botao_clube
@@ -463,7 +466,7 @@ collections:
                           - *mostrar_seccao
                           - {label: Nome, name: name, widget: string}
                           - {label: Cargo, name: role, widget: string, required: false}
-                          - {label: Fotografia, name: photo, widget: image, required: false, hint: "Recomendado 600 × 700 px em WebP ou JPG. De preferência fundo branco, deixando margem à volta do rosto. Sem fotografia, aparecem as iniciais."}
+                          - {label: Fotografia, name: photo, widget: photo-optimized, photo_profile: person, required: false, hint: "Recomendado 600 × 700 px em WebP ou JPG. De preferência fundo branco, deixando margem à volta do rosto. Sem fotografia, aparecem as iniciais."}
                       - *botao_clube
                       - *url_clube
       - name: ginastica

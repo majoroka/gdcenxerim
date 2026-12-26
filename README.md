@@ -36,15 +36,25 @@ A migração não altera os caminhos dos conteúdos ou das imagens. Depois da pu
 
 Em **Páginas do site → Todas as notícias**, encontram-se os acessos **Apresentação da página** e **Artigos**, com regresso ao índice e à lista de páginas. A organização segue o mesmo princípio de Eventos, foi validada num piloto local e preserva as fichas, imagens, datas, ligações públicas, secções e pré-visualizações existentes.
 
-## Roadmap — biblioteca de imagens e galerias
+## Roadmap
 
-**Saraus de ginástica — arquivo implementado após validação do piloto local.** Cada sarau tem a sua ficha em **Páginas do site → Ginástica → Saraus de ginástica**. As novas imagens carregadas através de Recursos do campo ficam em `public/uploads/saraus/ano/data-nome-do-sarau/`; imagens anteriores são reutilizadas pelos caminhos existentes. A compilação gera os atalhos da biblioteca por ano. A página apresenta os três álbuns recentes por defeito, com ligação ao arquivo completo e filtro por ano.
+### Biblioteca de imagens e galerias (implementado)
+
+**Saraus de ginástica — arquivo implementado após validação do piloto local.** Cada sarau tem a sua ficha em **Páginas do site → Ginástica → Saraus de ginástica**. As novas imagens carregadas no campo Fotografias ficam em `public/uploads/saraus/ano/data-nome-do-sarau/`; imagens anteriores são reutilizadas pelos caminhos existentes. A compilação gera os atalhos da biblioteca por ano. A página apresenta os três álbuns recentes por defeito, com ligação ao arquivo completo e filtro por ano.
 
 O arquivo apresenta os álbuns do mais recente para o mais antigo e permite filtrar por ano e mostrar mais álbuns. Cada sarau tem uma página própria. A capa é independente da ordem das fotografias. A ordenação pode ser manual ou automática, por data de captura (EXIF) e, na falta desta, por nome do ficheiro. A compilação lê as datas das imagens locais sem alterar os originais. A pré-visualização usa o nome dos novos ficheiros até à próxima compilação.
 
 **Gestão de imagens:** o Sveltia permite pesquisar por nome, navegar por pastas e reutilizar imagens sem duplicar ficheiros. Antes de eliminar um ficheiro, verifique também as referências fora do CMS. Consulte [Biblioteca de imagens e galerias](docs/guia/biblioteca-imagens.md).
 
-**Por avaliar:** agrupar as fotografias de álbuns grandes por sessão ou atuação, de forma opcional.
+**Otimização automática no carregamento — implementada:** os campos de fotografia dos heros, notícias, secções, órgãos sociais e saraus preparam novas imagens localmente no navegador, de acordo com o tipo de utilização. A versão otimizada conserva a data de captura EXIF para a ordenação das galerias. Os ficheiros existentes, os logótipos, a organização das pastas e as pré-visualizações mantêm-se. Consulte [Dimensões recomendadas das imagens](docs/guia/dimensoes-imagens.md).
+
+### Próximas etapas
+
+- **Miniaturas e carregamento das galerias:** avaliar a geração automática de versões próprias para capas e miniaturas leves, com carregamento progressivo e imagens ajustadas ao tamanho do ecrã. As nove fotografias atualmente associadas ao XI Sarau são provisórias e de teste (cerca de 37,6 MB no total); serão substituídas pelo clube por imagens mais leves. Verificar as referências antes de remover os ficheiros substituídos.
+- **Galerias de grandes saraus:** avaliar o agrupamento opcional das fotografias por sessão ou atuação, sem alterar a organização dos álbuns mais pequenos.
+- **Galerias das restantes atividades e eventos:** reutilizar a organização por álbum, ano e evento validada nos saraus, adaptando-a à navegação e às necessidades de cada atividade.
+- **Área de sócios e área reservada:** rever a organização das páginas, os percursos dos utilizadores e as funcionalidades de adesão, acesso e gestão de conta antes de definir as melhorias a implementar.
+- **Experiência em telemóvel:** fazer uma revisão transversal da navegação, legibilidade, enquadramento das imagens, formulários e galerias, com pré-visualização e testes nos principais tamanhos de ecrã.
 
 ## Deploy do frontend — Cloudflare Pages
 

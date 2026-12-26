@@ -26,6 +26,21 @@ Dimensões aconselhadas, em píxeis (largura × altura). Os valores de peso são
 - **Logótipo do clube:** cerca de 512 px no lado maior · PNG ou WebP transparente · menos de 150 KB.
 - **Logótipo de patrocinador:** cerca de 512 px no lado maior · PNG ou WebP transparente · idealmente até 150 KB.
 
+### Otimização automática no carregamento
+
+O backoffice prepara as fotografias novas nos campos próprios, com preferência por WebP e os seguintes perfis. As dimensões acima continuam a ser as recomendadas para compor a imagem.
+
+| Tipo de fotografia | Lado maior (máximo na otimização) | Qualidade WebP |
+|---|---:|---:|
+| Hero de computador | 2560 px | 85% |
+| Hero de telemóvel | 1800 px | 85% |
+| Capa e fotografias dos saraus | 1920 px | 82% |
+| Imagem principal de notícia | 1200 px | 82% |
+| Texto e imagem | 1600 px | 82% |
+| Retrato dos órgãos sociais | 800 px | 85% |
+
+O peso final varia com o pormenor da imagem. O navegador pode manter o formato original ou o ficheiro intacto se uma conversão segura não reduzir o peso. A otimização não amplia imagens nem as recorta, conserva a data de captura EXIF e não altera as imagens existentes. Os logótipos ficam fora deste processo.
+
 ### Enquadramento e recorte
 
 A opção **Preencher** pode cortar parte da imagem consoante a proporção do ecrã. Deixe margem à volta dos elementos importantes. **Mostrar inteira** preserva toda a imagem, podendo deixar margens. Confirme ambas as vistas antes de guardar. Os ficheiros originais não são redimensionados ou recortados por estas opções.
