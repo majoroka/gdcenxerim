@@ -19,7 +19,6 @@ const allowed = pageTypesFor(id);
 const visible = visiblePageSections(data, allowed);
 const sections: PageSection[] = preview ? allowed.map(type => ({
   type, rows: [{label: 'Item', value: 'Valor'}], cards: [{ title: 'Cartão', members: [{ name: 'Elemento' }] }], links: [{ label: 'Ligação', href: '/' }],
-  ...(type === 'saraus' && { albums: visible.find(item => item.type === type)?.albums }),
 })) : visible;
 ---
 <BaseLayout title={title} preview={preview} previewPath={path}>

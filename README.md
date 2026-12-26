@@ -38,9 +38,9 @@ Em **Páginas do site → Todas as notícias**, encontram-se os acessos **Aprese
 
 ## Roadmap — biblioteca de imagens e galerias
 
-**Saraus de ginástica — implementado após validação do piloto local.** Em **Páginas do site → Ginástica → Secções → Saraus de ginástica**, cada álbum corresponde a um sarau. A secção começa vazia, sem as imagens de teste. Só aparece em `/atividades/ginastica/#saraus` quando houver pelo menos um álbum visível com nome, data válida e fotografias.
+**Saraus de ginástica — arquivo implementado após validação do piloto local.** Cada sarau tem a sua ficha em **Páginas do site → Ginástica → Saraus de ginástica**. As novas imagens carregadas através de Recursos do campo ficam em `public/uploads/saraus/ano/data-nome-do-sarau/`; imagens anteriores são reutilizadas pelos caminhos existentes. A compilação gera os atalhos da biblioteca por ano. A página apresenta os três álbuns recentes por defeito, com ligação ao arquivo completo e filtro por ano.
 
-O site agrupa os álbuns por ano, do mais recente para o mais antigo. A capa é independente da ordem das fotografias. A ordenação pode ser manual ou automática, por data de captura (EXIF) e, na falta desta, por nome do ficheiro. A compilação lê as datas das imagens locais sem alterar os originais. A pré-visualização usa o nome dos novos ficheiros até à próxima compilação.
+O arquivo apresenta os álbuns do mais recente para o mais antigo e permite filtrar por ano e mostrar mais álbuns. Cada sarau tem uma página própria. A capa é independente da ordem das fotografias. A ordenação pode ser manual ou automática, por data de captura (EXIF) e, na falta desta, por nome do ficheiro. A compilação lê as datas das imagens locais sem alterar os originais. A pré-visualização usa o nome dos novos ficheiros até à próxima compilação.
 
 **Gestão de imagens:** o Sveltia permite pesquisar por nome, navegar por pastas e reutilizar imagens sem duplicar ficheiros. Antes de eliminar um ficheiro, verifique também as referências fora do CMS. Consulte [Biblioteca de imagens e galerias](docs/guia/biblioteca-imagens.md).
 

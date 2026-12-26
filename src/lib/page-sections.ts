@@ -1,7 +1,7 @@
 import type { HomeSection } from './home-sections';
 export type BoardMember = { name: string; role?: string; photo?: string; visible?: boolean };
 export type PageSection = HomeSection & {
-  albums?: import('./saraus.js').SarauAlbum[];
+  album_limit?: number;
   background?: string;
   hero_eyebrow?: string;
   hero_title?: string;

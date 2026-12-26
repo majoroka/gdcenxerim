@@ -97,7 +97,8 @@ const links = (menu.items ?? [])
         hidden={!links.length}
       >
         {links.map(({ label, href, highlight }) => {
-          const current = href.replace(/\/+$/, '') === pathname;
+          const current = href.replace(/\/+$/, '') === pathname ||
+            (href.replace(/\/+$/, '') === '/atividades/ginastica' && pathname.startsWith('/atividades/ginastica/saraus'));
           return (
             <a class:list={{ active: current, 'account-link': highlight }} href={href} aria-current={current ? 'page' : undefined}>
               {label}

@@ -1,0 +1,9 @@
+---
+import SarauAlbumPage from '../../../../components/SarauAlbumPage.astro';
+import { publishedSaraus } from '../../../../lib/sarau-archive';
+export async function getStaticPaths() {
+  return (await publishedSaraus()).map(album => ({ params: { id: album.id }, props: { album } }));
+}
+const { album } = Astro.props;
+---
+<SarauAlbumPage album={album} />

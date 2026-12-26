@@ -1,6 +1,32 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { sarauAlbums } from '../src/lib/saraus.js';
+import { readFileSync } from 'node:fs';
+import yaml from 'js-yaml';
+import { sarauAlbums, sarauLimit } from '../src/lib/saraus.js';
+
+test('a apresentação compacta usa três álbuns por defeito e no máximo seis', () => {
+  assert.equal(sarauLimit(undefined), 3);
+  assert.equal(sarauLimit(2), 2);
+  assert.equal(sarauLimit(100), 6);
+  assert.equal(sarauLimit(0), 1);
+});
+
+test('as fichas independentes guardam novos ficheiros no ano e na pasta do sarau', () => {
+  const config = yaml.load(readFileSync(new URL('../public/admin/config.yml', import.meta.url), 'utf8'));
+  const collection = config.collections.find(item => item.name === 'saraus');
+  assert.equal(collection.path, '{{year}}/{{slug}}/index');
+  assert.equal(collection.folder, 'src/data/saraus');
+  for (const name of ['cover', 'photos']) {
+    const field = collection.fields.find(item => item.name === name);
+    assert.equal(field.media_folder, '/public/uploads/saraus/{{dirname}}');
+    assert.equal(field.public_folder, '/uploads/saraus/{{dirname}}');
+  }
+  assert.equal(collection.fields.find(item => item.name === 'photos').multiple, true);
+  const page = config.collections.find(item => item.name === 'paginas').files.find(item => item.name === 'ginastica');
+  const section = page.fields.find(item => item.name === 'sections').types.find(item => item.name === 'saraus');
+  assert.equal(section.fields.some(item => item.name === 'albums'), false);
+  assert.equal(section.fields.find(item => item.name === 'album_limit').default, 3);
+});
 
 const one = '/uploads/saraus/foto-1.jpg';
 const two = '/uploads/saraus/foto-2.jpg';

@@ -1,0 +1,13 @@
+body[data-saraus-nav] [role="treeitem"][data-label="Ginástica"] { display:none; }
+body[data-saraus-index] #collection-container [role="toolbar"][aria-label="Lista de entradas"],
+body[data-saraus-index] #collection-container [role="group"][aria-label="Lista de entradas"],
+body[data-saraus-index] #collection-container button[aria-label="Criar nova entrada"],
+body[data-saraus-index] #collection-container button[aria-label="Eliminar entradas selecionadas"] {display:none;}
+.saraus-index,.saraus-list-back {display:none;}
+body[data-saraus-index] .saraus-index,body[data-saraus-lista] .saraus-list-back {display:block;}
+.saraus-back {display:inline-block; padding:8px 12px 20px; color:#155da8; font-weight:600;}
+.saraus-choice {display:flex; align-items:center; min-height:64px; padding:0 32px; border-block-end:1px solid #c5c7c9; color:inherit; font-size:16px; text-decoration:none!important;}
+.saraus-choice:nth-child(2) {border-block-start:1px solid #c5c7c9;}
+.saraus-choice:hover {background:#e8ebee;}
+.saraus-nav a:focus-visible {outline:2px solid #1967d2;}
+.saraus-list-back h3 { margin:0 12px 12px; font-size:19px; }

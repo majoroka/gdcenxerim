@@ -3,6 +3,11 @@
 const byName = new Intl.Collator('pt-PT', { numeric: true, sensitivity: 'base' });
 const displayDate = new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 
+/** @param {unknown} value */
+export function sarauLimit(value) {
+  return typeof value === 'number' && Number.isInteger(value) ? Math.min(6, Math.max(1, value)) : 3;
+}
+
 /** @param {string} path */
 function fileName(path) {
   const name = path.split('/').pop() || '';

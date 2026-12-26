@@ -1,0 +1,34 @@
+---
+import { sarauPath, type PublishedSarau } from '../lib/sarau-archive';
+interface Props { albums: PublishedSarau[]; limit?: number; preview?: boolean }
+const { albums, limit, preview = false } = Astro.props;
+---
+<div class="sarau-card-grid">
+  {albums.map((album, index) => <article class="sarau-tile" data-sarau-year={album.year} hidden={limit !== undefined && index >= limit}>
+    <a class="sarau-tile-link" href={sarauPath(album.id)} aria-label={'Ver álbum: ' + album.title}>
+      <div class="sarau-tile-image"><img src={album.cover} alt="" loading={preview ? 'eager' : 'lazy'} decoding="async" /></div>
+      <div class="sarau-tile-text">
+        <p class="sarau-tile-date"><time datetime={album.date}>{album.day} · {album.year}</time> <span>{album.count}</span></p>
+        <h3>{album.title}</h3>
+        <span class="sarau-tile-action">Ver álbum <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </article>)}
+</div>
+<style is:global>
+  .sarau-card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2.4vw,36px); }
+  .sarau-tile { min-width:0; border:1px solid color-mix(in srgb,currentColor 15%,transparent); border-radius:12px; overflow:hidden; }
+  .sarau-tile[hidden] { display:none!important; }
+  .sarau-tile-link { display:block; height:100%; color:inherit; text-decoration:none; }
+  .sarau-tile-image { aspect-ratio:3/2; background:var(--navy); overflow:hidden; }
+  .sarau-tile-image img { width:100%; height:100%; display:block; object-fit:cover; }
+  .sarau-tile-text { padding:clamp(16px,2vw,26px); }
+  .sarau-tile-date { display:flex; flex-wrap:wrap; gap:5px 13px; font-size:13px; margin:0 0 11px; opacity:.87; }
+  .sarau-tile-date span { border-left:1px solid currentColor; padding-left:12px; }
+  .sarau-tile h3 { margin:0 0 18px; font-size:clamp(21px,2.1vw,30px); line-height:1.15; overflow-wrap:anywhere; letter-spacing:-.03em; }
+  .sarau-tile-action { display:flex; align-items:center; gap:10px; font-size:15px; font-weight:650; }
+  .sarau-tile-link:focus-visible { outline:3px solid currentColor; outline-offset:-4px; }
+  @media(prefers-reduced-motion:no-preference) { .sarau-tile-image img {transition:transform .28s;} .sarau-tile-link:hover img {transform:scale(1.045);} }
+  @media(max-width:850px) { .sarau-card-grid {grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media(max-width:560px) { .sarau-card-grid {grid-template-columns:1fr;} }
+</style>

@@ -7,6 +7,7 @@ backend:
   auth_endpoint: auth
 media_folder: public/uploads
 public_folder: /uploads
+# saraus-anos: os atalhos da biblioteca são gerados na compilação.
 output:
   omit_empty_optional_fields: true
 collections:
@@ -269,6 +270,49 @@ collections:
       - {label: Categoria, name: category, widget: string, default: Agenda}
       - {label: Resumo, name: summary, widget: text}
       - {label: Descrição, name: body, widget: markdown, required: false}
+  - name: saraus
+    label: Ginástica
+    folder: src/data/saraus
+    create: true
+    format: json
+    extension: json
+    slug: "{{month}}-{{day}}-{{slug}}"
+    path: "{{year}}/{{slug}}/index"
+    media_folder: /public/uploads/saraus/{{dirname}}
+    public_folder: /uploads/saraus/{{dirname}}
+    summary: "{{title}} · {{date}}"
+    sortable_fields:
+      - {field: date, default_sort: desc}
+      - title
+    fields:
+      - {label: Mostrar álbum, name: visible, widget: boolean, default: true}
+      - {label: Nome do sarau, name: title, widget: string}
+      - {label: Data do sarau, name: date, widget: datetime, type: date, format: "YYYY-MM-DD"}
+      - label: Capa
+        name: cover
+        widget: image
+        required: false
+        choose_url: false
+        media_folder: /public/uploads/saraus/{{dirname}}
+        public_folder: /uploads/saraus/{{dirname}}
+        hint: "Opcional. Use Recursos do campo para carregar na pasta do sarau. Para reutilizar imagens, escolha Recursos globais ou o ano correspondente."
+      - label: Ordem das fotografias
+        name: order
+        widget: select
+        default: auto
+        options:
+          - {label: Automática, value: auto}
+          - {label: Manual, value: manual}
+        hint: "Automática: data de captura e, se faltar, nome do ficheiro. Manual: segue a ordem da lista abaixo."
+      - label: Fotografias
+        name: photos
+        widget: image
+        multiple: true
+        choose_url: false
+        media_folder: /public/uploads/saraus/{{dirname}}
+        public_folder: /uploads/saraus/{{dirname}}
+        min: 1
+        hint: "Preencha o nome e a data. Em Procurar → Recursos do campo → Carregar, as fotografias novas ficam na pasta do sarau, por ano. Para reutilizar imagens, escolha Recursos globais ou o ano correspondente."
   - name: paginas
     label: Páginas do site
     files:
@@ -478,34 +522,7 @@ collections:
                   - {label: Texto pequeno, name: eyebrow, widget: string, required: false, default: Galeria}
                   - {label: Título, name: title, widget: string, default: Saraus de ginástica}
                   - *fundo_clube
-                  - label: Álbuns
-                    name: albums
-                    widget: list
-                    label_singular: Álbum
-                    collapsed: true
-                    required: false
-                    summary: "{{date}} · {{title}}"
-                    hint: "Crie um álbum por sarau. A data determina o ano e a ordem no site, do mais recente para o mais antigo."
-                    fields:
-                      - {label: Mostrar álbum, name: visible, widget: boolean, default: true}
-                      - {label: Nome do sarau, name: title, widget: string}
-                      - {label: Data do sarau, name: date, widget: datetime, type: date, format: "YYYY-MM-DD"}
-                      - {label: Capa, name: cover, widget: image, required: false, choose_url: false, hint: "Opcional. Escolha uma imagem em Recursos ou deixe em branco para usar a primeira fotografia."}
-                      - label: Ordem das fotografias
-                        name: order
-                        widget: select
-                        default: auto
-                        options:
-                          - {label: Automática, value: auto}
-                          - {label: Manual, value: manual}
-                        hint: "Automática: data de captura e, se faltar, nome do ficheiro. Para usar a ordem da lista abaixo, escolha Manual."
-                      - label: Fotografias
-                        name: photos
-                        widget: image
-                        multiple: true
-                        choose_url: false
-                        min: 1
-                        hint: "Pode selecionar várias imagens. Em modo manual, arraste as miniaturas ou use as setas. Remover da lista não apaga o ficheiro."
+                  - {label: Número de álbuns na página, name: album_limit, widget: number, value_type: int, min: 1, max: 6, default: 3, required: false, hint: "Os restantes ficam disponíveis em Ver todos os saraus. Edite as fotografias em Ginástica → Saraus de ginástica."}
       - name: caca
         label: Caça
         file: src/data/caca.json

@@ -485,44 +485,11 @@ function updateEditorialSections(body, sections, getAsset) {
       block.dataset.tone = ['white', 'cream', 'soft', 'navy', 'gold', 'blue', 'teal'].includes(tone) ? tone : fallback;
       setFields(block, '[data-section-field]', 'sectionField', section);
       if (type === 'saraus') {
-        block.hidden = true;
-        import('/admin/saraus.js').then(({ sarauAlbums }) => {
-          if (!block.isConnected) return;
-          const list = block.querySelector('.sarau-list');
-          const example = list.firstElementChild;
-          const draftName = url => {
-            if (URL.canParse(url) && new URL(url).origin === window.location.origin) {
-              return getAsset(url)?.fileObj?.name;
-            }
-          };
-          const albums = sarauAlbums(section.get('albums')?.toJS(), JSON.parse(list.dataset.photoOrder || '{}'), draftName);
-          list.replaceChildren(...albums.map((album, i) => {
-            const entry = example.cloneNode(true);
-            const year = entry.querySelector('h3');
-            year.textContent = album.year;
-            year.hidden = album.year === albums[i - 1]?.year;
-            entry.querySelector('h4').textContent = album.title;
-            const time = entry.querySelector('time');
-            time.textContent = album.day;
-            time.dateTime = album.date;
-            entry.querySelector('.sarau-meta span').textContent = album.count;
-            entry.querySelector('.sarau-cover').setAttribute('aria-label', 'Abrir álbum: ' + album.title);
-            entry.querySelector('.sarau-cover img').src = previewImage(album.cover, getAsset);
-            const tiles = entry.querySelector('.sarau-tiles');
-            const tile = tiles.firstElementChild;
-            tiles.replaceChildren(...album.photos.slice(0, 6).map((photo, index) => {
-              const thumb = tile.cloneNode(true);
-              thumb.setAttribute('aria-label', 'Abrir fotografia ' + (index + 1) + ' de ' + album.title);
-              thumb.querySelector('img').src = previewImage(photo, getAsset);
-              const more = thumb.querySelector('span');
-              more.hidden = index !== 5 || album.photos.length <= 6;
-              more.textContent = '+' + (album.photos.length - 6);
-              return thumb;
-            }));
-            return entry;
-          }));
-          block.hidden = !albums.length;
-        });
+        const amount = section.get('album_limit');
+        const limit = Number.isInteger(amount) ? Math.min(6, Math.max(1, amount)) : 3;
+        const cards = [...block.querySelectorAll('.sarau-tile')];
+        cards.forEach((card, i) => { card.hidden = i >= limit; });
+        block.hidden = !cards.length;
       }
       setText(block.querySelector('[data-section-text]'), section.get('text'));
       setLink(block.querySelector('[data-section-link]'), section.get('button_label'), section.get('href'));
@@ -605,6 +572,45 @@ function updateEditorialSections(body, sections, getAsset) {
   container.replaceChildren(...rendered);
 }
 
+
+// Cada sarau tem a sua própria ficha, com pré-visualização do álbum real.
+CMS.registerPreviewTemplate('saraus', ({ entry, getAsset }) => h(PagePreview, {
+  src: '/admin/preview-sarau/',
+  note: 'Pré-visualização do álbum. A capa não altera a ordem das fotografias. A fotografia nova usa o nome até a próxima compilação.',
+  update(body) {
+    const data = entry.get('data').toJS();
+    const root = body.querySelector('#sarau-album');
+    if (!root) return;
+    const token = {};
+    root._sarauPreviewToken = token;
+    root.querySelector('[data-album-title]').textContent = data.title || 'Nome do sarau';
+    root.querySelector('[data-album-hidden]').hidden = data.visible !== false;
+    import('/admin/saraus.js').then(({ sarauAlbums }) => {
+      if (!root.isConnected || root._sarauPreviewToken !== token) return;
+      const draftName = url => URL.canParse(url) && new URL(url).origin === window.location.origin
+        ? getAsset(url)?.fileObj?.name : undefined;
+      const album = sarauAlbums([{ ...data, title: data.title || 'Nome do sarau', date: data.date || '2000-01-01', visible: true }], JSON.parse(root.dataset.photoOrder || '{}'), draftName)[0];
+      const time = root.querySelector('time');
+      time.textContent = data.date && album ? album.day + ' · ' + album.year : data.date || '';
+      time.dateTime = data.date || '';
+      root.querySelector('[data-album-count]').textContent = album?.count || '0 fotografias';
+      const cover = root.querySelector('.album-cover');
+      const coverUrl = previewImage(album?.cover || data.cover, getAsset);
+      if (coverUrl) cover.src = coverUrl; else cover.removeAttribute('src');
+      cover.hidden = !coverUrl;
+      const grid = root.querySelector('.album-photos');
+      grid.replaceChildren(...(album?.photos || []).map((photo, i) => {
+        const link = body.ownerDocument.createElement('a');
+        link.setAttribute('aria-label', 'Abrir fotografia ' + (i + 1));
+        const img = body.ownerDocument.createElement('img');
+        img.alt = '';
+        img.src = previewImage(photo, getAsset);
+        link.append(img);
+        return link;
+      }));
+    });
+  },
+}));
 CMS.registerPreviewTemplate('noticias', ({ entry, getAsset, widgetFor }) => {
   const data = entry.get('data');
   const image = previewImage(data.get('image'), getAsset);
