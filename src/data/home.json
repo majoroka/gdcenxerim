@@ -6,7 +6,7 @@
       "slides": [
         {
           "active": true,
-          "title": "A nossa sede",
+          "title": "A nossa sede...",
           "summary": "O nosso espaço para pensarmos a coletividade",
           "image": "/uploads/destaques/sede-desktop.jpg",
           "image_mobile": "/uploads/destaques/sede-mobile.jpg",
@@ -64,7 +64,7 @@
     },
     {
       "type": "noticias",
-      "visible": false,
+      "visible": true,
       "title": "Últimas notícias",
       "subtitle": "Há sempre uma boa razão para passar por cá."
     },
